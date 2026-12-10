@@ -605,9 +605,9 @@ video{background:#111}
 
     <p class="group-title">Demo</p>
     <div class="group">
-      <div class="row">
-        <span class="rlabel">Demo mode<div style="font-size:12px;color:var(--label-3)">simulated positions, no GPS</div></span>
-        <label class="switch"><input type="checkbox" id="sw-demo" aria-label="Modo demo"><span class="knob"></span></label>
+      <div class="row" id="row-demo">
+        <span class="rlabel">Demo mode<div style="font-size:12px;color:var(--label-3)" id="demo-sub">simulated positions, no GPS</div></span>
+        <label class="switch"><input type="checkbox" id="sw-demo" aria-label="Demo mode"><span class="knob"></span></label>
       </div>
     </div>
 
@@ -638,6 +638,7 @@ video{background:#111}
       </button>
     </div>
     <div class="call-incoming" id="call-incoming">
+      <div id="mic-banner" style="display:none; max-width:88%; background:rgba(255,159,10,.16); border:1px solid rgba(255,159,10,.5); color:#ffd60a; border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.45; text-align:center"><span id="mic-banner-text"></span></div>
       <div class="big-avatar" id="inc-avatar"></div>
       <div class="name" id="inc-name"></div>
       <div class="sub">Voice call…</div>
@@ -994,6 +995,12 @@ function render(){
   }
   if (target || peers.length) $("peer-avatar").classList.remove("searching");
 
+  // demo indisponível enquanto houver gente de verdade na sala
+  const realPeers = peers.some(([id]) => id !== "demo-peer");
+  $("sw-demo").disabled = realPeers;
+  $("row-demo").style.opacity = realPeers ? ".45" : "";
+  $("demo-sub").textContent = realPeers ? "unavailable — someone is in the room" : "simulated positions, no GPS";
+
   state.aimTarget = target;
   updateAim();
 
@@ -1337,6 +1344,21 @@ function declineCall(){
   if (c) publish({ t:"call-bye", to: c.peerId, from: state.me.id, declined: true });
   endCall(true);
 }
+
+/* estado real da permissão de microfone no navegador */
+async function micStatus(){
+  try {
+    const st = await navigator.permissions.query({ name: "microphone" });
+    return st.state;   // "granted" | "prompt" | "denied"
+  } catch { return "unknown"; }
+}
+function showMicBanner(msg){
+  const b = $("mic-banner");
+  if (!b) return;
+  b.style.display = "block";
+  $("mic-banner-text").textContent = msg || "Microphone is BLOCKED for this site — tap the ⓘ / 🔒 icon in the address bar, set Microphone to Allow, then answer again.";
+}
+function hideMicBanner(){ const b = $("mic-banner"); if (b) b.style.display = "none"; }
 function endCall(silent){
   const c = state.call;
   if (!c) return;
@@ -1373,8 +1395,12 @@ function handleCallMsg(m){
         const call = state.call = { peerId: m.from, peerName: m.name || "?", peerPhoto: m.photo || null, peerColor: m.color || "#30d158", local: null, remote: null, micOn: true, camOn: false, status: "incoming", big: "remote", minimized: false, startedAt: null, _offer: m.sdp };
         try { navigator.vibrate && navigator.vibrate([220,140,220,140,300]); } catch {}
         // pede o microfone JÁ no toque do telefone, não só ao apertar responder
-        getMedia(false).then(s => { if (state.call === call && call.status === "incoming") call._prewarm = s; else s.getTracks().forEach(t => t.stop()); }).catch(e => {
-          if (e && e.name === "NotAllowedError") toast("Microphone blocked — allow it in the site settings to answer", "phone");
+        micStatus().then(st => {
+          if (st === "denied") showMicBanner();
+          else if (st === "prompt") showMicBanner("The browser will ask for microphone access — tap Allow to answer.");
+        }).catch(() => {});
+        getMedia(false).then(s => { if (state.call === call && call.status === "incoming") call._prewarm = s; else s.getTracks().forEach(t => t.stop()); }).catch(() => {
+          showMicBanner();   // falhou sem nem abrir o prompt: permissão gravada como bloqueada
         });
         renderCall();
       }
@@ -1411,6 +1437,7 @@ function renderCallStatus(){
 function renderCall(){
   const c = state.call;
   if (!c) return;
+  hideMicBanner();
   $("call-screen").classList.toggle("active", !c.minimized);
   $("call-name").textContent = c.peerName;
   $("inc-name").textContent = c.peerName;
@@ -1718,7 +1745,15 @@ $("btn-copy-pass").onclick = copyPass;
 $("btn-leave").onclick = leaveRoom;
 $("tab-compass").onclick = () => setView("compass");
 $("tab-map").onclick = () => setView("map");
-$("sw-demo").onchange = e => toggleDemo(e.target.checked);
+$("sw-demo").onchange = e => {
+  const realPeer = [...state.peers.keys()].some(id => id !== "demo-peer");
+  if (e.target.checked && realPeer){
+    e.target.checked = false;
+    toast("Demo mode only works alone — there are people in the room", "flask");
+    return;
+  }
+  toggleDemo(e.target.checked);
+};
 $("fab-chat").onclick = () => openSheet("sheet-chat");
 $("fab-call").onclick = () => { if (!state.call) startCall(); };
 $("btn-chat-send").onclick = sendChat;
