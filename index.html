@@ -321,6 +321,16 @@ video{background:#111}
 #toast{pointer-events:none}
 #toast.show{opacity:1; transform:translate(-50%,0)}
 
+.perm-card{ margin-top:12px; border:1px solid var(--hairline); border-radius:14px; padding:12px 14px; background:var(--fill-1) }
+.perm-row{ display:flex; align-items:center; gap:10px; padding:6px 0; color:var(--label); font-size:14px; font-weight:500 }
+.perm-row svg{ width:18px; height:18px; color:var(--blue); flex:none }
+.perm-state{ margin-left:auto; font-size:12.5px; font-weight:600 }
+.perm-state.ok{ color:var(--green) }
+.perm-state.warn{ color:var(--label-3) }
+.perm-state.bad{ color:var(--red) }
+.perm-card .btn-secondary{ width:100%; margin-top:8px }
+.perm-hint{ font-size:12px; color:var(--label-3); margin:8px 0 0; line-height:1.4 }
+
 /* celulares: blur de fundo custa quadros — navbar sólida fora do desktop */
 @media (max-width:899px){
   .navbar{ backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg) }
@@ -403,6 +413,18 @@ video{background:#111}
         </button>
       </div>
       <input id="in-pass" placeholder="Type the room password" maxlength="32" autocomplete="off" aria-label="Room password" style="display:none">
+      <div class="perm-card" id="perm-card">
+        <div class="perm-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Location</span><span class="perm-state warn" id="perm-geo">checking…</span>
+        </div>
+        <div class="perm-row">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+          <span>Microphone</span><span class="perm-state warn" id="perm-mic">checking…</span>
+        </div>
+        <button class="btn-secondary pressable" id="btn-perms">Allow access</button>
+        <p class="perm-hint" id="perm-hint">Needed to share your position and answer calls.</p>
+      </div>
       <p class="feat-note" id="feat-note">Chat and voice apply to whoever joins with your invite. Password: whoever joins must type it too.</p>
       <div class="join-row">
         <input id="in-code" placeholder="Code" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="Room code">
@@ -1789,6 +1811,35 @@ $("feat-pass").onclick = () => {
   $("in-pass").style.display = on ? "" : "none";   // sem o botão ativo, a sala não tem senha
   if (!on) $("in-pass").value = "";
 };
+
+/* ---- permissões de localização e microfone pedidas na entrada ---- */
+function setPermState(el, st){
+  el.className = "perm-state " + (st === "granted" ? "ok" : st === "denied" ? "bad" : "warn");
+  el.textContent = st === "granted" ? "allowed ✓" : st === "denied" ? "BLOCKED — see below" : "tap Allow";
+}
+async function permState(name){
+  try { return (await navigator.permissions.query({ name })).state; } catch { return "unknown"; }
+}
+async function refreshPerms(){
+  const geo = await permState("geolocation"), mic = await permState("microphone");
+  setPermState($("perm-geo"), geo);
+  setPermState($("perm-mic"), mic);
+  const all = (geo === "granted" || geo === "unknown") && (mic === "granted" || mic === "unknown");
+  $("btn-perms").style.display = all ? "none" : "";
+  $("perm-hint").textContent = (geo === "denied" || mic === "denied")
+    ? "A permission is BLOCKED: tap the ⓘ / 🔒 icon in the address bar → Permissions → set Location and Microphone to Allow."
+    : "Needed to share your position and answer calls. The browser asks once — tap Allow.";
+  return { geo, mic };
+}
+async function requestPerms(){
+  try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); s.getTracks().forEach(t => t.stop()); } catch {}
+  if (navigator.geolocation) navigator.geolocation.getCurrentPosition(() => {}, () => {}, { timeout: 8000 });
+  setTimeout(refreshPerms, 1500);
+}
+$("btn-perms").onclick = requestPerms;
+setTimeout(() => { refreshPerms().then(({ geo, mic }) => {
+  if (geo !== "granted" || mic !== "granted") requestPerms();   // pede sozinho no começo
+}); }, 800);
 $("btn-photo").onclick = e => { if (e.target.closest("#btn-photo-clear")) return; $("in-photo").click(); };
 $("btn-photo-clear").onclick = e => { e.stopPropagation(); setMyPhoto(null); };
 $("in-photo").addEventListener("change", e => processFile(e.target.files[0]));
