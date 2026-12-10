@@ -313,13 +313,15 @@ video{background:#111}
   opacity:0; pointer-events:none; transition:opacity 220ms ease-out, transform 280ms var(--press-ease);
   max-width:88%; box-shadow:0 8px 30px rgba(0,0,0,.5); color:var(--label);
 }
+#toast{pointer-events:none}
 #toast.show{opacity:1; transform:translate(-50%,0)}
 #toast svg{width:18px; height:18px; color:var(--green)}
 
 @media (prefers-reduced-motion:reduce){
   .home-anim,.chat-msg{animation:none}
   .sheet{transition:opacity 160ms ease-out; transform:none}
-  .sheet:not(.open){opacity:0}
+  .sheet:not(.open){opacity:0; visibility:hidden; pointer-events:none}
+  .sheet.open{visibility:visible}
   .segmented .thumb,.switch .knob::after{transition:opacity 160ms ease-out}
   .searching .searching-ring,.call-return .live{animation:none}
   .page{transition:none}
