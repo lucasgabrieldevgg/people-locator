@@ -107,7 +107,8 @@ input:focus-visible{outline:none}
   border-bottom:.5px solid var(--hairline);
 }
 .navbar .title{font-size:17px; font-weight:600; letter-spacing:-.02em; flex:1; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.nav-slot{width:64px; display:flex; gap:14px; align-items:center; justify-content:flex-end}
+.nav-slot{flex:1; min-width:0; display:flex; gap:14px; align-items:center; justify-content:flex-end}
+.nav-pill{max-width:100%; overflow:hidden; white-space:nowrap}
 .nav-slot.lead{justify-content:flex-start}
 .icon-btn{color:var(--blue); display:flex; padding:4px}
 .status-dot{width:9px; height:9px; border-radius:50%; background:var(--label-3); flex:none; transition:background 200ms ease-out}
@@ -315,6 +316,11 @@ video{background:#111}
 }
 #toast{pointer-events:none}
 #toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* celulares: blur de fundo custa quadros — navbar sólida fora do desktop */
+@media (max-width:899px){
+  .navbar{ backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg) }
+}
 #toast svg{width:18px; height:18px; color:var(--green)}
 
 @media (prefers-reduced-motion:reduce){
@@ -750,12 +756,22 @@ function handleMsg(msg){
   const now = Date.now();
   if (msg.id === state.me.id) return;
   if (msg.t === "loc" && typeof msg.lat === "number" && typeof msg.lng === "number"){
+    const known = state.peers.get(msg.id);
+    const isNew = !known || now - (known.ts || 0) > 15000; // chegou agora (ou reconectou)
     const p = state.peers.get(msg.id) || {};
     state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", lat: msg.lat, lng: msg.lng, acc: msg.acc, ts: now });
+    if (isNew && msg.id !== "demo-peer"){
+      sendNow(); sendPic(true);
+      if (state.room) toast(`${String(msg.name||"Someone").slice(0,20)} joined the room`, "users");
+    }
   } else if (msg.t === "pic"){
+    const known = state.peers.get(msg.id);
+    const isNew = !known || now - (known.ts || 0) > 15000; // recém-chegado (ou reconexão): responde na hora
     const p = state.peers.get(msg.id) || {};
     state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", photo: typeof msg.photo === "string" && msg.photo.length < 40000 ? msg.photo : (p.photo||null), feat: msg.feat || p.feat, ts: now });
     if (msg.feat){ state.feat = msg.feat; syncFeatUI(); }
+    if (isNew && msg.id !== "demo-peer" && state.room) toast(`${String(msg.name||"Someone").slice(0,20)} joined the room`, "users");
+    if (isNew){ sendNow(); sendPic(true); }
   } else if (msg.t === "msg"){
     addChat(msg, false);
   } else if (msg.t === "kick" && msg.to === state.me.id){
@@ -850,7 +866,7 @@ function startCompass(){
     let h = null;
     if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
     else if (e.absolute === true && typeof e.alpha === "number") h = (360 - e.alpha) % 360;
-    if (h != null){ state.deviceHeading = h; state.hasCompass = true; }
+    if (h != null){ state.deviceHeading = h; state.hasCompass = true; updateAim(); }
   };
   if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
     DeviceOrientationEvent.requestPermission().then(r => {
@@ -878,6 +894,18 @@ function tickArrow(){
   else state.raf = null;
 }
 function requestArrowTick(){ if (!state.raf) state.raf = requestAnimationFrame(tickArrow); }
+
+/* re-aponta a seta na frequência do sensor (não só no render de 1s) */
+function updateAim(){
+  const t = state.aimTarget, me = state.me;
+  if (t && me.lat != null){
+    let rot = bearing(me, t);
+    if (state.hasCompass) rot = (rot - state.deviceHeading + 360) % 360;
+    state.arrowTarget = rot;
+  }
+  state.northTarget = state.hasCompass ? -(state.deviceHeading || 0) : 0;
+  requestArrowTick();
+}
 
 /* ---------- render ---------- */
 (function buildTicks(){
@@ -945,8 +973,8 @@ function render(){
   }
   if (target || peers.length) $("peer-avatar").classList.remove("searching");
 
-  state.northTarget = state.hasCompass ? -(state.deviceHeading || 0) : 0;
-  requestArrowTick();
+  state.aimTarget = target;
+  updateAim();
 
   if (state.map) renderMap(peers.map(([id,p])=>p), target);
   renderMapInfo(target, best);
@@ -1491,8 +1519,9 @@ function renderPeople(){
   for (const [id, p] of state.peers){
     if (id === "demo-peer") continue;
     const row = document.createElement("div"); row.className = "row";
-    const d = state.me.lat != null ? fmtDist(haversine(state.me, p)) : null;
-    row.innerHTML = `<span class="avatar sm" style="background:${p.color};position:static"><span>${initials(p.name)}</span></span><span class="rlabel">${p.name}</span><span class="rvalue"><small>${d ? "a " + d.v + " " + d.u : ""}</small></span>`;
+    const d = state.me.lat != null && p.lat != null ? fmtDist(haversine(state.me, p)) : null;
+    const dv = d ? `${d.v} ${d.u} away` : "waiting for GPS…";
+    row.innerHTML = `<span class="avatar sm" style="background:${p.color};position:static"><span>${initials(p.name)}</span></span><span class="rlabel">${p.name}</span><span class="rvalue"><small>${dv}</small></span>`;
     if (state.isHost){
       const btn = document.createElement("button"); btn.className = "destructive"; btn.style.padding = "6px";
       btn.innerHTML = '<svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>';
