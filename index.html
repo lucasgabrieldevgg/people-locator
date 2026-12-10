@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>People Locator</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Find someone by GPS in real time: compass, map and walking or driving routes. No sign-up, encrypted.">
+<meta property="og:title" content="People Locator">
+<meta property="og:description" content="Compass, map and routes to the person you are looking for — share a 5-letter code and go.">
+<meta property="og:image" content="/og.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="People Locator">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAA+x0lEQVR4nO29eZxlV1nv/X3W3meoobuqk+5OAgSIeEnsEAlICL5ebjqiIMoUsfOR4eq9V7mKV/Sivp+Pr3rf7pYLV1BQREAEBAcG0yKEACFAoOMLEYxAQpI2Ewlk7iHp6u4azjl77/W8f6y99lT7VJ2qPl1V3V2/7lX77HmtZ/32s571rAnWsY5TCLLaETg+qKDu185dhbTsgn176tN24PbK8e0nKm6rhL3l3a0XegmVsW0Hyq58f/eu9DoBkNp7TgasTUKrys5dyL4LXfwObMnjufUguu12dPdusasXwVMfO3eq2XchUpU9wLbb0d27UGTtEX/1Ca0qO/ZgDmxB2As37CIZVFA7btMm+2iGbdqdkLZ2aEmPERqMqNACsDZumyhsqxBCjIiMSBgYm6AmoCVKw5IMHF1DQGKTUQiWl96BkRCYYHapcVMhsgldEyAaJ1ZV5yBElNg24o4xYQdAlC4Rc9pkTtp02zGduEOHbfT2PEN6A71QVS7bRcB2R/Y9O7CrTfKVJ3SBwDdsryfvjqt0JDFsVeEcYKsmPBnDVixnAVtRJhU7gTBJwgiGlkBLoQGmYQIQkz5MCr8BEXcMZdmplxWSmi6XGj5tWn6G2vRc+tsmADYSiBS6WLoEzKFMCeYIwhRwAMN+LAck4H7ggCiPBJYDe66UuZpIy2V7CVaL4CuTNSmJAfZcKSWV89Kr9SzT44dEeCbWXgRcoHAuylYTmLZpgARp/iguk6z77TMo25JepKqamY6S3lWKkDtzEtuKC0HRNF/nZa+QnhMERASR1GxOP/x0K8V9cRLTBGwENrEdhAMCDwB3YMytqtxim/z7NS+X/cUX7rhKA4CVIvcJJbS3w4okftWndfNczPNI7AtUuQTYZgKzKWimXEzAxm6rNlEFKwVCqo+zpIpSs32fpNU3o04qpDo8+/7TA6lGqMpewIgJRAIwYapsBJIe2MQeBvaJcBOBuX4k5Osfe5kc8vfvuEqDE13/OSGZv1PVAOwWF/GXf1InRXkx1r5MLS8ImmaLBKBxKgibWFEspEJzSkPWyblW4cpKdUWB479gjAlM0AQJnUJKevagGK7HmE+rcO3VV8gUzOfHMDFcwqSmhdfIV3xCnwH8srX258KmeSJA3AUbJ1bA+i8eWSfuKQHVrERVMCYMTNhyp+KefcgY84/ABz75SrkNnMYetikyNCLtuEqDApEvscob1fLKsE0zmYMkTpL0hesEPl2QEhwgCIMgGIG4Q08MnzDCn37ylXITlLlzvBgCsVR2XOW08ks/qmeZpt2lyuvChgmiWQW1MRCsk/g0h6oCCWLCxqgQRzYR4f22Z3Zd82rZ70iNPd5GneMj2U41pAb+K/boqxT7J0HTPCGaTlDVRIyvL69jHR6qatWKSNAYD0h69mHB/M6ndsjHgBKnloNlk22nqtktYndcpc2u8Ocm5FdsD2wUxwjhWmizWcdahoISm0YYmibYmPe1lN/Yc6X0PLeW89Rlsc6/8Kc+eHRLc3z0qnAk2N49GieCGsSsM3kdg0OtKmJbG8Mgnkv29qZnr/z8L208uFxSL5l8/kU/c5U+McBeFzTMhb2ZOBKRxlKftY51eKhq1BwLG0lkb08wL/rslfLQcki9NEKn9s1LPnJ0M8HYDUHDbItm41hEwiU9Zx3rqIGqxo3RMEwiu49k5rLPvGbjoaXa1IMTOm++DjqJ/ULQMpf1puNYzDqZ1zE8qNW4OR6GSdfe0A7MC4FkKb5qs/glDpftIthzpSSzvfjd4ai5rDcbR47MvqvEelgPxx/ESNibjaNw1Fw224vfvedKSS7bNXjXxoE0tHd8/8xHuj8fjjQ/Fs1EsWvgXMc6ThQ0bow1wniu96rPvqb18UEbXxbX0Kqy7Xb0JZ/WzWD+POlaO9B961jH8cE4rpk/f8mndfO221FUF1XAixJzxx7M7t1i9Uj85nA03GKjxJZ7GK9jHScCYmyU2HA03KJH4jfv3i3Wd0Fe8K6FTvrmyJd9tHexleAmGwOoWey+Uxa6Su89PaUNoCDWhGA0ueTTr27e7LtZ9LthAE0rGtvg94JmEKBWOZ3EW62znO7xWHkIajVoBkFsg98bpJ9HX0Lv3Klph6PuhWJ4RTQbKyIneiDd6sONeCEbHrMWQymOpzhEgmg2VjG84qUf7V6450pJdu7Uvrzt66nY68huk8S8PhwLwuhYFHOqNqAc1+C9E4ElFILFuJ+a/cAE1TgcC8N4Rl8P/PrelJv1F9dBVRDRl39SJ3vH4rskMFs0TvSU6gK6ZBKvtjZcouhPoaxCVSUMRBN7sLkhfPrVV8iU52j10lrVfdle58iOppOXpJ6N5JQh85KK6gENV9XhhGHEpRqnUwEiYqMkCUfDLdF08hLIOVpFrQnhJxSx8AqjKJJ2zz7ZMVAiBiDvQE9Z+Dqp07h1z67VI8XrFtEzqqeGtnYcVAuvAP7ec3T+ZVWkqvwlH9HNcRLfLRJMahKf3ObG8RC5772LUXb5qAxjr5zslw0DZM9JnIWoqgShqCZTYRD+h8+8Rg7VmR3zTI7Ldu0NAJKk+x+Ddjhpkyhx6mQN1O6X7A2w5LOr9As2Df3vzf/ZQtDs3LBMjuIzq+/SmngNlI4ly2ONBkFsEiVBO5xMku5/LHK1iBqTYzsAVoMXBG4qxJPT3BjIJl34Hu13nT8shet0gWsXheQzHVWePT8mqbHS17vhjy+gjU9eM0TFeaZfAHyqbqbNeRr6hl3ZZGqX2BhRPcn6bSxaGfJfff97Shqxekv2u6hdU81X+j1oqN7vtWndO4uxK6ShNs016VySnNYeVDE2RoBLoMTVDFK5QxDRl35Uz+r2eveICcc1iVVOFvt5USLXX69118z7mR8QrZBl4NJgETGWxCxoZb90d83OwpNHLfDukyZ7UzvaxtOtZvMHr3m17K/a0SWTY8cezB5IOnF8YdhsjsfdnhXEnBQf8lLIrFUK+8K8pAgpq8jCfX0/hOoWpPJupUzS0laLewWzQFzMtHp9Fmcfn4o5Ms8U6UPck8YEEbFJbMNWc7wTxxcC+z1n/RUlQvu5gI3qxSYE6WCRtW5y6Dy+ls6VdrV0rpjFuSVRvsbvy7x78wqLm7dMHXkVV42zYFVdyV6wft3kcIIYMKntrPnd2ZOkOJWkaqqtC8Tz35YUtXMxTVJD7AVKClWyWRvXMESxJsSYSC8GvlycvxqqlcK9bqPKRaoc75wfJx4DamWXlKJWrdGtqrlm9M+u2K1+K5pT0KrSiy29WIkT50EIjdAMoBUKzRCCVCUkFnoJdCOll0Cc9vUKA0MzFBqhwYjkBBchm+ZP/TYlXkbs9EMoaNg8jbnGVimaLH20tS+V1rK2FvXm/0XAvBULSoS+YbdT3aq6zcZgdQ0nbVATo0DkYqFdonTRzqhqYlXAVdgESwAk1jLbs/TihKaBLeOGp5wd8ANntnjKGQ3O2RhwxljAeMvQbghBKsVElU6kTHctj88kPHI04fuPR9z7WMT3H084OB3Ts9AMA0aahsCY1BHn5+tJZ1HTovZ1f7SiYf3HaUlprVoh/slpgiiIjR1HIeesR+Gjdcb1T/6tjknSu0uCxhNsHK3N0SkLNHb0v66m6ufNiQWJbDNt3O1Z5noxIyE8fWvIJU9u8SNPbvODW5psbB+fmI52LPcc7PHN+zvcdH+Xuw7EzMUw0gxpNU2mtd3YCj89YIF0qWb3v6FK1/K19DtXOrwmSW1N2DCaRA9r0Hz6F39BZooVw0xD79yF7AZtBpzVTdgiSYKbLXWNJWrJZO7v3cgK5+K+ukYNR2SLKMx1Y3pRwpMmDZf/8Cg/cf4oF5zdmvdIWzFZc69DOSoF0xgAI7CxbXj2uW2efW6b1/0Y3PFoly/dOctX7p7jwamIZiNgpBXiGloMinHVG0/sTEMX3tPPPz1PA/czQdaiplaxSYLCllbAWcC9nrtQILRfoKcbR08wQbOR9Lprz113HGTOsqx0TgskK/uGjSjdXsxcN+bpW0NeefEEP3H+GBsKmjixLr+9SRssJq1+RCc32VWdzX3B2S0uOLvFL146wZfunOETN09z14EOI62QVjPEWkUlHQ0nKbmLpC4Qt0xX5eQmtYi1iQbNVqMbR08A7vXchZqWQmPlLNOCpIflxK+MswQMQuaKPUyeTfN8xwUzQzUBLFin+6xNmJqNOHfS8Nr/NMlPP2OcVpjawSmJjeSVvWHAfxg+a2wavQ1twxXP3MBPXzjO526b5u9vOsoDUx02jjYwJsCqgnFaWySYz0tNnXklYhdJXXhpX7t6AXt7dWBNSEBXzqqeyAjt3R8WPdcYQNZQi/cgmrmPvexOVTR2tm/RQqtdiDLTiTHEvOY54/yX500yMeK+6cSCMUsncZEKS6GF8ZYEYK3zmFxx8QZ+/PxRPvz1KT5x8zSWkLF2SGzF1f5RRAxu2GdFsxa0dSk28zwbNbFca96PtP3aoudCedm/XEPvdRtFzyatD62Zj7KWz4OROTMtsp/e31EwMawSYDk80+PpWwJ++ye28qxzR4DlExkcEY2Bf/gWdGP4hee65y3lWYK73hN7YiTgNy8/k//0g6O8/UuPc9fBLpNjTVfVN4qKgmhqgpCq/qLx3sfM0EVIvZaQWYt6NlBy3c0XrcrWNZWeWu08CJmVfmR25oULYhWxCVMzHV520Qjve805POvcERLrrgzM8kThuTPdhXfdYHnXDZYjc44zyyn6isROLDzrXBfXl100wtRMB7EJYjVLV9bzruJPL8kkj2n6cyHFUD2/ikjbmFDZWj2VEXr7Lr9oj261TmlJMfmrElRrjmuf8wtcq/5ai2qCWqeZjVqSOGK22+G3fnwTf/DiLYw1DVaXT2QPa53Z8P4blQcOKweOKe/+Z8VI7g1ZDjyxrcJY0/AHL97Cb/34Jma7HZI4wqSljto0rViXdh1AToPItDZPVjZYRax1XIWcu1AgtHd7YHVSVzO2SwkZCjulPsa5BDK/WrripLGWKIrQJOLNL93Kzz9nwmllTe3X44BVZ2rc+5jygRsTxlvKeEv523+13LFfM0IeD0yq6RMLP/+cCd780q1oEhFFEcamq2qm5lSedjwr85BByz/XeHDNBDoJBe6SETp1TLupljZq1ry0iliwO2Q/ZmtlS6H4TXCLIDrNHMU9xEa87We3cvn5Y5ltO6x6jwB//EXL0Y4jnxGY7Slv/eLwVjKT1NOSWLj8/DHe9rNbERsRxT2nqa11acZ7cYrvrpFVrVznaY+avFlhCKIuKRvzRhU3TVjJhr7sw7RQncT6rjKr9fktY1SF709c/IRTMisW9RpLE+KkhyYRb73iLJ771FFiq0NzwSWpqfGVu5XP3q5MtN2xxMJEG750h/L5fc70SIbE7cC4fiHPfeoob73iLDSJiJMe6eqlqHWmR0bqqpyWK+9V4oegvuSZvOzDlFq4XDbmH1wblbZaC3YVOT0PhYPFFoja+9Pj3rxIiS1WIXHL1HY6Ebt+ZivPPc+RORzSKhqK05rdGN76hYTAaGq/umBVaQbK276UMNtbfgWxDqERR+rzRtn1M1vpdCK3JG9SqCx68toBZbhoJXGVgkVcPUjaQLsYvapeaiPaQk/YyrUDYIEc7pf7tX5mF1QtYl0lyUjCkekub9h+BpdfMD5UMkNeEfzwNxJuedAy1lQSmxM6scpIU9n3iOWDNybHXUGswpP68gvGecP2Mzgy3cWIqwSLTX3uRc0MlGVWg0E7ga001IJoC0/oFI7Qu5y9PNaghdIsrnm7+mEptXIKHo20g1GakYHETE13eclF47z60k0kQyazr0w+ckR5zw0JG9pKksyPeZwoE23lL7+acP/jihlCBbGI0AiJVV596SZectE4U9NdAokdma0tyWaegh7Ua7TaQVxcUZpjjdTkSDlsAHamwpjrdNuq2nIta6tQJ+xbBFJfTFZr7tafV/cFp/5Ho5bZTsR5ZwT8zgu3Oi/EkFu9/DrPb78+5sAxS9OUCopSCA1MzSh//KU47V8y1KhgRLAKv/PCrZx3RsBsJ3XnZaZHYfxiJjPqZTrvWDUMOfIDQXyp15rrdNuQc7hkcthARiQI04JwLejoQuNA7Xny6wrdPSm2ApKgNsImMb/7U1sZb7kkD5PP3m990/ct//itmE0jvvN+fUisMjGiXH1LzNe+azFmeBVEyNM23jL87k9txSYxaiOcp6cio6LsSjKtBK3kyarraKsShGIDGSmm3UDe086ojBIEq+M8n/fOuuKvaGr4/XyYU16c+oYFiyFhaqbHzz5rA89+yiiJ1eP2M9chsfCWz0ep+VCuDNYGXO/lt1zXI0rSCuIQ4+O8KMqznzLKzz5rA1MzPQxJSTZlmVXluYDsS7/r8m5l+EIQOM5S4HBRCEGAWfmYLRJqTQ3mH0uLUCk0Jogm9Hox52w0vO75m1M7d7hs9m66f/hmzL/cGzPechp4sYRZ6xpb/u37CR+5KXYVxCHXxY0IqvC652/mnI2GXi9GNME3tEjR9Chriooi1kperJ0QBGUOl3a0l4Sr0qOqthGlgNooaWHjBC2kFcHUhjZYZjo9XnvpJiZHQ6wOd0yZrwg+PqO84/oeoy03zGrQf7Eq4y1455d7HDx2/M3iVYi4gbqToyGvvXQTM50ehtyGduMotSTDNGU1D5uX+vnCWGmIOM4WUCJ0TNhGBCv9rdYVDb4oKxZpSk6Jwm/Ii3PnRE+Y60Wcd2bIyy+edOQbsq3hK4Lv3Nvj/sOWdri0fFWFVggPH7G848u9ofqlPYxxmfnyiyc578yQuV6EpC2Huby0VqZlxV2TF6sYrKCIOM4W01tKve21fafoVWRx/ttj4PvciGyvnec6Ea989iQjTeO0c12OLxO+Inj7Iwl/+/UekyMQJQPYzpUQJcrECHz0ph43P5hkTdnDguC09EjT8MpnTzLXiTItLVlppoPJ2KMur1ac0Wlbt+31J7RYH+0VjFm/JlQteji8IF1KqjVzmVdrT+hGMWdvMLz4ogmU4dvOHm++tksnckO2lisDQYli5c3XdlEdfj96k3bsf/FFE5y9wdCNYvCjdFKZSZYPtkbOKXTAPFuxUORsmtbijjbC5uo66xYoGPoUdf6uoofDiDLbibjs/HEmR0N0yPMx+Irgp78T86U7Yja2hTitay0nJBY2tIUb7or5p5ujofbzgNSDYp0tfdn5484vLTrP00E/+S9oZqxiYS6Os8W0GoADt+/1Q81aq8jmogRd7OZ98CkDig0ovntkoTKoSUJDLC+6cCIl/fDgNeh0V/mj6+Zoh65IP95EO7MA3vaFDkc7ekLsaQVedOEEDXEyKjWwVGVZaqQqRNV/aKtpbpRDC3IOl10etn4hlhOGQXOsz2X5gE9/gbOdO72YH9jc5BlPHEUYbmXQtTLCe2/ocuejCSMN54Jbqu1cDdYq7VC550DCX+ztDt3jYYzrD/yMJ47yA5ubdHqxs6VzhgIL1DMGjcsKezuqnC17OQyN1fvQFivWamrh/q70mK8UdnoJz3nqGGEgqU94OMg67h+y/OX/12ViRIiHqAJiC5Mjwvu/2uWuA3YoAwGKSKwSBsJznjpGp5dklcKiDBeW9XLy7sSG2NAopjEl9Ha3sdbXGFffy9G3fuHOi5I7+knH5KS96gIsl5w3tnDuLgOqrlR4y7WzHJ2z87qHDiMYo0x3LG+5djZ757BxyXljBDhZkfbESxldGXun9XlQ27C1wsH/zTi7Hah6OTS9aCVi1LdG7FG8rljjLoe807ab6SiOEzaNChec7Zr4h+Xd8CNarr8j4upbekyMQFzTm+54Q5y68T57a48v7IuG6sbzsrjg7BE2jQpxnCCFpSxqO8CXPB7FPPNYSt4On9U5Z9M0VhO9Gh/bvCJrEed9fkf6q9BA0I0TnnRGk80bXEk0DD4rvuO+8r8/N0toyBskhqyh/TMbAbz52lk60fAqiF4Wmzc0eNIZTbpxUk5DQaZU86Qa5uXR6hTqVdRMY7CWg1ZSo4Xjzn6O44SnntlE0s45w4DvuP/XX+vw7fujrL/GsMnsQ2KVsaZyywMR7/9qZ6gVxCR1YT71zKbT0CUPEeQypV7may1UsDoziw7s3aiLefWY++3nbFa1POXMFsOC92o8PGX5s+tn2bhI19CFpT74PbFVNo7Au748y4OH7dC9Hk85s4X6mVXnyXmBuC8p71Ye5f7QrMZHNqC54RUIVbFrqlScdhOUcyZLvvbjgqorqv/ouhn2H7M0gsLwvEUCpJPDpJrXD8Qd5F5roRHAwWnLH31+Zuh+6XMmm1lnrrKXI41jYdtXSa8Bs6NavVh5k2O5XRAzEft4+tzPf6taQgObx4djP/uK4Dfui/j4v865jvsDVARFlNAoSWI5dMzZqYJy6FhCnFhCM1hTeZwokyNw1b/NceO9vaFUEDM7eryR1gWqXUgLX2OGZebZSnQ3raB2aeTaK4eGfs/W8jYjcTX2+W/X9TGvoasqTQPj2ZS3x8doSZug//Az06n2XyD6OB+1AHM9ZTZSztkYsONH2vzXHxslMPDhG2e55jtdHp5KGGkIo00Xv4VIKun4uT+8ZprPvuGMbCDA8lPm7hxvm3SYmPsAlbRPTDZx+gIJrY1AcV68lUD9e+YRug/xVwHzP0MhFTzlOLrjgCphACON468aeO3899+Y46t3d9k8bmobUVxLpFNqxzpKYuGCswOufM4IVz5nhCdO5nF52ys38safsPzjN+f4h3/rsO9h17F/vC1ZB/+q7BMLG9vCv3y3x0e+Mccv/OjIkid8rMNIwxAGvtkeoM7c0HRbR9ZVnoeIep6WCV3nZhxqLBZ7sC6uwIvXFYw7UZc5RiBMc3u5Ivd28+Mzlrd+fpqxlqRejfwaN8G5ECXK1JzSCuHHntbktc8b5WcuapW0b7a+j8I5E4Y3/PgYr3v+KNfe1uXvvj7LjfdEdGJlQ0toBOIGCRTeFVsYawlvu26an76oxZljJqusLhX+ljAwrhOUKqZoZVglL4pk/o2ZkIo/FoiIF+aJgDLPiO5jcqwx1JC8vP5f9Ss8vi/S93V++xen+f5jcaqd3TONuKXZOpEy07VsHje8+rlt/vPzRvnRp+WVUd8jr6RJ04qdVWg3hCue1eaKZ7X5xn09/u7rc1x7a4eDxxLGWkK7Iem1jtztULj/sZi3f2Ga//OzG91wrePiSX/5SVYOVi5ZXaU8EEqEjgVpsIomR98X97fqiscF52ftpbbBcvLAk/nWhyL++qszTI4KsWpmVkx3Lb1EedqWkB0/MsLPXzLCD2wJs/f5OaH7mQR+6YrsWoFLz2ty6XlNvveT43z8pln2fHOOuw/ENANhrOU+oNgqk6PCh26c4VXPHeGHn9RYlpb2MunF1vmkzfwait+WKd9HmqtEdB+/uDIHY1lDx3aEE8noBQg7/1BBpKUKYn6LcxTYdOsqhnFsmest3xWgaQbtvuYo3VgZa0EnJu27IfzIUxq89nljvPyZbSZGHGuXs0yFkF/re20+dXPA7754A792+RjX3NLh774+w03fi4itsqFtaIfug9r9maN84lfPzOK6HMz1LHFsCZupu1NB03VWy7lRVBeF/dLqAP7PCjNbcZwtYBW8HHXvqOqH6rE8SOl8+T4RIbLKsU66dN0S7Tdf2fr0LXNcf0eHsabw6JGEyVHDyy8e4Rd/dIzLL2hlcfBEPt4Kml9+whN7Y9vwmktHec2lo+y9s8uHb5zhS//e4dEjlslRw5f/vcPVN8/x8ouXUUFMZXKskxBZpZEtU1GVt+SV7RKEecqlFkW5nwg+DejlOGFYSppqKo99bxdA06WERYgT5dDR3rJeGRjncvu9T04x00l44mSDX/y/NvDaS0f5oXPyXoq19vEQkK2rornps/38FtvPb3HHozF///UZrr55lgPHYn7vk1P85LY2o01Z0nfrZXLoaI840Wy9Q7dybX5NnYopP2iJL10h5T2f0CfSy7EY+kkx23faoegPFi0bUarw0OHukl/tK/dv+uwRDPDu15zBFRePsnmDyc570g+byFUUl4jzpcAFZ4f871dM8D9/YgOf+vYsf379Md70mSO8+YpJF68lEuahw92y1wZAU1JrsW4ywIMHefcKKemTw8sxMARjDN872HF7S8jkwLhhVZef3+YPXzZBGJTdbl57rjSqdvbmccMvP3+c//JjY3zlji6zPWW8NXjEvEy+d7CDccudDT/Sq4i107CygI+6aDfXV1GcyWGBRmj4/qEOiVWCJboAxlvCT25z/cVPlFmxXFTNkdDkcV3ac5xP/fuHOjRCk7px/eLPOXIe5PbCUMyPIaEfT1cuuxbtkeNjOeg1PkVlb0gzNDz0eIdHp7rZa5cC3/1gmMtTDBO+Eqosvfedl8WjU10eerxDMzQFVqRyrJPxcefbyqnINaJ/jgep6hJnXQeB4WjHcvuD00CxaXcwGDk5CmFh6T5oL4vbH5zmaMcSBMbVSMQ/8WRI+cJYIyNWBg9ZHKVah0wzQwRE+NfvHikeXQe5LP71u0cyOfkzC8l2LYcqSjZ0APkAyWGj+My6Zr+F9heNj2RBVWg3Qr593zHmegkjzaBgBZ6+UNxUBnO9hG/fd4x2I8QtelYMhYsXwyId8hY9PwSIzl+MvqShp+YgVoY+V/FgWM4bixkhIK4IbTUDHni8xzfvPepszWEO9ThJYa2rUH/z3qM88HiPVjNIzY2ip2O5ZsfKyldxHI0V0iaHDAbghnRnqmc5OOOaeo2scPEhgy+6xbx93yggKMYRWwzX3XLIZdHprp5JLQzgulsOoZLKCEfmXHb9ZTysvBtGMOJWGjs0A4/POT+N53DJ5AgBm8DjswnjLcOGlgxvLJtq2ddWqqxpYZNGu9BP1+1T3qfwPBQ01y6JCmOtkBvvnuLhwx3O2dRednfLUwFu2l/h4cMdbrx7irFWg0QLlUGV1Nb0TYVV+xDSzh7Lw5AUuB+GdrSjTHctweh8v3Otl8OIa2Q4NGPpxPlEh8cdryGXTPnjUi0judkRhgFTs5arb9rvzLlVGrS5FuBH21x9036mZi1hWDA3JNfQcAKMh+N8oL/daWXHyWPd/pNv9h0kKwJRAo/NuA7sXsMtv6hYSrG08LV+0JWLc7GG7rS0iCHBMDbS5JpvHeDx6V62PMPpBlXXmPL4dI9rvnWAsZEmCQZJbWctENlmv2WAAdPDy8/FzAsLTM0pj81qaT0az4Uiyho6KT/NF+IzXeXQtGW2q9mxJccsk/BiYRlfTamm7mxDxdBshBw4mvCxrz2cLc9wusEvw/Gxrz3MgaMJzUaYyQd8hdA3Q7LEMMA9Hkt8to/VbE85dMwy3XVdXOdxLymnd6CGFTdUBw7PKY/NKL2kbIYsiyalMqOm/Kj6SOuKGC2cz8yONKPEkKiwYbTFP33jAA8cmiMwMtS5LdY6XI894YFDc/zTNw6wYbSV2s65jIoVwozUVWSHC77+uouyn8urrPhXi0AvcWvXHJ5VEh28/jNww4p/kbNjnBlSfNFyi5TjVs7kRY8rKnM7WsUQBAHTPeUvrvueu/Y00tI+rX9x3feY7ilBEKDiWwdNaq7l5gWsTJ71C15xHukoj81Y5uL5irNfAeDRp/to/0z3Kn+mq3QiGGu64fjBQN6QygUDezry69XHoZokKd4rSFqkJhg2jjb5ym2P8/lvH+CnnrV1WR2XTjb4NH7+2wf4ym2PM7FhlDiViRuVkgrMezu87DKRFjv+F91Tw4f3pE13lemeZh3DzIKv1Npzy+5t5yNxpKPM9pSxljDakNRW7XdXpfloydMBle9XJPU8u6Vy3WnBCpgs8wIsltGRFn/2ufv44adu5Amb2ukI8VOT1FYdmR8+3OHPPncfoyMtrAQgQeaDtpJ36tfUdCtWtnMeLNH7MU+m/WVs0nfP9ByRoyQl8oANe3XXLLtzkn+YSVtspuaUgzOWmZ5mx48PsqAtNl+3S+meYgOLJaDRaHBkTnnTnrvS2Y+W+C2dJPBpihOX1iNzSqPRwBJUGlRIZeVCTVlZj+ye5cNzYzZybrjDc0qclM3XZT973pHcIB04iLoHxQlMzSqPpR4RtFBsLMkYqxpmMq+dJbumEFf1xzNiBy6JEpCoYcNYm3+79xjv+ty96QLvpx6jfcnzrs/dy7/de4wNY20SdTJwuRHkpPRy9SGTZUH+FOQ6cH7VB8+F2a7jyOEZJYpzX8uSDO6i4V9AyeSwaZKXm82+baOXQG9OafSU0YYw0pSseFl0mqlFTkNuavgbNDU7RMGK+53bfib94gI3FcDGET524yNc8KRxXvyss04pezq3m/fzsa89wuTGUWI1qPGVwbSyjJOhBUdq/7vkL85lsqAFuSAk44RVmO458zRKXW3Hq5E9r4sYan9oLwzfMzFKYKqjHJy2HO2om6Wnakks1Y6tXF9V3O63tw+LLqoATIAlYHy0xR9f/V3ufmQ6deWd/Jra2813PzLNH3/6u4yPtbC4NGfaWUza76LcoFKUYQnHkTd+2FqicKzrODA1lzeMSLkQGBoqK8kOOE/sgEFSnWCtcqxjOXTMcnjW0ovcnMQGrUy4XQyF1FZHRqQ77rTmxzPTo/CbAqlTOzIIGvQSw85/uJPpTuz0/UnMaVcfFmY6MbuuupNu7NKokpoYnsyFxhOtylShJFO0Ru5U7pkffJ72ImVq1nJoOuHonJvUJisfhsgxN4VUjhXp4A95E+ZszzXOHJq1zkWjxS92kCbvvEgsHs+CAoirxafB+tZDMaiEJBhGR1vcs3+Ot33q7pO+FdG3Br716nu4+9E5RkdbJLi0elPDYnJ5pDa01bLs+sl24fyVLP+sOo/FY7MuzPTyLhOy6HOWz60iVmTUd/HFvlTqxa6RJjBKOxRGQjfBt3F1FTdLbl/ks6+V7enCOcWZHLgvRjHpT0VN6OzpDaNce/MhfuiJD/Kq5z/ppLSnfZw//tUHufZbB9k0MZbazWGqlVP7WXLb2RdqVSO4aIYsZiBLOnWwVdeVcy6GbmyJra9LyfA6tS0BqzYvh6REVOsaaWY7bqGcVsNNTNgwZFTNi8EKgf0kEpCSNi8W83l/DIIlryoGaSXfrWUyMTbCu6/7Hk9/wjg/8rRJrNWhLtR5ImFTMn/r3in+4vPfZ2J8xHk0TOh8zqm54T9m9dN8abXvc9HxKxmXyxM2SvZPgTiGTqx0IiWy7tqsMaRfE/ow0Yena2BJCrKKYi+BYx04NGM5NKMc6+Y14szTlN1X7BEm6Wjtcg1e04yz6b6VvOOSlQArIZgQEzTYvecuDh7tYczJYU+ruiFVh4712L3nLkzg0mIlxEpQSKdfLzaVjeYNKHWyqy7wlnlA00r+sa5yaNa1ORztuDwTVmFASBoW8XL0ce6dYChO2RbHbfYSy5GO5dCM5bFZR+5enOoTX5wJ+Bau7DmV4I4XavS+YUGcOysRQ6vVZP/RiDftuSNf3WpFUr48KM5utqq8ac+dPHokotVqkqRp8o0nLq3+nrJXoyoj77Yjywd3fRQ72T824xpBjnRsNrtrVvdZAYVcj/mULpkcqsFcNkXPikYqi0B2zPsvUejFSjdyOicw0AyFdqg0AnHrlWg+g7+/X0ntZXVWdT6vZuqb9npInH96YqzN1+48wl9edx//48U/sKbtaW9qvPfz9/HVOw5zxsR45m8udp8tllBOJuk2M9XybYBiBawVosTSjYVerMTW3e/t4kwk80a1aM3vEwhVsOo4W0CJ0L4P/Kppp0wWZaFIWpNW3DzJUVeZ7SrGWBoGWgE0Q2j4eecktaBVUNHM8rPpVjAYND0XIKJEVpncMMKHb3iQC560gRdctGVNktrH6Su3HeJDex9kcsNIofEkbd72Xg3KpoW3n71HCXVer8gqvQS6iWuCTmyh2cpIWvuQCi+ktFkNOKVVjtYam9uu/uuuHiku8dBNKyemqwTiPCXNEJoBNIwQBoIUSJ3+x6bZRKqlEcWijLRavOWf7uZpZ43y1K1ja6oTk288uf/gLG/+p7tot5pYCVMie7vZbx0kNcvA2c+xOjOil7iSL0pc44f1VT7fc6Dw3oUV3NqQjcfKrrFSiyqJ0zby4nEtXkvhPKnGldSF5Lq0dqJ0PIZYGkZoeIIH0AgEI24aWcEgErhlrMXZzmHYYHou4Q8+dgfvf/3FtBrGmS2rnG++6OxECf/r43dwbA7GRhskmrcGSmZy+OUshCiGKHEEjhJXElnr/D54HzKSfd7FwcaZgexRKkH9+WIsV1BIfWqFa2eyxkUxX3sXXXhp9kCqjUlNjG6amTOi2eSLoSihgdBrcRFCAmeGoGwYbbPv4Rn+5Op7+F87znfF/Coz2mvnd1zzXW59YIYzNo7RU6eZrRriRIjj1CRLnO0bq5DYtLFJ/ciftOJXNUVSzFtbBVhrWtijjqcVQq+Kik5RfWdewatT4r5SUiZ1Wu1J+0aLv5cCyS1EOG0lkUurb0sL1BKk22bQ4G//+SGedvYor37+uatqT/t3X/W1h/jw3geZ2DDKwWlLIkIiFoshQVOtayn21YCUvNk0BZpqcC347r3xVfbr59ACp6sVyurxlUK9il5bE54XUReHavE2zxtTaEHU7Kpch+d5V5mUUVA1xBoQWwuJZc4CEvL7H72Dp58zznN+cNOqNLp4j8bN903x/3xkHyZscWQO1OCKm9RN5yrCObJuGArVJY+1cE2t9q2aEnVcXWn+VtGHpyU/dGXQ9xoJ1f4dMu+YLR0r/7aVYzatACUqJPiuk2l/j7SvB0GIBiFBo4GVkF//4Hc4dKyLrPBUCE6JCoene/yP93+HSF2cNAghaGR9NSz5+MAkTZvFN5jk6a82qJTltLicj2c6ghMVKoO+19J0uhVNUTcqvHSJ0K+mpun54tYXTrnWkrTVLN96UlsClJBYA0ZGWtx3sMdvfeg2kHTdwONP7KJwH5/rdPTbH76Nu/d3GR1tEauLmx+BkpG5kBZfKSyluUYmtaiOSJF5P2rkvnZs7JVfvH4pgX7tqZJvCy6p4nFdYJsHQW1qb6ozO1R9K1uASkiUBExuGOUz3zzI2z91N4FxM+CfaHi7+c8+cw+fuukAmzaOEiVBqpVT11waX99JX21K6EIaF5JFLitPyLIMl5YnqxQqmGdDr07jt8dChll6rrbxxXk3NFtASMnt6eI2v8uopgOeJZvAJBv7IrhKU6HRZdPEGG+7+rv88FMneOHFJ3bkeGKV0AhfvvUg/+eT32XTxjEiG4AJ0cKwMj82UIuaOU1+cRYkL5Gihibb95WJhUrEhdK5etq5rkNmpYP/Wvv8NPNS5ORV5k9inf6W+eZA3mVdS3uu85LzPed9gn3/aUnt6QBrAtfZRwKa7RZv+OCtfO/AzAkb6eLdcw8cmuPXP3ArjUYTTeNgC62Bxbhm/ZkL6SmnXEtHSlITLe7lv6Ui83l5sUaCLX9RKaH3umgntpMbmKsVx5pvqu47o889kJof/ni1qM3P++IZ639LZopYb3rgGi0SDWg2mjw2bfnV991CN0ppM0ROezMhii2/9le3sP9oQqvZJNFiS6BxcSvEVVXSNJTTRvq8splROL+ADAfKg2HOMrP0IKg6zgKew+Xuo0pUGnWzmnGdJzvpc66m1i7zj+czK7n7fK3e+hq+klcMUw1txY1BTCRETUikARvHR/jqnUf5/Y/ucytKDZHR3ozZ+fE7+Mq+w0xsGHGNJ75bKL60MGlaTCXuUkkblL0bBZkI8+XWT7a18z+vAY+HOs4WZVg2Ocxa8noshH42XqGSmJK6eI9m29y+9MLJPATq+00Lvgsmhb7TkQZsnhzlfV+8n4/88wOERoiHUElMrBIGwp4bH+Jdn/8eZ07kdrOVtMN+pqXTD0/JvRvkRCPbVm3mnMxVeS3Nbl5DqHDWVQov3K4ARjVfXnR4imeZ6OPNzzRi4bwW931GuHN5RdEfzYduub++sugtTIMb/+XvCrIuqCoKom4x+bFRfvtv9vGMczfyzPMmjquS6O3mfQ8c5X/+9e2Mj46QEKKECCEQYNWP3k7NqDSuXhp1w6fy3wWSlyrVNWTWwj7U9NeonF9NqDrOQs7h4nkbRz3fuX1thIVMj2KRuLD5YSvHi/tFE6RYOXQNE+lzMvPDjwgJMWGDrg34b++5mamZKJ24Zll5AsCxuZj/9u5bmIkNQSPtRWfCdGRNwczIfObl+BZNjNzskPL+QmbGPBmuYVPDB1VsHJVWWSmbGLIGvRx1YVHPR4VZtd6P8t/inVnGFe32dFoxNc6mTTRgfLTNvofmeMMHvuNGPdulN7ok1nVPfeOHbuXm+6fTmY5S86JughgpkrEcZ79Xm1apl0C97KoyXsOhXACnJscet2ODRifwNYw1Uqos6JvWmmu0uF/eapZ+dyw3Ozyxy2aIQzqXlPqHB25rQnqJcubEGB+/cT/POu8efutlP0icaLZO+GLw177n2vv4mxseYesZG+jZAAlCkDB9l5/CK51xv9iYlKXdJ73SyufTIZAbzoOYGfQR+ZohRZptig0azsuRcrg8FZiajtEE3+SwdtDHni4dq2t4qd6S9i0rjhav0DlvkMnPuXaHtBFD89ZhTRtdzpgY4//9h7u5+LwJfnzAkS6+Evi1Ox7jdz96J5smRl2ztglBGiCuEUUknYtOpETYIpnz3xUyL1T5K/2sxrUu7muJDwAqaIJV0ykeLZkcJgzitTvkuY6gfTJCao4VySBVbSb4jvF+X4shm3rW5N4GCcA0UNMA0yBstPil936HBx+bW7TRxaobsb1/qst/ffd3kKCBMc3Uk9LIny9VkyMPpYpePt1hHvflknmx2fnXElQdZwuouOnUsjYc0X1CjYnvM6x6TZak4n2SB3+qMoumFhot8mMpSbLlHHyfijCdiSmk3W7x8FTCL737O8SJzftSVPMAXLO6Kq9773f43qGIkXabGE9m11fDzRJqyu8uNJZoGteiTFQLplIxrYvKpU6OC8h8zQSFypREjtDbXJKs2llr4z612zUeSnKXmuPVxoOCF6RS0fI+aO9JyDV1eixtFvcVROefDtm0cYwv3HqY3//onX07MSWJM0d2XXU313zrMTZNjBGpe4ZKmA12tVnzdq6dc4+GmRdfK1UvRn1aF5bRSRREsDbGqp0FMg6XndJRPIeNlMzhu+rRrgkeNcfrvB8oiy9gnvqY5z3bPdQTIHtJZtN6Yrs+1JEGbN40xp985vtcdePDhEG50cXbzZ++6VHe/Ml7OXOTm7YL41x03qvhO+znk7dXG0jK6dEB0pfLoCqbapoXk/OaCI6jNtIwivtPY5A0xzrSne4i2i43LqxF9KuKp99idg3l67R4vIzc4SUFL5dm1ztS+xLO5G0Ogqtwijs7PjrC69//7zzj3A1sO3cDiXV3Bka455EZXve+fYy2R1LzooFI6tVITQ2/ZLEzjaqNt3k9II94Hw/GPBHU2Mu138FazndwH6IBNd2kNVZTKdzlktUIbdeiPT8Mfu2HPqbRPJOpUryWiua6gJt0RarXQDaJSzrNluIbPxpZn4tGs8V0ZHjtX9zmputN39fpJfzCu2/j8JzQbLWwuEqlNY10+q6w9Pw8H/I45PFaOP7ldNbIqq9ZebKYmwaL9hqh7RY5nM2tB9CbijoCXcd+ThL00SbFecWy6+pq+cVz80NWh5TKdZJqTxGnYY3zemAaxIRsHB/l29/v8ut/fRdGhMAIb/zbe/iXu2fTFancMCqMuzd3z5ncL5i9KyfoQnFdOG395DKALNcaFBCDQLc3FTkNnUa9ZHJMTk52pmYOdFyDYXE187WOfuZHem7etFXMv34BUyS/OjdJoNj8okCY888IkY04c3KMv9l7iMu27WekafjLL+7nzMlxIjWI9zdnjSdpP42sf0YhLiX7os/vkgnSJy19TYw+169VuE41otCZnJzsHCmcKhpdiqpM/N8Hb5GgeZFGczZdEPokwkLFitacriN13U71xiKR1X0w1oJa0ARsGjTB2oRAFBGIrWD8EhGmsFyEGDBVzQzzSTYAmesOSO1F/a9f61C10hgxmvRuPfLHW57puO047DV0On5JlN9+5KgT7pptYRkAfaIuUN9wpPn52kdUSwC/X7jBCKjJv5t01iFjTDaw1oRS8GKkZsY8Ig9CZpjfN6N4TeGc1Bxb6PqTAaKKMRAnR9MZOSUldcHk2JXmkpgpnzEnLxYxQYCyxu7L5MKhhexOTc0C5xkSEdxAKOO24q+SzE4WT2zSD6E67VatyVAXzX7XSd/k9L3vZIIaEDMF5NylZEPvNYBVKwcwBnVTc57EWEz7eJZVz9dpucLpfkTy9mlW+qWdmqTYkOUrZK45PZ8Z0dQ/s8+hBU8sOmXZSZ2pDiqKMaiVA+6A4y6UCL3dXWs4UOyRdvJjIW1NTgClcl017TVmSXY4fYcY94H4RgwBKJR2Rc2ZkbliYiyVwP7cQFl1KuQneG6qISX09uxM3XS6j2bOvlMGg9qKRc9CP82dXVBzXguaumCKzLMkiqSuvrff+6qvq5xfMGmnCpFT5Px8tHoqJ/SFXkeZB1QTVPQUk0IVi5C79A0M+nUXSF05VHpmP2/FovErfhxL+DhPLe0E4rqOKuYBIOMuFAmddpDGJvs16YGqWfVJkU8oFjFFipdlFaxBiDGIHbxEuS45H07lfANUjSY9sMl+IOcuRUKnvZWCZuth25mNkKCBWl2GNE8iLFWLLaBNa29fgugW8hUPpGBP4WwqQRUJhKgTBe3Rh4GMu1Ak9G538Eg0t38cOYgJn0AcufFIpwWOp4getFI2bJwmWVOEihKEQhIfPBLNOQ29O8+wQkugW3uVt58zA/KgmAaFtt3TDNVGjrWEtRy3FYCgYhqAPOi4qlJsZSo3be/cGwAo7EMa+dyxp3WQmnA6vHuNBquKNFDYB2Sc9ai47ba7jXKrFpcaXsdxwstxqVp1Xf7zod41eqvb3146Wyb0vlSCEtxM3IE1NSH6yYzT1Dw4MTDEHcdRyDmbokzoq9LJSW37dmuPTosJxrGJntqejnWcPFDFBMZGc9PCxtuBnLMpaojqjOzR33j46zRGLqU3cxJ2I13HKQlVS3PMEM19Y/bPn/A8KhVCqDMpduKMbOEmCZpK/UTp61jHasBK0FSEm4CcqwXU9OXYC4BiridJfl1PY+fdOtYchCQRxVzvdvfWXDAPTo2P/9bRzXF09G4xwSQ2Xrej17HKUMWEojaZChsb/8P0OzYeGszkQJQdGrgbguulMaaoVJeDW8c6VhYqiTTGFILrp9+x8RA7NKiSGeq7j8K2VHOLfEpVXqm61iZvXMdpB1U3KkLkU0DO0Qr69YZxqvw3D0+2kpm7xIRb3IxK62bHOlYDqpiGqI0PdoOxp/POTVN15gb0bTgRZedXQt65aUowV0lzHHTeKrTrWMfKQEmkOY5gruKdm6bY+ZWwjszQz+QAYLsFSKy8N+hO/4q6lR6VddtjHSsLBQnoTseJlfe6Q9v7upL7N5jsFsuOq4LoPefcntj4U7Q2CKrJ6vdOWQ+nVVBNaG2QxMafit5zzu3suCpgtyyD0DmkYZpvIe4miB8ot451rAgUESHuJg3TfAsDWAeLmw87NGCPJM1fe/B90p747zp3OHaTua1jHScYqrGMbAq1c+Sveu950q94Li50y+KEVhV27RKO/fYZje7MPhFzJkmX9f4d6zihULUELVTtY1FrbBsb3v44u3apnyGpHxYnpYiyb5fwjo2HIPkNGiOmMnvKOtZxAiDWcS35Dd6x8RD7dsliZIaleCx2fiVk9+Vx+PoH329GNv2yzj0W4abPXMc6hgyNZOTMhp07/IH4vU96nefeIHcuwQWnwg4M2wgahx79Ao2Ry+hMxW5e2HWsY0hQG9OeDInmbog2n/1C9pGwB9vP71zFEuxgUbah7JZeFNmf06izj9ZEiNqBvpx1rGNRqI1pTYQadfZFkf05dkvPTVEwGJlhOY0kO9WwW+zIr9z/xKjRuo6gdSHdI+vmxzqOExrRmmiQdG9vRN0Xzb3vyQ95ri3lKUv3VOwWy041c+978kPxzJHLiTp7aZ/ZAE3cxDTrWMcSoFZBE9pnNog6e+OZI5cvl8yw3EGwKan50NMPxgcPvUijmffR3BgQtATVdRNkHYNBNSZoCc2NgUYz74sPHnoRH3r6weWSGY63X0bhxebXHn2VIH9C2H4C3SlAE7IZvdexjgwKakECWpMQdx5W9Hfse87+GMDxkBmGQrbU+7FHEn7p0bOCluwC+zqCdkDvKKnGDtJm83WcrlBVIEEkpLkRkk4C5v1JV3fxwbP3u1bAwb0Z/TA8khWaJcPXH7xEDW/Exq+kMdokmgHb802WZr1f9ekCVfwga9MMaIxBNNvDhJ8Qy5/G793iBrsO0KQ9KIZLLFXhylRbA/zqY88QE/+y2OTnCEeeCEA8C0nPglintXWd4KcMVEGs08ZqCJqGcNSdiuceUhP8o9rwA/zlmbcBjshXYQdpARwUJ4ZIO9VVNr0t9JuHJ00UvVjVvkxs8gLC9hZMCLYHcRdsbLPmdLf8nyAq60Rfq1C3OLqbLS4loxpMaAhbYJpgY4g7B9UE14uYT9tG41o30oT5/BgiTixhdqphH1IqTv770c1Bo/M8a5MXiCaXoLKNINxE0HLnbeSEYWOwiSLYXGjiZm8H0GzVn8qEv+sfwdJQmMVdIZ2FNp+8QtN98MrGYAJxK+CGbvVcgKQLSXwY0X0qwU3GBNcnUfvr/NXGQ9nzd2iQNs6dsL5AK5T5acURmGcr/dKjZxHqDxnsM9XGFyHmAtBzUbYSNNoEDSj2VtXE5YEmrrKslqzi7DqE4zRIfke5SCuWbsss6lbK277s3CkuJ1JaNyafh9dNsC7llbjSbbqOoluCrjCXi8aQRJBEHYQDIA+g9g4x4a0Wcwux/DsfPHt/KSo71D1gCBW+QbDy2szb2dv2Cru3J7WJfOP9I3TDrVhzDrCVpPdkMcFWbHwWYraidhJkAmEStSNgWoi2gAbQQMI8I/za2aUFeqqL9iwVKyW2ZeZ/pnT9yI/0mPoPn1QhxAAREKHSBdtFzBzKFOgRt2alPYAJ96tNDhA07wcOYOwjtOID/OmT52peLuzcG7Bvuw7bPh4Eq188ZwRH2LsXbuhD8jrs1CYHDzRpj7SJem26SYu4O0IrHEFSG0ajNlHcxpgQEpBgBAKDJkrQaIE0SJZQAgYGkmh0GSldOoLG7JLjhkYkURcJBBKLJnMQgLUxjbCDNNxi75p06cZzhK05WkGXRrNDZ67Dlq09dktvsBeqcNnegO3b3Sygq0DgKlaf0LVQYSfCvj0COwpzMOyFfQeVbTtOqB22DtL6zx5h2xbJ5mDeh8IenPyX1mlopbBGCT0osgoi7NolsCs/tW9PmrYd5VsO7C2nefty3rusm5aBvcd/y9btFdKlS0Zt21E4vgs3GsTvrz2irmMdpyX+fz7+cO9Id/qhAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("loc-theme")||"noite")}catch(e){}</script>
+<style>
+/* ============================================================
+   Localizador v3 — iOS Native · 5 temas completos · chat · chamada
+   ============================================================ */
+:root{
+  --bg:#000000; --bg-grouped:#0d0d0f;
+  --fill-1:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36); --fill-3:rgba(118,118,128,.55);
+  --card:rgba(28,28,30,.86); --card-2:rgba(44,44,46,.72);
+  --hairline:rgba(84,84,88,.65);
+  --label:rgba(255,255,255,.92); --label-2:rgba(235,235,245,.6); --label-3:rgba(235,235,245,.3);
+  --blue:#0a84ff; --green:#30d158; --red:#ff453a; --orange:#ff9f0a; --arrow:#30d158;
+  --nav:rgba(10,10,12,.72); --mat:rgba(44,44,46,.9); --tick:rgba(235,235,245,.22);
+  --icon-bg:linear-gradient(180deg,#2f9bff,#0a6cff);
+  --bg-glow:radial-gradient(130% 70% at 50% -10%, rgba(10,132,255,.14), transparent 60%);
+  --map-filter:invert(.92) hue-rotate(180deg) brightness(.92) contrast(.92);
+  --sheet-ease:cubic-bezier(.32,.72,0,1); --press-ease:cubic-bezier(.23,1,.32,1);
+  --r-card:12px; --r-btn:14px;
+}
+[data-theme="neve"]{
+  --bg:#f2f2f7; --bg-grouped:#f2f2f7;
+  --fill-1:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.16); --fill-3:rgba(118,118,128,.28);
+  --card:#ffffff; --card-2:rgba(255,255,255,.85); --hairline:rgba(60,60,67,.29);
+  --label:rgba(0,0,0,.92); --label-2:rgba(60,60,67,.6); --label-3:rgba(60,60,67,.3);
+  --nav:rgba(249,249,251,.75); --mat:rgba(250,250,252,.92); --tick:rgba(60,60,67,.3);
+  --icon-bg:linear-gradient(180deg,#3ba0ff,#0a84ff); --bg-glow:none; --map-filter:none;
+  color-scheme:light;
+}
+[data-theme="meia-noite"]{
+  --bg:#000000; --bg-grouped:#000000;
+  --fill-1:rgba(118,118,128,.18); --fill-2:rgba(118,118,128,.28); --fill-3:rgba(118,118,128,.5);
+  --card:#141416; --card-2:#1c1c1f; --hairline:rgba(70,70,74,.55);
+  --blue:#bf5af2; --green:#da62ff; --arrow:#da62ff; --orange:#ff9f0a;
+  --icon-bg:linear-gradient(180deg,#a05ae0,#7a2fd0); --bg-glow:none;
+}
+[data-theme="aurora"]{
+  --bg:#04121e; --bg-grouped:#03101a;
+  --fill-1:rgba(120,190,210,.16); --fill-2:rgba(120,190,210,.24); --fill-3:rgba(120,190,210,.42);
+  --card:rgba(12,44,58,.78); --card-2:rgba(16,58,74,.7); --hairline:rgba(90,170,190,.28);
+  --label:rgba(230,248,252,.94); --label-2:rgba(190,228,238,.62); --label-3:rgba(190,228,238,.32);
+  --blue:#40c8e0; --green:#64d2ff; --arrow:#64d2ff; --nav:rgba(4,18,30,.6); --mat:rgba(10,40,52,.9);
+  --tick:rgba(190,228,238,.24);
+  --icon-bg:linear-gradient(180deg,#5ad5e8,#1e9db8);
+  --bg-glow:radial-gradient(130% 70% at 50% -10%, rgba(64,200,224,.28), transparent 62%), linear-gradient(180deg, rgba(10,60,80,.25), transparent 40%);
+  --map-filter:invert(.92) hue-rotate(160deg) brightness(.9) saturate(1.25) contrast(.95);
+}
+[data-theme="crepusculo"]{
+  --bg:#150e0c; --bg-grouped:#120c0a;
+  --fill-1:rgba(230,170,130,.16); --fill-2:rgba(230,170,130,.24); --fill-3:rgba(230,170,130,.42);
+  --card:rgba(48,30,24,.82); --card-2:rgba(60,38,30,.7); --hairline:rgba(220,150,110,.26);
+  --label:rgba(255,238,228,.94); --label-2:rgba(235,200,180,.62); --label-3:rgba(235,200,180,.32);
+  --blue:#ff9f0a; --green:#ffd60a; --arrow:#ffd60a; --nav:rgba(21,14,12,.6); --mat:rgba(48,30,24,.9);
+  --tick:rgba(235,200,180,.24);
+  --icon-bg:linear-gradient(180deg,#ffb340,#e06a1f);
+  --bg-glow:radial-gradient(130% 70% at 50% -10%, rgba(255,120,60,.22), transparent 60%), linear-gradient(180deg, rgba(80,40,20,.2), transparent 40%);
+  --map-filter:invert(.9) hue-rotate(-30deg) brightness(.92) saturate(1.1) contrast(.95);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; height:100%}
+body{
+  background:#000; color:var(--label);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  font-size:17px; line-height:1.45;
+  display:flex; justify-content:center; height:100dvh; overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#app{width:100%; max-width:430px; height:100dvh; display:flex; flex-direction:column; position:relative; background:var(--bg); overflow:hidden}
+#app::before{content:""; position:absolute; inset:0; background:var(--bg-glow); pointer-events:none; z-index:0}
+#app > *{position:relative; z-index:1}
+#app > .sheet, #app > .sheet-backdrop, #app > .call-screen, #app > .call-pip, #app > .call-return{position:absolute}
+@media (min-width:520px){ #app{border-left:1px solid var(--hairline); border-right:1px solid var(--hairline)} }
+button,input,select{font:inherit; color:inherit}
+button{cursor:pointer; border:none; background:none; padding:0; border-radius:12px; color:var(--blue)}
+input{background:var(--fill-2); border:none; border-radius:12px; padding:12px 14px; width:100%; font-size:17px; outline:none; -webkit-appearance:none; appearance:none}
+input::placeholder{color:var(--label-3)}
+input:focus{box-shadow:0 0 0 3px color-mix(in srgb, var(--blue) 35%, transparent)}
+svg.icon{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none}
+
+
+.pressable{transition:transform 60ms ease-out, opacity 120ms ease-out; user-select:none; -webkit-user-select:none}
+.pressable:active{transform:scale(.96); opacity:.85}
+:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+input:focus-visible{outline:none}
+
+/* ---------- nav bar ---------- */
+.navbar{
+  display:flex; align-items:center; gap:10px;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;
+  background:var(--nav); backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border-bottom:.5px solid var(--hairline);
+}
+.navbar .title{font-size:17px; font-weight:600; letter-spacing:-.02em; flex:1; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nav-slot{width:64px; display:flex; gap:14px; align-items:center; justify-content:flex-end}
+.nav-slot.lead{justify-content:flex-start}
+.icon-btn{color:var(--blue); display:flex; padding:4px}
+.status-dot{width:9px; height:9px; border-radius:50%; background:var(--label-3); flex:none; transition:background 200ms ease-out}
+.status-dot.on{background:var(--green)} .status-dot.off{background:var(--red)}
+.nav-pill{display:flex; align-items:center; gap:7px; color:var(--label-2); font-size:15px; font-weight:500}
+.nav-pill b{color:var(--label); font-weight:600; letter-spacing:.08em; font-size:14px}
+
+/* ---------- tela inicial ---------- */
+#screen-home{flex:1; overflow-y:auto; display:flex; flex-direction:column; align-items:center; padding:calc(env(safe-area-inset-top) + 36px) 24px calc(env(safe-area-inset-bottom) + 28px)}
+.app-icon{width:84px; height:84px; border-radius:19px; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px color-mix(in srgb, var(--blue) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.25); margin-bottom:20px}
+.app-icon svg{width:84px; height:84px; display:block; border-radius:19px}
+h1{font-size:30px; font-weight:700; letter-spacing:-.03em; margin:0 0 6px}
+.subtitle{color:var(--label-2); font-size:15px; text-align:center; margin:0 0 24px; max-width:300px}
+.home-form{width:100%; display:flex; flex-direction:column; gap:12px}
+.field{background:var(--fill-1); border-radius:var(--r-card); overflow:hidden}
+.field input{background:transparent; border-radius:0}
+.field input:focus{box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--blue) 35%, transparent)}
+.btn-primary{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:50px; border-radius:var(--r-btn); background:var(--blue); color:#fff; font-size:17px; font-weight:600; letter-spacing:-.01em; transition:transform 60ms ease-out}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:50px; border-radius:var(--r-btn); background:var(--fill-1); color:var(--blue); font-size:17px; font-weight:600; transition:transform 60ms ease-out}
+.btn-secondary:active{transform:scale(.97)}
+.join-row{display:flex; gap:10px}
+.join-row input{flex:1; text-transform:uppercase; letter-spacing:.14em; font-weight:600}
+.join-row .btn-secondary{width:auto; padding:0 20px; min-height:48px; align-self:stretch}
+.feat-row{display:flex; gap:10px}
+.feat-chip{flex:1; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; border-radius:12px; background:var(--fill-1); color:var(--label-2); font-size:15px; font-weight:600; border:1px solid transparent; transition:background 160ms ease-out, color 160ms ease-out}
+.feat-chip svg{width:18px; height:18px}
+.feat-chip.on{background:color-mix(in srgb, var(--blue) 22%, transparent); color:var(--blue)}
+.feat-note{color:var(--label-3); font-size:12px; text-align:center; margin-top:-4px}
+.legal{margin-top:auto; padding-top:22px; color:var(--label-3); font-size:12px; text-align:center; max-width:300px}
+.home-anim{animation:rise 420ms var(--press-ease) both}
+.home-anim.d1{animation-delay:60ms}.home-anim.d2{animation-delay:120ms}.home-anim.d3{animation-delay:180ms}
+@keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+/* ---------- segmented control ---------- */
+.segmented{position:relative; display:flex; margin:12px 16px 8px; background:var(--fill-1); border-radius:9px; padding:2px; height:34px}
+.segmented .thumb{position:absolute; top:2px; left:2px; height:30px; width:calc(50% - 2px); border-radius:7px; background:var(--fill-3); box-shadow:0 2px 6px rgba(0,0,0,.35); transition:transform 220ms var(--press-ease); will-change:transform}
+.segmented button{position:relative; z-index:1; flex:1; color:var(--label-2); font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px; transition:color 180ms ease-out; border-radius:7px}
+.segmented button[aria-selected="true"]{color:var(--label)}
+
+/* ---------- conteúdo ---------- */
+#view{flex:1; min-height:0; position:relative; overflow:hidden}
+.page{position:absolute; inset:0; display:none; opacity:0; transition:opacity 180ms ease-out}
+.page.active{display:block; opacity:1}
+
+#page-compass{display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:12px 20px}
+#page-compass.active{display:flex}
+#compass{width:min(72vw,270px); aspect-ratio:1; touch-action:none; cursor:pointer}
+#peer-card{width:min(320px,100%); background:var(--card); border-radius:16px; padding:14px 18px; display:flex; align-items:center; gap:14px; border:.5px solid var(--hairline)}
+.avatar{width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:#fff; flex:none; position:relative; letter-spacing:.02em; background:var(--fill-2); background-size:cover; background-position:center; overflow:hidden}
+.avatar img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+#peer-card .col{flex:1; min-width:0}
+#peer-name{font-weight:600; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#dist-big{font-size:28px; font-weight:700; letter-spacing:-.03em; color:var(--green); font-variant-numeric:tabular-nums; line-height:1.2}
+#peer-meta{color:var(--label-2); font-size:12px; font-variant-numeric:tabular-nums}
+#north-hint{color:var(--label-3); font-size:12px; text-align:center; max-width:290px; min-height:16px}
+#gps-status{color:var(--orange); font-size:13px; text-align:center; max-width:300px; min-height:18px}
+.searching-ring{position:absolute; inset:-5px; border-radius:50%; border:2px solid var(--blue); opacity:0; pointer-events:none}
+.searching .searching-ring{animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.8); opacity:.55} 70%{transform:scale(1.35); opacity:0} 100%{opacity:0}}
+
+/* mapa */
+#map{position:absolute; inset:0; z-index:0; background:var(--bg-grouped)} /* z-index:0 isola os panes do Leaflet — botões/pill (z 30) ficam sempre por cima */
+#map .leaflet-tile-pane{filter:var(--map-filter); transition:filter 300ms ease-out}
+.you-marker,.peer-marker{display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#fff; width:36px; height:36px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 3px 10px rgba(0,0,0,.5); background-size:cover; background-position:center; overflow:hidden; position:relative}
+.you-marker img,.peer-marker img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{background:var(--mat)!important; color:var(--label-3)!important; font-size:10px!important}
+.leaflet-control-attribution a{color:var(--label-2)!important}
+.leaflet-bar a{background:var(--card-2)!important; color:var(--label)!important; border-color:var(--hairline)!important}
+.map-ctrl{position:absolute; right:12px; bottom:18px; display:flex; flex-direction:column; gap:10px; z-index:30}
+.map-ctrl button{width:44px; height:44px; border-radius:50%; background:var(--card); border:.5px solid var(--hairline); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 4px 14px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; color:var(--blue)}
+.map-ctrl button:disabled{opacity:.4}
+.map-info{position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:30; display:flex; align-items:center; gap:8px;
+  background:var(--mat); border:.5px solid var(--hairline); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-radius:999px; padding:8px 14px; font-size:14px; font-weight:600; box-shadow:0 4px 16px rgba(0,0,0,.3); max-width:92%}
+.map-info .mi-avatar{width:24px; height:24px; font-size:10px}
+.map-info .mi-dist{color:var(--green); font-variant-numeric:tabular-nums}
+.map-info small{color:var(--label-2); font-weight:400; font-size:11px; font-variant-numeric:tabular-nums}
+
+/* ---------- FABs (chat / voz) ---------- */
+.fabs{position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:10px; z-index:45}
+.fab{width:44px; height:44px; border-radius:50%; background:var(--card); border:.5px solid var(--hairline);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 4px 14px rgba(0,0,0,.35);
+  display:flex; align-items:center; justify-content:center; color:var(--blue); position:relative}
+.fab:disabled{opacity:.4}
+.fab .badge{position:absolute; top:-4px; right:-4px; min-width:19px; height:19px; border-radius:10px; background:var(--red); color:#fff;
+  font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 5px; border:2px solid var(--bg)}
+.fab .badge.hidden{display:none}
+
+/* ---------- barra inferior ---------- */
+.accessory{
+  display:flex; align-items:center; gap:10px; padding:8px 16px calc(env(safe-area-inset-bottom) + 10px);
+  background:var(--nav); backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border-top:.5px solid var(--hairline);
+}
+.mode-chip{display:flex; align-items:center; gap:8px; background:var(--fill-1); border-radius:999px; padding:9px 16px; color:var(--label); font-size:14px; font-weight:500; flex:1; text-align:left}
+.mode-chip svg{width:17px; height:17px; color:var(--green)}
+.mode-chip small{color:var(--label-2); font-weight:400}
+
+/* ---------- sheets ---------- */
+.sheet-backdrop{position:absolute; inset:0; z-index:50; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity 280ms ease-out; backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px)}
+.sheet{position:absolute; left:0; right:0; bottom:0; z-index:60; background:var(--bg-grouped); border-radius:16px 16px 0 0; padding:8px 16px calc(env(safe-area-inset-bottom) + 16px); max-height:86%; overflow-y:auto; transform:translateY(102%); transition:transform 340ms var(--sheet-ease); box-shadow:0 -10px 40px rgba(0,0,0,.55)}
+.grabber{width:38px; height:5px; border-radius:3px; background:var(--fill-3); margin:4px auto 10px}
+.sheet-head{display:flex; align-items:center; margin-bottom:8px}
+.sheet-head h2{font-size:19px; font-weight:700; letter-spacing:-.02em; margin:0; flex:1}
+.sheet-head .done{font-size:17px; font-weight:600; color:var(--blue); padding:6px 2px}
+.sheet-backdrop.show{opacity:1; pointer-events:auto}
+.sheet.open{transform:translateY(0)}
+
+.group{background:var(--card); border-radius:var(--r-card); margin-bottom:22px; border:.5px solid var(--hairline); overflow:hidden}
+.group .row{display:flex; align-items:center; gap:12px; padding:12px 16px; min-height:48px; position:relative}
+.group .row + .row::before{content:""; position:absolute; top:0; left:16px; right:0; height:.5px; background:var(--hairline)}
+.group .row .rlabel{flex:1; font-size:16px; min-width:0}
+.group .row .rvalue{color:var(--label-2); font-size:16px; display:flex; align-items:center; gap:6px; text-align:right}
+.group .row input{background:transparent; padding:0; font-size:16px}
+.group .row input:focus{box-shadow:none}
+.group .row .check{color:var(--blue); width:20px; display:flex; justify-content:center}
+.group-title{font-size:13px; color:var(--label-2); text-transform:uppercase; letter-spacing:.05em; margin:0 16px 8px; font-weight:500}
+.group-note{color:var(--label-3); font-size:13px; margin:-14px 16px 22px; line-height:1.4}
+.row-btn{width:100%; text-align:left; color:var(--label)}
+.row-btn:active{background:var(--fill-2)}
+.destructive{color:var(--red)}
+.swatches{display:flex; gap:4px; margin-left:6px}
+.swatches i{width:14px; height:14px; border-radius:50%; border:.5px solid var(--hairline)}
+.row .switch{margin-left:auto}
+.photo-btn{display:flex; align-items:center; gap:12px; width:100%; text-align:left; color:var(--label)}
+.photo-btn .ph{width:44px; height:44px}
+
+.switch{position:relative; width:51px; height:31px; flex:none}
+.switch input{position:absolute; opacity:0; width:100%; height:100%; margin:0; z-index:2; cursor:pointer}
+.switch .knob{position:absolute; inset:0; background:var(--fill-2); border-radius:31px; transition:background 200ms ease-out}
+.switch .knob::after{content:""; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.35); transition:transform 220ms var(--press-ease)}
+.switch input:checked + .knob{background:var(--green)}
+.switch input:checked + .knob::after{transform:translateX(20px)}
+
+/* ---------- chat ---------- */
+.chat-list{height:min(46vh,380px); overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:6px 2px 12px}
+.chat-msg{max-width:78%; padding:8px 13px; border-radius:16px; font-size:15px; line-height:1.35; word-wrap:break-word; animation:rise 220ms var(--press-ease)}
+.chat-msg.mine{align-self:flex-end; background:var(--blue); color:#fff; border-bottom-right-radius:5px}
+.chat-msg.theirs{align-self:flex-start; background:var(--card-2); color:var(--label); border:.5px solid var(--hairline); border-bottom-left-radius:5px}
+.chat-msg .who{font-size:11px; font-weight:700; opacity:.75; margin-bottom:2px}
+.chat-msg .when{font-size:10px; opacity:.55; text-align:right; margin-top:3px; font-variant-numeric:tabular-nums}
+.chat-empty{color:var(--label-3); text-align:center; font-size:13px; margin:auto; padding:30px 0}
+.chat-input-row{display:flex; gap:8px; align-items:flex-end}
+.chat-input-row input{border-radius:999px}
+.chat-input-row .send{width:42px; height:42px; flex:none; border-radius:50%; background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center}
+.chat-input-row .send:disabled{opacity:.4}
+
+/* ---------- chamada ---------- */
+.call-screen{position:absolute; inset:0; z-index:90; display:none; background:#0a0a0c; flex-direction:column}
+.call-screen.active{display:flex}
+.call-bg{position:absolute; inset:0; background:#0a0a0c}
+video{background:#111}
+.call-remote{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.call-local{position:absolute; right:14px; bottom:calc(env(safe-area-inset-bottom) + 116px); width:104px; height:138px; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.25); background:#111; box-shadow:0 6px 20px rgba(0,0,0,.5); z-index:5}
+.call-local video, .call-pip video, .pipvideo{width:100%; height:100%; object-fit:cover; transform:scaleX(-1)}
+.call-remote{transform:none}
+.call-head{position:relative; z-index:5; padding:calc(env(safe-area-inset-top) + 18px) 20px 0; text-align:center; color:#fff; background:linear-gradient(180deg, rgba(0,0,0,.55), transparent); padding-bottom:24px}
+.call-head .name{font-size:22px; font-weight:700; letter-spacing:-.02em}
+.call-head .status{color:rgba(255,255,255,.7); font-size:14px; margin-top:3px; font-variant-numeric:tabular-nums}
+.call-center{flex:1; position:relative; display:flex; align-items:center; justify-content:center}
+.call-center .big-avatar{width:110px; height:110px; border-radius:50%; background:var(--fill-2); background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; color:#fff; font-size:34px; font-weight:700; box-shadow:0 0 0 10px rgba(255,255,255,.04), 0 0 0 22px rgba(255,255,255,.02)}
+.call-center .big-avatar img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%}
+.call-controls{position:relative; z-index:5; display:flex; justify-content:center; align-items:center; gap:16px; padding:22px 16px calc(env(safe-area-inset-bottom) + 26px); background:linear-gradient(0deg, rgba(0,0,0,.55), transparent)}
+.call-btn{width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,.18); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; color:#fff; transition:background 160ms ease-out, transform 60ms ease-out}
+.call-btn:active{transform:scale(.94)}
+.call-btn.off{background:#fff; color:#000}
+.call-btn.end{background:var(--red)}
+.call-btn.accept{background:var(--green); width:66px; height:66px}
+.call-btn.small{width:48px; height:48px}
+.call-incoming{position:absolute; inset:0; z-index:6; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:rgba(0,0,0,.55); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px)}
+.call-incoming.active{display:flex}
+.call-incoming .name{font-size:24px; font-weight:700; color:#fff}
+.call-incoming .sub{color:rgba(255,255,255,.65); font-size:14px}
+.call-incoming .acts{display:flex; gap:60px; margin-top:26px}
+.call-incoming .acts .lbl{color:rgba(255,255,255,.7); font-size:13px; text-align:center; margin-top:8px}
+
+/* PiP da chamada minimizada */
+.call-pip{position:absolute; top:8px; right:10px; width:92px; height:122px; border-radius:12px; overflow:hidden; z-index:85; display:none;
+  border:1.5px solid rgba(255,255,255,.3); box-shadow:0 8px 26px rgba(0,0,0,.55); background:#111}
+.call-pip.active{display:block}
+.call-pip .pip-x{position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.45); color:#fff; font-size:26px; font-weight:700}
+.call-pip.show-x .pip-x{display:flex}
+.call-return{position:absolute; top:8px; right:10px; z-index:84; display:none; align-items:center; gap:8px;
+  background:var(--mat); border:.5px solid var(--hairline); border-radius:999px; padding:8px 14px; color:var(--label); font-size:13px; font-weight:600;
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.call-return.active{display:flex}
+.call-return .live{width:8px; height:8px; border-radius:50%; background:var(--green); animation:blink 1.6s ease-out infinite}
+@keyframes blink{50%{opacity:.35}}
+
+.invite-code{display:flex; flex-direction:column; align-items:center; gap:4px; padding:20px 0 16px}
+.invite-code .code{font-size:44px; font-weight:700; letter-spacing:.18em; font-variant-numeric:tabular-nums; text-indent:.18em}
+.invite-code .hint{color:var(--label-2); font-size:13px}
+.link-box{display:flex; align-items:center; gap:8px; background:var(--fill-1); border-radius:10px; padding:11px 14px; color:var(--label-2); font-size:13px; white-space:nowrap; overflow:hidden}
+.link-box span{overflow:hidden; text-overflow:ellipsis}
+
+#toast{
+  position:absolute; left:50%; transform:translate(-50%,-16px); top:calc(env(safe-area-inset-top) + 64px);
+  z-index:96; display:flex; align-items:center; gap:8px;
+  background:var(--mat); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border:.5px solid var(--hairline); border-radius:999px; padding:10px 18px; font-size:14px; font-weight:500;
+  opacity:0; pointer-events:none; transition:opacity 220ms ease-out, transform 280ms var(--press-ease);
+  max-width:88%; box-shadow:0 8px 30px rgba(0,0,0,.5); color:var(--label);
+}
+#toast.show{opacity:1; transform:translate(-50%,0)}
+#toast svg{width:18px; height:18px; color:var(--green)}
+
+@media (prefers-reduced-motion:reduce){
+  .home-anim,.chat-msg{animation:none}
+  .sheet{transition:opacity 160ms ease-out; transform:none}
+  .sheet:not(.open){opacity:0}
+  .segmented .thumb,.switch .knob::after{transition:opacity 160ms ease-out}
+  .searching .searching-ring,.call-return .live{animation:none}
+  .page{transition:none}
+  #toast{transition:opacity 160ms ease-out}
+}
+
+/* ---------- desktop: app como site ---------- */
+@media (min-width:900px){
+  body{ background:var(--bg); }
+  #app{ max-width:none; border-left:none; border-right:none; }
+  .navbar{ padding-left:28px; padding-right:28px; }
+  .segmented{ margin:14px auto 10px; width:min(420px, calc(100% - 56px)); }
+  #page-compass{ padding:24px 20px; }
+  #compass{ width:340px; }
+  .peer-card{ width:min(520px, calc(100% - 48px)); }
+  #north-hint, #gps-status{ max-width:560px; }
+  .accessory{ padding-left:calc(50% - 260px); padding-right:calc(50% - 260px); }
+  .fabs{ top:86px; right:28px; }
+  .map-ctrl{ right:28px; }
+  #app .sheet{ left:50%; right:auto; transform:translate(-50%, 102%); width:min(560px, 96%); border-radius:18px 18px 0 0; }
+  #app .sheet.open{ transform:translate(-50%, 0); }
+  #screen-home{ max-width:560px; margin:0 auto; width:100%; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TELA INICIAL ============ -->
+  <div id="screen-home">
+    <div class="app-icon home-anim" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="lgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ba0ff"/><stop offset="1" stop-color="#0064e0"/></linearGradient>
+          <linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1478ff"/><stop offset="1" stop-color="#0064e0"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="100" height="100" rx="24" fill="url(#lgrad)"/>
+        <circle cx="50" cy="40.5" r="20.5" fill="#fff"/>
+        <path d="M33.8 53.1 L66.2 53.1 L50 74 Z" fill="#fff"/>
+        <path d="M50 23.3 L62.3 44.2 L50 38.9 L37.7 44.2 Z" fill="url(#agrad)"/>
+      </svg>
+    </div>
+    <h1 class="home-anim d1">People Locator</h1>
+    <p class="subtitle home-anim d1">Share an invite, follow the arrow, chat and call — everything inside one room.</p>
+    <div class="home-form home-anim d2">
+      <div class="field"><input id="in-name" placeholder="Your name" maxlength="20" autocomplete="off"></div>
+      <button class="btn-primary pressable" id="btn-create">Create room</button>
+      <div class="feat-row" role="group" aria-label="Room features">
+        <button class="feat-chip pressable on" id="feat-chat" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg>
+          Chat
+        </button>
+        <button class="feat-chip pressable on" id="feat-voice" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+          Voice
+        </button>
+      </div>
+      <p class="feat-note" id="feat-note">Applies to whoever joins with your invite.</p>
+      <div class="join-row">
+        <input id="in-code" placeholder="Code" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="Room code">
+        <button class="btn-secondary pressable" id="btn-join">Join</button>
+      </div>
+      <input id="in-pass" placeholder="Room password (optional)" maxlength="32" autocomplete="off" aria-label="Senha da sala">
+    </div>
+    <p class="legal home-anim d3">Messages and calls travel through the room's own encryption and nothing gets stored.</p>
+  </div>
+
+  <!-- ============ TELA PRINCIPAL ============ -->
+  <div id="screen-main" style="display:none; flex-direction:column; flex:1; min-height:0">
+    <div class="navbar">
+      <div class="nav-slot lead">
+        <span class="status-dot" id="conn" title="Connecting…"></span>
+        <span class="nav-pill">Room <b id="room-code"></b></span>
+      </div>
+      <span class="title">People Locator</span>
+      <div class="nav-slot">
+        <button class="icon-btn pressable" id="btn-invite" aria-label="Share invite">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        </button>
+        <button class="icon-btn pressable" id="btn-settings" aria-label="Settings">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56h.08a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="segmented" role="tablist" aria-label="View">
+      <div class="thumb" id="seg-thumb"></div>
+      <button role="tab" id="tab-compass" aria-selected="true">
+        <svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.2,13.2 8.5,15.5 10.8,10.8"/></svg>
+        Compass
+      </button>
+      <button role="tab" id="tab-map" aria-selected="false">
+        <svg class="icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
+        Map
+      </button>
+    </div>
+
+    <div id="view">
+      <div id="page-compass" class="page active">
+        <svg id="compass" viewBox="0 0 300 300" aria-label="Compass">
+          <defs>
+            <clipPath id="meClip"><circle cx="150" cy="150" r="26"/></clipPath>
+            <filter id="arrShadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3.2" flood-color="rgba(0,0,0,.45)"/>
+            </filter>
+          </defs>
+          <circle cx="150" cy="150" r="139" fill="var(--fill-1)" stroke="var(--hairline)" stroke-width="1"/>
+          <g id="ticks" stroke="var(--tick)"></g>
+          <g id="north-label">
+            <text x="150" y="34" text-anchor="middle" fill="var(--label-2)" font-size="17" font-weight="700" font-family="inherit">N</text>
+            <text x="268" y="157" text-anchor="middle" fill="var(--label-3)" font-size="13" font-weight="600" font-family="inherit">E</text>
+            <text x="150" y="278" text-anchor="middle" fill="var(--label-3)" font-size="13" font-weight="600" font-family="inherit">S</text>
+            <text x="32" y="157" text-anchor="middle" fill="var(--label-3)" font-size="13" font-weight="600" font-family="inherit">W</text>
+          </g>
+          <!-- seta flutuante arredondada -->
+          <g id="arrow" opacity="0" filter="url(#arrShadow)">
+            <path d="M150 38 C 145.9 38 142.7 40.4 141.1 44 L 132.2 63.2 C 130 68 133.6 73.5 139 73.5 L 161 73.5 C 166.4 73.5 170 68 167.8 63.2 L 158.9 44 C 157.3 40.4 154.1 38 150 38 Z" fill="var(--arrow)"/>
+          </g>
+          <!-- centro da bússola = pessoa rastreada -->
+          <circle id="ctr-bg" cx="150" cy="150" r="27" fill="var(--fill-2)"/>
+          <image id="ctr-photo" x="123" y="123" width="54" height="54" clip-path="url(#meClip)" preserveAspectRatio="xMidYMid slice" style="display:none"/>
+          <circle id="ctr-ring" cx="150" cy="150" r="27" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.5"/>
+          <text id="ctr-initials" x="150" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="inherit"></text>
+        </svg>
+        <div id="peer-card">
+          <div class="avatar" id="peer-avatar"><span id="peer-avatar-text">··</span><div class="searching-ring"></div></div>
+          <div class="col">
+            <div id="peer-name">Looking for someone…</div>
+            <div id="peer-meta">Share the invite to get started</div>
+          </div>
+          <div id="dist-big">—</div>
+        </div>
+        <div id="north-hint"></div>
+        <div id="gps-status"></div>
+      </div>
+
+      <div id="page-map" class="page">
+        <div id="map"></div>
+        <div class="map-info" id="map-info" style="display:none">
+          <span class="avatar mi-avatar" id="mi-avatar"><span id="mi-avatar-text"></span></span>
+          <span id="mi-name"></span> <span class="mi-dist" id="mi-dist"></span> <small id="mi-acc"></small>
+        </div>
+        <div class="map-ctrl">
+          <button id="btn-center-peer" disabled aria-label="Centralizar na outra pessoa">
+            <svg class="icon" style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          </button>
+          <button id="btn-center-me" aria-label="Centralizar em mim">
+            <svg class="icon" style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- FABs chat / voz -->
+      <div class="fabs" id="fabs">
+        <button class="fab" id="fab-call" aria-label="Chamada" style="display:none">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+        </button>
+        <button class="fab" id="fab-chat" aria-label="Chat" style="display:none">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg>
+          <span class="badge hidden" id="chat-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="accessory">
+      <button class="mode-chip pressable" id="btn-mode" aria-label="Switch update mode">
+        <span id="mode-icon"></span> <span id="mode-label">Balanced</span> <small>· tap to switch</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ SHEETS ============ -->
+  <div class="sheet-backdrop" id="backdrop"></div>
+
+  <div class="sheet" id="sheet-invite" role="dialog" aria-modal="true" aria-label="Invite">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2>Invite</h2><button class="done" data-close>Close</button></div>
+    <div class="invite-code">
+      <div class="code" id="invite-code">·····</div>
+      <div class="hint" id="invite-hint"></div>
+    </div>
+    <div class="link-box"><span id="invite-link"></span>
+      <button class="icon-btn pressable" id="btn-copy" aria-label="Copy link">
+        <svg class="icon" style="width:19px;height:19px" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      </button>
+    </div>
+    <div style="height:12px"></div>
+    <button class="btn-secondary pressable" id="btn-copy-pass" style="display:none">Copy room password</button>
+    <div style="height:2px"></div>
+    <button class="btn-primary pressable" id="btn-share">Share…</button>
+  </div>
+
+  <div class="sheet" id="sheet-chat" role="dialog" aria-modal="true" aria-label="Chat">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2>Chat</h2><button class="done" data-close>Close</button></div>
+    <div class="chat-list" id="chat-list"><div class="chat-empty">No messages yet.<br>Say hi 👋</div></div>
+    <div class="chat-input-row">
+      <input id="in-chat" placeholder="Message" maxlength="500" autocomplete="off">
+      <button class="send pressable" id="btn-chat-send" aria-label="Send">
+        <svg class="icon" style="width:19px;height:19px" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-track" role="dialog" aria-modal="true" aria-label="Track a person">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2>Track</h2><button class="done" data-close>Close</button></div>
+    <div class="group" id="track-group"></div>
+    <p class="group-note">The compass follows the person you picked; the map keeps showing everyone.</p>
+  </div>
+
+  <div class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h2>Settings</h2><button class="done" data-close>Done</button></div>
+
+    <p class="group-title">Profile</p>
+    <div class="group">
+      <button class="photo-btn row pressable" id="btn-photo">
+        <span class="avatar ph" id="my-avatar"><span id="my-avatar-text"></span></span>
+        <span class="rlabel" style="flex:1">Profile photo<div style="font-size:12px;color:var(--label-3)">visible to your room</div></span>
+        <span class="check" id="btn-photo-clear" title="Remover foto" role="button" aria-label="Remove photo" style="display:none">✕</span>
+        <svg class="icon" style="width:18px;height:18px;color:var(--label-3)" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <input type="file" id="in-photo" accept="image/*" style="display:none" aria-hidden="true">
+      <div class="row"><span class="rlabel">Your name</span><input id="in-name-2" maxlength="20" style="text-align:right; flex:1.4"></div>
+      <div class="row"><span class="rlabel">Current room</span><span class="rvalue" id="set-room"></span></div>
+    </div>
+
+    <p class="group-title">Appearance</p>
+    <div class="group" id="theme-group">
+      <button class="row-btn row pressable" data-theme="noite"><span class="rlabel">Night</span><span class="swatches"><i style="background:#000"></i><i style="background:#1c1c1e"></i><i style="background:#0a84ff"></i></span><span class="check"></span></button>
+      <button class="row-btn row pressable" data-theme="neve"><span class="rlabel">Snow</span><span class="swatches"><i style="background:#f2f2f7"></i><i style="background:#fff"></i><i style="background:#0a84ff"></i></span><span class="check"></span></button>
+      <button class="row-btn row pressable" data-theme="meia-noite"><span class="rlabel">Midnight OLED</span><span class="swatches"><i style="background:#000"></i><i style="background:#141416"></i><i style="background:#bf5af2"></i></span><span class="check"></span></button>
+      <button class="row-btn row pressable" data-theme="aurora"><span class="rlabel">Aurora</span><span class="swatches"><i style="background:#04121e"></i><i style="background:#0c2c3a"></i><i style="background:#40c8e0"></i></span><span class="check"></span></button>
+      <button class="row-btn row pressable" data-theme="crepusculo"><span class="rlabel">Dusk</span><span class="swatches"><i style="background:#150e0c"></i><i style="background:#301e18"></i><i style="background:#ff9f0a"></i></span><span class="check"></span></button>
+    </div>
+    <p class="group-note">Every theme reskins the whole app — background, cards, accents, map and compass glow.</p>
+
+    <p class="group-title">People in room</p>
+    <div class="group" id="people-group"></div>
+    <p class="group-note" id="people-note"></p>
+
+    <p class="group-title">Map routes</p>
+    <div class="group" id="route-group">
+      <button class="row-btn row pressable" data-route="line"><span class="rlabel">Direct line</span><span class="rvalue"><small>dotted line to everyone</small><span class="check"></span></span></button>
+      <button class="row-btn row pressable" data-route="foot"><span class="rlabel">Walking</span><span class="rvalue"><small>sidewalks, crossings and parks</small><span class="check"></span></span></button>
+      <button class="row-btn row pressable" data-route="car"><span class="rlabel">Driving</span><span class="rvalue"><small>roads, one-ways respected</small><span class="check"></span></span></button>
+    </div>
+    <p class="group-note">Walking and driving recalculate on their own as someone moves. Route modes only draw a path to the person you track.</p>
+
+    <p class="group-title">Location</p>
+    <div class="group" id="mode-group">
+      <button class="row-btn row pressable" data-mode="precision"><span class="rlabel">Max accuracy</span><span class="rvalue"><small>GPS always on</small><span class="check"></span></span></button>
+      <button class="row-btn row pressable" data-mode="balanced"><span class="rlabel">Balanced</span><span class="rvalue"><small>recommended</small><span class="check"></span></span></button>
+      <button class="row-btn row pressable" data-mode="eco"><span class="rlabel">Battery saver</span><span class="rvalue"><small>fewer updates</small><span class="check"></span></span></button>
+    </div>
+    <p class="group-note">In Balanced mode, high-accuracy GPS kicks in automatically when the other person is under 120 m — and GPS pauses while the app is in the background.</p>
+
+    <p class="group-title">Demo</p>
+    <div class="group">
+      <div class="row">
+        <span class="rlabel">Demo mode<div style="font-size:12px;color:var(--label-3)">simulated positions, no GPS</div></span>
+        <label class="switch"><input type="checkbox" id="sw-demo" aria-label="Modo demo"><span class="knob"></span></label>
+      </div>
+    </div>
+
+    <div class="group">
+      <button class="row-btn row pressable destructive" id="btn-leave"><span class="rlabel">Leave room</span></button>
+    </div>
+    <p class="group-note" style="text-align:center">People Locator · v3.0 — AES-GCM encrypted, nothing stored.</p>
+  </div>
+
+  <!-- ============ CHAMADA ============ -->
+  <div class="call-screen" id="call-screen">
+    <video class="call-remote" id="v-remote" autoplay playsinline></video>
+    <div class="call-local" id="call-local"><video id="v-local" autoplay playsinline muted></video></div>
+    <div class="call-head">
+      <div class="name" id="call-name"></div>
+      <div class="status" id="call-status">Chamando…</div>
+    </div>
+    <div class="call-center"><div class="big-avatar" id="call-big-avatar"></div></div>
+    <div class="call-controls" id="call-controls">
+      <button class="call-btn" id="cb-cam" aria-label="Camera">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+      </button>
+      <button class="call-btn end" id="cb-end" aria-label="End call">
+        <svg class="icon" viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+      </button>
+      <button class="call-btn" id="cb-min" aria-label="Minimize">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </button>
+    </div>
+    <div class="call-incoming" id="call-incoming">
+      <div class="big-avatar" id="inc-avatar"></div>
+      <div class="name" id="inc-name"></div>
+      <div class="sub">Voice call…</div>
+      <div class="acts">
+        <div><button class="call-btn end" id="cb-decline" aria-label="Decline"><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><div class="lbl">Decline</div></div>
+        <div><button class="call-btn accept" id="cb-accept" aria-label="Accept"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><div class="lbl">Accept</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="call-pip" id="call-pip"><video id="v-pip" autoplay playsinline muted></video><div class="pip-x" id="pip-x">✕</div></div>
+  <button class="call-return" id="call-return"><span class="live"></span><span id="call-return-label">Chamada</span></button>
+
+  <div id="toast"></div>
+</div>
+
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   Localizador v3 — iOS Native
+   Sala com senha (AES-GCM) · chat · chamada WebRTC · 5 temas
+   ============================================================ */
+
+const $ = id => document.getElementById(id);
+const BROKER_URL = "wss://broker.emqx.io:8084/mqtt";
+const TOPIC_BASE = "locator50/v3/";
+const PEER_TTL = 45000;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COLORS = ["#0a84ff","#30d158","#ff9f0a","#40c8e0","#bf5af2","#ff375f","#ffd60a"];
+const LS = { get:(k,d)=>{ try{ const v=localStorage.getItem("loc-"+k); return v==null?d:v; }catch{ return d; } }, set:(k,v)=>{ try{ localStorage.setItem("loc-"+k, v); }catch{} }, del:(k)=>{ try{ localStorage.removeItem("loc-"+k); }catch{} } };
+const STUN = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+
+const state = {
+  me:   { id: uid(), name: LS.get("name",""), color: COLORS[Math.floor(Math.random()*COLORS.length)], lat:null, lng:null, acc:null, ts:0, photo: LS.get("photo","") },
+  // (campos de mapa/rastreio adicionados abaixo)
+  room: null, pass: "", topic: null, key: null,
+  client: null, connected: false,
+  peers: new Map(),
+  feat: { chat: true, voice: true },       // recursos da sala (definidos por quem criou)
+  messages: [], unread: 0,
+  call: null,                              // {peerId, pc, local, remote, micOn, camOn, status, big, minimized, startedAt, ...}
+  mode: "balanced", demo: false, demoTimer: null,
+  view: "compass",
+  map: null, youMarker: null, peerMarkers: new Map(), lines: new Map(), routeLine: null, route: null, routeDist: null, routeDur: null,
+  trackedId: null, routeMode: "line", isHost: false,
+  deviceHeading: null, hasCompass: false,
+  lastSent: 0, lastSentPos: null, lastPic: 0,
+  arrowAngle: 0, arrowTarget: 0, northAngle: 0, northTarget: 0, raf: null,
+  nearestDist: null, nearestId: null,
+};
+
+function uid(){ return Math.random().toString(36).slice(2, 10); }
+function roomCode(){ return Array.from({length:5}, () => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join(""); }
+const NAMES1 = ["Swift","Turbo","Calm","Lucky","Zigzag","Focus","Light","Comet"];
+const NAMES2 = ["Corner","Mall","Runner","Pilot","Arrow","Beacon","Radar","Scout"];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const initials = n => ((n.replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/).filter(Boolean).map(w=>w[0]).join("")) || "?").slice(0,2).toUpperCase();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const encT = new TextEncoder(), decT = new TextDecoder();
+
+/* ---------- criptografia da sala ---------- */
+const HAS_CRYPTO = !!(window.crypto && crypto.subtle);
+async function deriveTopicAndKey(room, pass){
+  if (HAS_CRYPTO){
+    const digest = await crypto.subtle.digest("SHA-256", encT.encode(room + "|" + (pass||"")));
+    const topic = TOPIC_BASE + room + "/" + b64(digest).slice(0,10);
+    const km = await crypto.subtle.importKey("raw", encT.encode(pass||room), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name:"PBKDF2", salt: encT.encode("loc50/"+room), iterations: 60000, hash: "SHA-256" }, km, { name:"AES-GCM", length: 128 }, false, ["encrypt","decrypt"]);
+    return { topic, key };
+  }
+  let h = 2166136261;
+  for (const c of room + "|" + (pass||"")){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return { topic: TOPIC_BASE + room + "/f" + (h>>>0).toString(36), key: null };
+}
+async function seal(obj){
+  if (!state.key) return JSON.stringify({ plain: obj });
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name:"AES-GCM", iv }, state.key, encT.encode(JSON.stringify(obj)));
+  return JSON.stringify({ v:1, iv: b64(iv), d: b64(ct) });
+}
+async function unseal(raw){
+  let m; try { m = JSON.parse(raw); } catch { return null; }
+  if (m && m.plain && !state.key) return m.plain;
+  if (!m || m.v !== 1 || !state.key) return null;
+  try {
+    const pt = await crypto.subtle.decrypt({ name:"AES-GCM", iv: unb64(m.iv) }, state.key, unb64(m.d));
+    return JSON.parse(decT.decode(pt));
+  } catch { return null; }
+}
+
+/* ---------- geometria ---------- */
+function haversine(a, b){
+  const R=6371000, r=Math.PI/180;
+  const dLat=(b.lat-a.lat)*r, dLng=(b.lng-a.lng)*r;
+  const h=Math.sin(dLat/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function bearing(a, b){
+  const r=Math.PI/180, y=Math.sin((b.lng-a.lng)*r)*Math.cos(b.lat*r);
+  const x=Math.cos(a.lat*r)*Math.sin(b.lat*r)-Math.sin(a.lat*r)*Math.cos(b.lat*r)*Math.cos((b.lng-a.lng)*r);
+  return (Math.atan2(y,x)/r+360)%360;
+}
+/* distância sempre na unidade do tamanho: cm → m → km */
+function fmtDist(m){
+  if (m < 1)    return { v: Math.max(0, Math.round(m*100)), u: "cm" };
+  if (m < 1000) return { v: m < 10 ? m.toFixed(1) : Math.round(m), u: "m" };
+  return { v: (m/1000).toFixed(m < 10000 ? 2 : 1), u: "km" };
+}
+
+/* ---------- conexão MQTT ---------- */
+async function connectMQTT(){
+  const { topic, key } = await deriveTopicAndKey(state.room, state.pass);
+  state.topic = topic; state.key = key;
+  const c = mqtt.connect(BROKER_URL, { clientId: "loc50_"+state.me.id+"-"+Date.now().toString(36), clean:true, reconnectPeriod: 3000, connectTimeout: 10000 });
+  state.client = c;
+  c.on("connect", async () => {
+    setConn(true);
+    c.subscribe(topic, { qos:0 });
+    sendNow(); sendPic(true);
+  });
+  c.on("close", () => setConn(false));
+  c.on("error", () => setConn(false));
+  c.on("message", async (_t, payload) => {
+    const msg = await unseal(payload.toString());
+    if (!msg) return;
+    handleMsg(msg);
+  });
+}
+function handleMsg(msg){
+  const now = Date.now();
+  if (msg.id === state.me.id) return;
+  if (msg.t === "loc" && typeof msg.lat === "number" && typeof msg.lng === "number"){
+    const p = state.peers.get(msg.id) || {};
+    state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", lat: msg.lat, lng: msg.lng, acc: msg.acc, ts: now });
+  } else if (msg.t === "pic"){
+    const p = state.peers.get(msg.id) || {};
+    state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", photo: typeof msg.photo === "string" && msg.photo.length < 40000 ? msg.photo : (p.photo||null), feat: msg.feat || p.feat, ts: now });
+    if (msg.feat){ state.feat = msg.feat; syncFeatUI(); }
+  } else if (msg.t === "msg"){
+    addChat(msg, false);
+  } else if (msg.t === "kick" && msg.to === state.me.id){
+    leaveRoom();
+    toast("The host removed you from the room", "users");
+  } else if (msg.t && msg.t.startsWith("call-")){
+    handleCallMsg(msg);
+  }
+}
+function setConn(on){
+  if (state.connected === on) return;
+  state.connected = on;
+  $("conn").className = "status-dot " + (on ? "on" : "off");
+  $("conn").title = on ? "Connected" : "Reconectando…";
+}
+function publish(obj){ 
+  if (!state.client || !state.connected || !state.topic) return;
+  seal(obj).then(p => state.client && state.client.publish(state.topic, p, {qos:0}));
+}
+function sendNow(){
+  const m = state.me;
+  if (m.lat == null || !state.connected) return;
+  state.lastSent = Date.now();
+  state.lastSentPos = { lat: m.lat, lng: m.lng };
+  publish({ t:"loc", id:m.id, name:m.name, color:m.color, lat:m.lat, lng:m.lng, acc:m.acc });
+}
+function sendPic(force){
+  if (!state.connected) return;
+  if (!force && Date.now() - state.lastPic < 60000) return;
+  state.lastPic = Date.now();
+  publish({ t:"pic", id: state.me.id, name: state.me.name, color: state.me.color, photo: state.me.photo || null, feat: state.feat });
+}
+
+/* ---------- GPS adaptativo ---------- */
+const MODES = {
+  precision: { label:"Max accuracy", icon:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>', highAccuracy: () => true,  minMoveM: 2,  minIntervalMs: 4000 },
+  balanced:  { label:"Balanced",     icon:'<svg class="icon" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>', highAccuracy: () => state.nearestDist != null && state.nearestDist < 120, minMoveM: 12, minIntervalMs: 8000 },
+  eco:       { label:"Battery saver",        icon:'<svg class="icon" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="8" rx="2"/><path d="M22 11v2"/><path d="M6 11v2M10 11v2"/></svg>', highAccuracy: () => false, minMoveM: 50, minIntervalMs: 25000 },
+};
+let geoWatch = null, keepalive = null;
+
+const GEO_LOCK = location.protocol === "file:"; // file:// não memoriza permissão: nunca reinicia o GPS
+function startGeo(){
+  if (!("geolocation" in navigator) || state.demo) return;
+  if (GEO_LOCK && geoWatch) return; // evita re-pedir permissão a cada restart
+  if (geoWatch) navigator.geolocation.clearWatch(geoWatch);
+  geoWatch = navigator.geolocation.watchPosition(onPos, onGeoErr, {
+    enableHighAccuracy: MODES[state.mode].highAccuracy(),
+    maximumAge: 5000, timeout: 30000,
+  });
+  clearInterval(state._accTimer);
+  if (!GEO_LOCK) state._accTimer = setInterval(() => {
+    const want = MODES[state.mode].highAccuracy();
+    if (want !== state._lastHigh) { state._lastHigh = want; startGeo(); }
+  }, 10000);
+  state._lastHigh = MODES[state.mode].highAccuracy();
+}
+function stopGeo(){
+  if (geoWatch){ navigator.geolocation.clearWatch(geoWatch); geoWatch = null; }
+  clearInterval(state._accTimer);
+}
+function onPos(p){
+  const m = state.me, c = p.coords;
+  const moved = state.lastSentPos ? haversine(state.lastSentPos, {lat:c.latitude, lng:c.longitude}) : Infinity;
+  const cfg = MODES[state.mode];
+  m.lat = c.latitude; m.lng = c.longitude; m.acc = c.accuracy; m.ts = Date.now();
+  $("gps-status").textContent = "";
+  const due = Date.now() - state.lastSent >= cfg.minIntervalMs;
+  if (moved >= cfg.minMoveM || due) sendNow();
+  render();
+}
+function onGeoErr(e){
+  if (state.demo) return;
+  const msgs = { 1:"Location permission denied — allow it in the browser settings.", 3:"GPS demorou demais; tentando de novo…" };
+  showGps(msgs[e.code] || "Couldn't get your location.");
+}
+function showGps(t){ $("gps-status").textContent = t; }
+
+document.addEventListener("visibilitychange", () => {
+  if (!state.room || state.demo) return;
+  if (document.hidden){ if (!GEO_LOCK) stopGeo(); }
+  else {
+    startGeo(); sendNow();
+    // voltou ao primeiro plano: garante o canal MQTT vivo (celular pode derrubar o socket em 2º plano)
+    if (state.client && !state.client.connected) state.client.reconnect();
+  }
+});
+
+/* ---------- bússola do aparelho ---------- */
+function startCompass(){
+  const handler = e => {
+    let h = null;
+    if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
+    else if (e.absolute === true && typeof e.alpha === "number") h = (360 - e.alpha) % 360;
+    if (h != null){ state.deviceHeading = h; state.hasCompass = true; }
+  };
+  if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
+    DeviceOrientationEvent.requestPermission().then(r => {
+      if (r === "granted") window.addEventListener("deviceorientation", handler, true);
+    }).catch(()=>{});
+  } else {
+    window.addEventListener("deviceorientation", handler, true);
+  }
+}
+
+/* ---------- seta com interpolação contínua ---------- */
+function shortestTo(current, target){
+  let d = (target - current) % 360;
+  if (d > 180) d -= 360; if (d < -180) d += 360;
+  return current + d;
+}
+function tickArrow(){
+  const ease = REDUCED ? 1 : 0.16;
+  state.arrowAngle = shortestTo(state.arrowAngle, state.arrowTarget);
+  state.northAngle = shortestTo(state.northAngle, state.northTarget);
+  $("arrow").setAttribute("transform", `rotate(${state.arrowAngle} 150 150)`);
+  $("north-label").setAttribute("transform", `rotate(${state.northAngle} 150 150)`);
+  if (Math.abs(state.arrowAngle - state.arrowTarget) > .3 || Math.abs(state.northAngle - state.northTarget) > .3)
+    state.raf = requestAnimationFrame(tickArrow);
+  else state.raf = null;
+}
+function requestArrowTick(){ if (!state.raf) state.raf = requestAnimationFrame(tickArrow); }
+
+/* ---------- render ---------- */
+(function buildTicks(){
+  let s = "";
+  for (let i=0; i<72; i++){
+    const a = i*5*Math.PI/180, big = i%9===0, r1 = big?117:125, r2 = 133;
+    if (i % 18 === 0) continue;
+    s += `<line x1="${150+r1*Math.sin(a)}" y1="${150-r1*Math.cos(a)}" x2="${150+r2*Math.sin(a)}" y2="${150-r2*Math.cos(a)}" stroke-width="${big?1.6:.8}" opacity="${big?1:.55}"/>`;
+  }
+  $("ticks").innerHTML = s;
+})();
+
+function render(){
+  const me = state.me, now = Date.now();
+  for (const [id,p] of state.peers) if (now - p.ts > PEER_TTL) state.peers.delete(id);
+  const peers = [...state.peers.entries()];
+  // alvo: pessoa rastreada (escolhida tocando na bússola) ou a mais próxima
+  let target = null, targetId = null, best = Infinity;
+  if (state.trackedId && state.peers.has(state.trackedId)){
+    targetId = state.trackedId; target = state.peers.get(state.trackedId);
+    best = me.lat != null ? haversine(me, target) : Infinity;
+  }
+  if (!target && me.lat != null){
+    for (const [id,p] of peers){ const d = haversine(me, p); if (d < best){ best = d; target = p; targetId = id; } }
+  }
+  state.nearestDist = target && best < Infinity ? best : null;
+  state.nearestId = targetId;
+
+  // centro da bússola = a pessoa rastreada
+  const cp = $("ctr-photo"), ci = $("ctr-initials"), cb = $("ctr-bg"), cr = $("ctr-ring");
+  if (target){
+    if (target.photo){ cp.setAttribute("href", target.photo); cp.style.display = ""; ci.textContent = ""; }
+    else { cp.style.display = "none"; ci.textContent = initials(target.name); }
+    cb.setAttribute("fill", target.color);
+    cr.setAttribute("stroke", target.color);
+  } else {
+    cp.style.display = "none"; ci.textContent = "··";
+    cb.setAttribute("fill", "var(--fill-2)");
+    cr.setAttribute("stroke", "rgba(255,255,255,.9)");
+  }
+
+  if (target && me.lat != null){
+    const d = fmtDist(best);
+    $("dist-big").textContent = `${d.v} ${d.u}`;
+    $("peer-name").textContent = target.name;
+    setAvatar($("peer-avatar"), $("peer-avatar-text"), target);
+    const acc = target.acc != null ? ` ±${Math.round(target.acc)} m` : "";
+    $("peer-meta").textContent = `updated ${Math.round((now-target.ts)/1000)}s ago · accuracy${acc}`;
+    let rot = bearing(me, target);
+    if (state.hasCompass) rot = (rot - state.deviceHeading + 360) % 360;
+    state.arrowTarget = rot;
+    $("arrow").setAttribute("opacity", "1");
+    const hint = state.hasCompass
+      ? "The arrow points at the person — turn your phone toward them."
+      : "Device compass unavailable: the arrow uses north-up.";
+    $("north-hint").textContent = peers.length > 1 ? hint + " Tap the compass to switch who you track." : hint;
+  } else {
+    $("dist-big").textContent = "—";
+    $("peer-name").textContent = peers.length ? "Waiting for location…" : "Looking for someone…";
+    $("peer-meta").textContent = me.lat == null && !state.demo ? "Getting your location…" : "Share the invite to get started";
+    setAvatar($("peer-avatar"), $("peer-avatar-text"), null);
+    $("peer-avatar").classList.add("searching");
+    $("arrow").setAttribute("opacity", "0");
+    $("north-hint").textContent = "";
+  }
+  if (target || peers.length) $("peer-avatar").classList.remove("searching");
+
+  state.northTarget = state.hasCompass ? -(state.deviceHeading || 0) : 0;
+  requestArrowTick();
+
+  if (state.map) renderMap(peers.map(([id,p])=>p), target);
+  renderMapInfo(target, best);
+  if ($("sheet-settings").classList.contains("open")) renderPeople();
+  $("btn-center-peer").disabled = !target;
+  $("fab-call").disabled = ![...state.peers.keys()].some(id => id !== "demo-peer");
+}
+function setAvatar(el, textEl, p){
+  if (p && p.photo){ el.style.backgroundImage = `url(${p.photo})`; textEl.textContent = ""; }
+  else { el.style.backgroundImage = ""; textEl.textContent = p ? initials(p.name) : "··"; if (p) el.style.backgroundColor = p.color; else el.style.backgroundColor = "var(--fill-2)"; }
+}
+
+/* ---------- mapa ---------- */
+// tiles Esri World Street Map (dados reais até z19, sem chave); o tema escurece/clareia via --map-filter
+function tileUrl(){
+  return "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+}
+const accent = () => (getComputedStyle(document.documentElement).getPropertyValue("--blue") || "").trim() || "#0a84ff";
+function ensureMap(){
+  if (state.map) return;
+  state.map = L.map("map", { zoomControl:true });
+  state.tileLayer = L.tileLayer(tileUrl(), { maxZoom: 19, attribution: "© Esri · © OpenStreetMap contributors" }).addTo(state.map);
+  state.lines = new Map(); state._linesKey = null; state.routeLine = null; state.route = null;
+}
+/* agrupa alvos muito próximos para os pausinhos não se cruzarem */
+function clusterTargets(peers){
+  if (state.me.lat == null) return [];
+  const cls = [];
+  for (const p of peers){
+    if (p.lat == null) continue;
+    let hit = null;
+    for (const c of cls){ if (c.some(m => haversine(m, p) < 25)){ hit = c; break; } }
+    if (hit) hit.push(p); else cls.push([p]);
+  }
+  return cls.map(c => c.reduce((best, m) => haversine(state.me, m) < haversine(state.me, best) ? m : best));
+}
+function setLines(points){
+  const key = points.map(p => p.lat.toFixed(5) + "," + p.lng.toFixed(5)).join(";");
+  if (state._linesKey === key) return;
+  state._linesKey = key;
+  for (const [, ln] of state.lines) state.map.removeLayer(ln);
+  state.lines.clear();
+  for (const p of points){
+    const ln = L.polyline([[state.me.lat, state.me.lng],[p.lat, p.lng]], { color: accent(), dashArray:"2 9", weight:3, opacity:.9, lineCap:"round" }).addTo(state.map);
+    state.lines.set(p.name, ln);
+  }
+}
+function clearRoute(){
+  if (state.routeLine && state.map){ state.map.removeLayer(state.routeLine); state.routeLine = null; }
+  state.route = null; state.routeDist = null; state.routeDur = null;
+}
+let routeBusy = false;
+async function updateRoute(me, target){
+  if (routeBusy) return;
+  const last = state.route;
+  if (last){
+    const moved = Math.max(haversine(me, last.from), haversine(target, last.to));
+    if (moved < 30 && Date.now() - last.ts < 8000) return; // recalcula só quando alguém muda de trecho
+  }
+  routeBusy = true;
+  const from = { lat: me.lat, lng: me.lng }, to = { lat: target.lat, lng: target.lng };
+  try {
+    const coords = await fetchRoute(from, to);
+    if (coords && state.map && (state.routeMode === "foot" || state.routeMode === "car")){
+      state.route = { from, to, ts: Date.now(), coords };
+      if (!state.routeLine) state.routeLine = L.polyline(coords, { color: accent(), weight: 5, opacity: .95, lineCap: "round", lineJoin: "round" }).addTo(state.map);
+      else state.routeLine.setLatLngs(coords);
+    }
+  } finally { routeBusy = false; }
+}
+async function fetchRoute(from, to){
+  // pedestre: FOSSGIS/OSM (calçadas, faixas, parques) com fallback carro; veículo: OSRM driving
+  const footFirst = state.routeMode !== "car";
+  const tries = footFirst
+    ? ["https://routing.openstreetmap.de/routed-foot/route/v1/foot", "https://router.project-osrm.org/route/v1/driving"]
+    : ["https://router.project-osrm.org/route/v1/driving", "https://routing.openstreetmap.de/routed-foot/route/v1/foot"];
+  for (const base of tries){
+    try {
+      const r = await fetch(`${base}/${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson`);
+      const j = await r.json();
+      if (j.code === "Ok" && j.routes && j.routes[0]){
+        state.routeDist = j.routes[0].distance; state.routeDur = j.routes[0].duration;
+        return j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+      }
+    } catch {}
+  }
+  return null;
+}
+function markerIcon(p){
+  const inner = p && p.photo ? `<img src="${p.photo}" alt="">` : (p ? initials(p.name) : "");
+  const color = p ? p.color : "var(--blue)";
+  return L.divIcon({ className:"", iconSize:[36,36], html:`<div class="peer-marker" style="background-color:${color}">${inner}</div>` });
+}
+function renderMap(peers, target){
+  const me = state.me, m = state.map;
+  if (me.lat != null){
+    const sig = [me.photo, me.color, initials(me.name)].join("|");
+    if (!state.youMarker){ state.youMarker = L.marker([me.lat, me.lng], { icon: markerIcon({ name: me.name, color: me.color, photo: me.photo }) }).addTo(m); state.youMarker._sig = sig; }
+    else {
+      state.youMarker.setLatLng([me.lat, me.lng]);
+      if (state.youMarker._sig !== sig){ state.youMarker.setIcon(markerIcon({ name: me.name, color: me.color, photo: me.photo })); state.youMarker._sig = sig; }
+    }
+  }
+  for (const p of peers){
+    let mk = state.peerMarkers.get(p.name);
+    const sig = [p.photo, p.color, initials(p.name)].join("|");
+    if (!mk){ mk = L.marker([p.lat, p.lng], { icon: markerIcon(p) }).addTo(m); mk._sig = sig; state.peerMarkers.set(p.name, mk); }
+    else {
+      mk.setLatLng([p.lat, p.lng]);
+      if (mk._sig !== sig){ mk.setIcon(markerIcon(p)); mk._sig = sig; } // só reconstrói se a cara mudou (evita piscar)
+    }
+  }
+  for (const [k, mk] of state.peerMarkers) if (!peers.some(p=>p.name===k)) { m.removeLayer(mk); state.peerMarkers.delete(k); }
+  if (state.routeMode === "foot" || state.routeMode === "car"){
+    setLines([]);
+    if (target && me.lat != null){ updateRoute(me, target); if (!state.routeLine) setLines([target]); } // linha provisória até a rota chegar
+    else { clearRoute(); setLines([]); }
+  } else {
+    clearRoute();
+    setLines(me.lat != null ? clusterTargets(peers) : []);
+  }
+  // enquadra todo mundo
+  const pts = [];
+  if (me.lat != null) pts.push([me.lat, me.lng]);
+  for (const p of peers) pts.push([p.lat, p.lng]);
+  if (pts.length && (state._mapDirty || !m.getBounds().pad(-.2).contains(pts[0]))){
+    state._mapDirty = false;
+    m.fitBounds(L.latLngBounds(pts).pad(0.35), { animate: !REDUCED });
+  }
+}
+function renderMapInfo(target, dist){
+  const el = $("map-info");
+  if (!target || state.view !== "map"){ el.style.display = "none"; return; }
+  el.style.display = "flex";
+  setAvatar($("mi-avatar"), $("mi-avatar-text"), target);
+  $("mi-name").textContent = target.name;
+  const d = fmtDist(dist);
+  if ((state.routeMode === "foot" || state.routeMode === "car") && state.routeDist != null){
+    const rd = fmtDist(state.routeDist);
+    $("mi-dist").textContent = `${rd.v} ${rd.u} route`;
+    $("mi-acc").textContent = `~${Math.max(1, Math.round(state.routeDur/60))} min ${state.routeMode === "car" ? "drive" : "walk"}`;
+  } else {
+    $("mi-dist").textContent = `${d.v} ${d.u}`;
+    $("mi-acc").textContent = target.acc != null ? `±${Math.round(target.acc)} m` : "";
+  }
+}
+
+/* ---------- demo ---------- */
+const DEMO_CENTER = { lat: -23.5613, lng: -46.6565 };
+function toggleDemo(on){
+  state.demo = on;
+  $("sw-demo").checked = on;
+  if (on){
+    stopGeo();
+    toast("Demo mode on", "flask");
+    $("gps-status").textContent = "Demo mode: simulated positions.";
+    let t = 0;
+    state.demoTimer = setInterval(() => {
+      t += 1;
+      const meA = t*0.02;
+      state.me.lat = DEMO_CENTER.lat + 0.00030*Math.sin(meA);
+      state.me.lng = DEMO_CENTER.lng + 0.00025*Math.cos(meA*0.8);
+      state.me.acc = 8; state.me.ts = Date.now();
+      const pA = t*0.013 + 2;
+      state.peers.set("demo-peer", { name:"Ana Demo", color:"#ff9f0a", photo: null, lat: DEMO_CENTER.lat + 0.0011*Math.sin(pA) + 0.0002, lng: DEMO_CENTER.lng + 0.0010*Math.cos(pA) - 0.0002, acc:10, ts:Date.now() });
+      sendNow(); render();
+    }, 1000);
+  } else {
+    clearInterval(state.demoTimer);
+    state.peers.delete("demo-peer");
+    state.me.lat = state.me.lng = null;
+    $("gps-status").textContent = "";
+    toast("Demo mode off", "flask");
+    startGeo();
+    render();
+  }
+}
+
+/* ---------- foto de perfil ---------- */
+function setMyPhoto(dataUrl){
+  state.me.photo = dataUrl || "";
+  if (dataUrl) LS.set("photo", dataUrl); else LS.del("photo");
+  updateMyAvatar();
+  sendPic(true);
+  render();
+  toast(dataUrl ? "Foto atualizada" : "Foto removida", "check");
+}
+function updateMyAvatar(){
+  const el = $("my-avatar"), tx = $("my-avatar-text");
+  if (state.me.photo){ el.style.backgroundImage = `url(${state.me.photo})`; tx.textContent = ""; }
+  else { el.style.backgroundImage = ""; tx.textContent = initials(state.me.name || "?"); }
+  $("btn-photo-clear").style.display = state.me.photo ? "" : "none";
+}
+function processFile(file){
+  if (!file || !file.type.startsWith("image/")) return;
+  const img = new Image();
+  img.onload = () => {
+    const s = Math.min(img.width, img.height), r = 128;
+    const c = document.createElement("canvas"); c.width = c.height = r;
+    c.getContext("2d").drawImage(img, (img.width-s)/2, (img.height-s)/2, s, s, 0, 0, r, r);
+    setMyPhoto(c.toDataURL("image/jpeg", .72));
+  };
+  img.src = URL.createObjectURL(file);
+}
+
+/* ---------- chat ---------- */
+function addChat(msg, mine){
+  state.messages.push({ id: msg.id, name: msg.name, color: msg.color||"var(--label-2)", text: String(msg.text||"").slice(0,500), ts: msg.ts || Date.now(), mine: !!mine || msg.id === state.me.id });
+  if (state.messages.length > 200) state.messages.shift();
+  const sheetOpen = $("sheet-chat").classList.contains("open");
+  if (!mine && !sheetOpen){
+    state.unread++;
+    $("chat-badge").textContent = state.unread > 99 ? "99+" : state.unread;
+    $("chat-badge").classList.remove("hidden");
+    if (document.hidden || state.view === "map") toast(`${msg.name}: ${state.messages.at(-1).text.slice(0,40)}`, "chat");
+  } else if (sheetOpen){ state.unread = 0; $("chat-badge").classList.add("hidden"); }
+  renderChat();
+}
+function renderChat(){
+  const el = $("chat-list");
+  if (!state.messages.length){ el.innerHTML = '<div class="chat-empty">No messages yet.<br>Say hi 👋</div>'; return; }
+  el.innerHTML = "";
+  for (const m of state.messages){
+    const div = document.createElement("div");
+    div.className = "chat-msg " + (m.mine ? "mine" : "theirs");
+    const who = document.createElement("div"); who.className = "who"; who.textContent = m.mine ? "You" : m.name; who.style.color = m.mine ? "" : m.color;
+    const txt = document.createElement("div"); txt.textContent = m.text;
+    const when = document.createElement("div"); when.className = "when"; when.textContent = new Date(m.ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    div.append(who, txt, when);
+    el.appendChild(div);
+  }
+  el.scrollTop = el.scrollHeight;
+}
+function sendChat(){
+  const inp = $("in-chat");
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = "";
+  const msg = { t:"msg", id: state.me.id, name: state.me.name, color: state.me.color, text, ts: Date.now() };
+  addChat(msg, true);
+  publish(msg);
+}
+
+/* ---------- chamada (WebRTC + sinalização MQTT) ---------- */
+function callTargetPeer(){
+  // chamadas vão para a pessoa real mais próxima (o peer demo não atende)
+  if (state.me.lat == null) return null;
+  let best = null, bd = Infinity;
+  for (const [id, p] of state.peers){
+    if (id === "demo-peer") continue;
+    const d = haversine(state.me, p);
+    if (d < bd){ bd = d; best = { id, ...p }; }
+  }
+  return best;
+}
+async function getMedia(video){
+  return navigator.mediaDevices.getUserMedia({ audio: true, video: video ? { facingMode:"user" } : false });
+}
+function newPC(call, isCaller){
+  const pc = new RTCPeerConnection(STUN);
+  pc.onicecandidate = e => { if (e.candidate) publish({ t:"call-ice", to: call.peerId, from: state.me.id, c: e.candidate.toJSON() }); };
+  pc.ontrack = e => {
+    call.remote = e.streams[0];
+    $("v-remote").srcObject = call.remote;
+    if (call.remotePip) $("v-pip").srcObject = call.remote;
+  };
+  pc.onnegotiationneeded = async () => {
+    if (call.status !== "active" || call._neg) return;
+    call._neg = true;
+    try {
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      publish({ t:"call-offer", to: call.peerId, from: state.me.id, sdp: pc.localDescription.toJSON ? pc.localDescription.toJSON() : pc.localDescription, re: true });
+    } finally { call._neg = false; }
+  };
+  return pc;
+}
+function addTracks(call){
+  if (call.local) call.local.getTracks().forEach(t => call.pc.addTrack(t, call.local));
+}
+async function startCall(){
+  if (state.call) return;
+  const p = callTargetPeer();
+  if (!p){ toast("Nobody in the room to call", "phone"); return; }
+  if (p.id === "demo-peer"){ toast("The demo peer doesn't answer calls", "phone"); return; }
+  let stream;
+  try { stream = await getMedia(false); }
+  catch { toast("No microphone access — grant the permission", "phone"); return; }
+  const call = state.call = { peerId: p.id, peerName: p.name, peerPhoto: p.photo, peerColor: p.color, local: stream, remote: null, micOn: true, camOn: false, status: "outgoing", big: "remote", minimized: false, startedAt: null };
+  call.pc = newPC(call, true);
+  addTracks(call);
+  try {
+    const offer = await call.pc.createOffer();
+    await call.pc.setLocalDescription(offer);
+    publish({ t:"call-offer", to: p.id, from: state.me.id, name: state.me.name, photo: state.me.photo, color: state.me.color, sdp: call.pc.localDescription });
+  } catch (e) { endCall(true); toast("Couldn't start the call", "phone"); return; }
+  call._ringT = setTimeout(() => { if (state.call === call && call.status === "outgoing"){ endCall(true); toast("No answer", "phone"); } }, 30000);
+  renderCall();
+}
+function acceptCall(){
+  const c = state.call;
+  if (!c || c.status !== "incoming") return;
+  acceptFlow();
+}
+async function acceptFlow(){
+  const c = state.call;
+  clearTimeout(c._ringT);
+  let stream;
+  try { stream = await getMedia(false); }
+  catch { declineCall(); toast("No microphone access", "phone"); return; }
+  c.local = stream;
+  c.pc = newPC(c, false);
+  addTracks(c);
+  try { await c.pc.setRemoteDescription(c._offer); } catch { endCall(true); return; }
+  const ans = await c.pc.createAnswer();
+  await c.pc.setLocalDescription(ans);
+  publish({ t:"call-answer", to: c.peerId, from: state.me.id, sdp: c.pc.localDescription });
+  c.status = "active";
+  renderCall();
+}
+function declineCall(){
+  const c = state.call;
+  if (c) publish({ t:"call-bye", to: c.peerId, from: state.me.id, declined: true });
+  endCall(true);
+}
+function endCall(silent){
+  const c = state.call;
+  if (!c) return;
+  clearTimeout(c._ringT); clearInterval(c._timer);
+  if (!silent) publish({ t:"call-bye", to: c.peerId, from: state.me.id });
+  if (c.pc) c.pc.close();
+  if (c.local) c.local.getTracks().forEach(t => t.stop());
+  if (c._camStream) c._camStream.getTracks().forEach(t => t.stop());
+  if (state.call === c) state.call = null;
+  $("call-screen").classList.remove("active");
+  const ccb = document.querySelector(".call-center .big-avatar"); if (ccb) ccb.style.display = "";
+  $("call-incoming").classList.remove("active");
+  $("call-pip").classList.remove("active", "show-x");
+  $("call-return").classList.remove("active");
+  toast("Call ended", "phone");
+}
+function handleCallMsg(m){
+  if (state.call && m.to !== state.me.id) return;
+  if (m.to !== state.me.id) return;
+  const c = state.call;
+  switch (m.t){
+    case "call-offer":
+      if (c && c.peerId === m.from && c.status === "active" && m.re){
+        c.pc.setRemoteDescription(m.sdp).then(async () => {
+          const ans = await c.pc.createAnswer();
+          await c.pc.setLocalDescription(ans);
+          publish({ t:"call-answer", to: m.from, from: state.me.id, sdp: c.pc.localDescription });
+        }).catch(()=>{});
+      } else {
+        if (c && c.peerId !== m.from){ publish({ t:"call-bye", to: m.from, from: state.me.id, busy: true }); return; }
+        if (c) endCall(true); // re-chamada do mesmo peer: substitui a chamada velha
+        const call = state.call = { peerId: m.from, peerName: m.name || "?", peerPhoto: m.photo || null, peerColor: m.color || "#30d158", local: null, remote: null, micOn: true, camOn: false, status: "incoming", big: "remote", minimized: false, startedAt: null, _offer: m.sdp };
+        try { navigator.vibrate && navigator.vibrate([220,140,220,140,300]); } catch {}
+        renderCall();
+      }
+      break;
+    case "call-answer":
+      if (c && c.peerId === m.from && c.status === "outgoing"){
+        clearTimeout(c._ringT);
+        c.pc.setRemoteDescription(m.sdp).then(() => {
+          c.status = "active";
+          c.startedAt = Date.now();
+          c._timer = setInterval(renderCallStatus, 1000);
+          renderCall();
+        }).catch(() => { endCall(true); toast("Failed to connect the call", "phone"); });
+      }
+      break;
+    case "call-ice":
+      if (c && c.peerId === m.from && c.pc) c.pc.addIceCandidate(m.c).catch(()=>{});
+      break;
+    case "call-bye":
+      if (c && c.peerId === m.from){ endCall(true); if (m.busy) toast("Busy — the person is already on a call", "phone"); else if (m.declined) toast("Call declined", "phone"); }
+      break;
+  }
+}
+function renderCallStatus(){
+  const c = state.call;
+  if (!c) return;
+  const s = c.startedAt ? Math.floor((Date.now()-c.startedAt)/1000) : 0;
+  const lbl = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+  if (c.status === "active"){
+    $("call-status").textContent = lbl;
+    $("call-return-label").textContent = `Chamada ${lbl}`;
+  }
+}
+function renderCall(){
+  const c = state.call;
+  if (!c) return;
+  $("call-screen").classList.toggle("active", !c.minimized);
+  $("call-name").textContent = c.peerName;
+  $("inc-name").textContent = c.peerName;
+  const ba = $("call-big-avatar"), inc = $("inc-avatar");
+  const avHtml = c.peerPhoto ? `<img src="${c.peerPhoto}" alt="">` : initials(c.peerName);
+  ba.innerHTML = avHtml; ba.style.background = c.peerPhoto ? "" : c.peerColor;
+  inc.innerHTML = avHtml; inc.style.background = c.peerPhoto ? "" : c.peerColor;
+  $("v-remote").srcObject = c.remote || null;
+  $("v-local").srcObject = c.local || null;
+  // avatar central some enquanto o vídeo remoto toca (e volta se cair)
+  const rv = $("v-remote"), ccEl = document.querySelector(".call-center .big-avatar");
+  const syncCenter = () => { ccEl.style.display = (c.remote && rv.readyState >= 3 && !rv.paused) ? "none" : ""; };
+  rv.onplaying = syncCenter; rv.onwaiting = () => { ccEl.style.display = ""; };
+  syncCenter();
+  if (c._camStream) $("v-local").srcObject = c._camStream;
+  $("call-local").style.display = c.camOn && !c.minimized ? "" : "none";
+  $("call-incoming").classList.toggle("active", c.status === "incoming");
+  $("call-controls").style.visibility = c.status === "incoming" ? "hidden" : "visible";
+  $("cb-cam").classList.toggle("off", !c.camOn);
+  $("cb-min").style.display = c.status === "active" ? "" : "none";
+  if (c.status === "outgoing") $("call-status").textContent = "Calling…";
+  if (c.status === "active" && !c._timer){ c._timer = setInterval(renderCallStatus, 1000); }
+  renderCallStatus();
+  // PiP
+  const pip = $("call-pip"), ret = $("call-return");
+  if (c.minimized && !c._pipHidden){
+    pip.classList.add("active");
+    const pipSrc = c.camOn ? (c.big === "remote" ? c.remote : c.local) : null;
+    $("v-pip").srcObject = pipSrc || null;
+    ret.classList.toggle("active", !pipSrc);
+  } else {
+    pip.classList.remove("active", "show-x");
+    ret.classList.toggle("active", !!c && c.minimized && !!c._pipHidden);
+  }
+}
+function toggleCam(){
+  const c = state.call;
+  if (!c || c.status !== "active") return;
+  if (!c.camOn){
+    getMedia(true).then(async vs => {
+      try {
+        const vt = vs.getVideoTracks()[0];
+        const sender = c.pc.getSenders().find(s => s.track && s.track.kind === "video");
+        if (sender) await sender.replaceTrack(vt); else c.pc.addTrack(vt, vs);
+        c.camOn = true; c._camStream = vs;
+        renderCall();
+        toast("Camera on", "video");
+      } catch (e) { toast("Camera unavailable: " + e.name, "video"); }
+    }).catch(() => toast("Camera unavailable", "video"));
+  } else {
+    const vt = c._camStream && c._camStream.getVideoTracks()[0];
+    if (vt){ const s = c.pc.getSenders().find(s => s.track === vt); if (s) c.pc.removeTrack(s); vt.stop(); }
+    c.camOn = false; c._camStream = null;
+    renderCall();
+  }
+}
+function minimizeCall(){
+  const c = state.call;
+  if (!c) return;
+  c.minimized = true;
+  $("call-screen").classList.remove("active");
+  renderCall();
+}
+function restoreCall(){
+  const c = state.call;
+  if (!c) return;
+  c.minimized = false; c._pipHidden = false;
+  renderCall();
+}
+function toggleMic(){
+  const c = state.call;
+  if (!c) return;
+  c.micOn = !c.micOn;
+  if (c.local) c.local.getAudioTracks().forEach(t => t.enabled = c.micOn);
+  const mb = $("cb-mic"); if (mb) mb.classList.toggle("off", !c.micOn);
+}
+function swapCall(){
+  const c = state.call;
+  if (!c || c.status !== "active") return;
+  c.big = c.big === "remote" ? "local" : "remote";
+  const rem = $("v-remote"), loc = $("v-local");
+  if (c.big === "local"){
+    rem.srcObject = c.local || null;           // grande: a minha câmera (espelhada)
+    rem.style.transform = "scaleX(-1)";
+    loc.srcObject = c.remote || null;          // pequena: a câmera do outro
+    loc.style.transform = "none";
+  } else {
+    rem.srcObject = c.remote || null;          // grande: a câmera do outro
+    rem.style.transform = "none";
+    loc.srcObject = c.local || null;           // pequena: a minha (espelhada)
+    loc.style.transform = "scaleX(-1)";
+  }
+}
+
+/* ---------- sheets / toast ---------- */
+function openSheet(id){
+  $(id).classList.add("open"); $("backdrop").classList.add("show");
+  if (id==="sheet-chat"){ state.unread = 0; $("chat-badge").classList.add("hidden"); renderChat(); }
+  if (id==="sheet-settings") renderPeople();
+}
+function closeSheets(){ document.querySelectorAll(".sheet.open").forEach(s => s.classList.remove("open")); $("backdrop").classList.remove("show"); }
+$("backdrop").addEventListener("click", closeSheets);
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeSheets));
+
+const ICONS = {
+  "check": '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>',
+  "link": '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  "flask": '<path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+  "lock": '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  "chat": '<path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.6A8 8 0 1 1 21 12Z"/>',
+  "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/>',
+  "video": '<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+};
+function toast(t, icon){
+  const el = $("toast");
+  el.innerHTML = (ICONS[icon||"check"] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon||"check"]}</svg>` : "") + `<span>${t}</span>`;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+/* ---------- tema ---------- */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  LS.set("theme", t);
+  syncThemeUI();
+  if (state.map && state.tileLayer) state.tileLayer.setUrl(tileUrl()); // troca os tiles junto com o tema
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = t === "neve" ? "#f2f2f7" : "#000000";
+}
+function syncThemeUI(){
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.querySelectorAll("#theme-group [data-theme]").forEach(b => {
+    b.querySelector(".check").innerHTML = b.dataset.theme === cur
+      ? '<svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>' : "";
+  });
+}
+function syncRouteUI(){
+  document.querySelectorAll("#route-group [data-route]").forEach(b => {
+    b.querySelector(".check").innerHTML = b.dataset.route === state.routeMode
+      ? '<svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>' : "";
+  });
+}
+function renderPeople(){
+  const g = $("people-group"); g.innerHTML = "";
+  const self = document.createElement("div"); self.className = "row";
+  self.innerHTML = `<span class="avatar sm" style="background:${state.me.color};position:static"><span>${initials(state.me.name)}</span></span><span class="rlabel">${state.me.name} <small style="color:var(--label-3)">${state.isHost ? "· host (you)" : "· you"}</small></span>`;
+  g.appendChild(self);
+  for (const [id, p] of state.peers){
+    if (id === "demo-peer") continue;
+    const row = document.createElement("div"); row.className = "row";
+    const d = state.me.lat != null ? fmtDist(haversine(state.me, p)) : null;
+    row.innerHTML = `<span class="avatar sm" style="background:${p.color};position:static"><span>${initials(p.name)}</span></span><span class="rlabel">${p.name}</span><span class="rvalue"><small>${d ? "a " + d.v + " " + d.u : ""}</small></span>`;
+    if (state.isHost){
+      const btn = document.createElement("button"); btn.className = "destructive"; btn.style.padding = "6px";
+      btn.innerHTML = '<svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>';
+      btn.setAttribute("aria-label", "Remover " + p.name);
+      btn.onclick = () => { publish({ t:"kick", to: id, from: state.me.id }); toast("Removing " + p.name + " from the room…", "users"); };
+      row.appendChild(btn);
+    }
+    g.appendChild(row);
+  }
+  $("people-note").textContent = state.isHost
+    ? "As the host, you can remove people from the room."
+    : "Whoever created the room can remove participants.";
+}
+function renderTrackList(){
+  const g = $("track-group"); g.innerHTML = "";
+  const mkRow = (name, color, photo, id, extra) => {
+    const b = document.createElement("button"); b.className = "row-btn row pressable";
+    const av = photo ? `<span class="avatar sm" style="background-image:url(${photo});position:static"></span>` : `<span class="avatar sm" style="background:${color};position:static"><span>${initials(name)}</span></span>`;
+    b.innerHTML = `${av}<span class="rlabel">${name}${extra||""}</span><span class="check"></span>`;
+    b.onclick = () => { state.trackedId = id; render(); closeSheets(); toast("Tracking " + name, "check"); };
+    if (state.trackedId === id || (!state.trackedId && !id)) b.querySelector(".check").innerHTML = '<svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>';
+    g.appendChild(b);
+  };
+  mkRow("Automatic · nearest", "", null, null);
+  for (const [id, p] of state.peers) mkRow(p.name, p.color, p.photo, id, id === "demo-peer" ? ' <small style="color:var(--label-3)">(demo)</small>' : "");
+}
+function syncModeUI(){
+  document.querySelectorAll("#mode-group [data-mode]").forEach(b => {
+    b.querySelector(".check").innerHTML = b.dataset.mode === state.mode
+      ? '<svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>' : "";
+  });
+  $("mode-label").textContent = MODES[state.mode].label;
+  $("mode-icon").innerHTML = MODES[state.mode].icon;
+}
+function setMode(m){ state.mode = m; syncModeUI(); startGeo(); }
+
+function syncFeatUI(){
+  $("fab-chat").style.display = state.feat.chat ? "" : "none";
+  $("fab-call").style.display = state.feat.voice ? "" : "none";
+}
+
+/* ---------- views ---------- */
+function setView(v){
+  state.view = v;
+  $("tab-compass").setAttribute("aria-selected", String(v==="compass"));
+  $("tab-map").setAttribute("aria-selected", String(v==="map"));
+  $("page-compass").classList.toggle("active", v==="compass");
+  $("page-map").classList.toggle("active", v==="map");
+  $("seg-thumb").style.transform = `translateX(${v==="map" ? 100 : 0}%)`;
+  if (v==="map"){
+    ensureMap(); state._mapDirty = true;
+    setTimeout(() => {
+      if (!state.map) return;
+      state.map.invalidateSize(); render();
+      // auto-reparo: se os tiles não existirem, recria o mapa
+      if (document.querySelectorAll("#map .leaflet-tile").length === 0){
+        try { state.map.remove(); } catch {}
+        state.map = null; state.youMarker = null; state.peerMarkers.clear();
+        ensureMap(); state._mapDirty = true; render();
+      }
+    }, 300);
+  }
+  else render();
+}
+
+/* ---------- entrada na sala ---------- */
+async function enterRoom(code, pass, isHost){
+  state.room = code.toUpperCase();
+  state.pass = (pass || "").trim();
+  state.isHost = !!isHost;
+  state.trackedId = null;
+  state.messages = []; state.unread = 0; $("chat-badge").classList.add("hidden");
+  if (!state.me.name) state.me.name = pick(NAMES1)+" "+pick(NAMES2);
+  LS.set("name", state.me.name);
+  $("in-name-2").value = state.me.name;
+  $("room-code").textContent = state.room;
+  $("set-room").textContent = state.room;
+  $("invite-code").textContent = state.room;
+  $("invite-link").textContent = location.origin + location.pathname + "?room=" + state.room;
+  $("btn-copy-pass").style.display = state.pass ? "" : "none";
+  $("invite-hint").textContent = state.pass
+    ? "This room is password protected — send the code and password to whoever is joining."
+    : "Share the code or link — anyone who opens it joins the room.";
+  $("screen-home").style.display = "none";
+  $("screen-main").style.display = "flex";
+  updateMyAvatar();
+  syncFeatUI();
+  await connectMQTT();
+  startGeo();
+  startCompass();
+  keepalive = setInterval(sendNow, 10000);
+  state._picClock = setInterval(() => sendPic(false), 60000);
+  state._renderClock = setInterval(render, 1000);
+  state._joinHint = setTimeout(() => {
+    if (!state.peers.size && !state.demo && !document.hidden)
+      showGps("Nobody here yet — double-check the code and password, then share the invite.");
+  }, 10000);
+  render();
+  setView("compass");
+  if (state.pass) toast("Password-protected room", "lock");
+}
+function leaveRoom(){
+  closeSheets();
+  if (state.call) endCall(true);
+  if (state.demo) toggleDemo(false);
+  if (state.client){ state.client.end(true); state.client = null; }
+  state.connected = false; setConn(false);
+  stopGeo();
+  clearInterval(keepalive); clearInterval(state._renderClock); clearInterval(state._picClock); clearTimeout(state._joinHint);
+  state.peers.clear(); state.room = null; state.pass = ""; state.topic = null; state.key = null;
+  state.isHost = false; state.trackedId = null;
+  if (state.routeLine && state.map){ state.map.removeLayer(state.routeLine); }
+  state.routeLine = null; state.route = null; state.lines = new Map();
+  state.messages = []; state.unread = 0; $("chat-badge").classList.add("hidden");
+  state.me.lat = state.me.lng = null;
+  if (state.map){ state.map.remove(); state.map = null; state.youMarker = null; state.peerMarkers.clear(); }
+  history.replaceState(null, "", location.pathname);
+  $("screen-main").style.display = "none";
+  $("screen-home").style.display = "flex";
+  $("btn-create").textContent = "Create room";
+  $("btn-create").onclick = () => enterRoom(roomCode(), $("in-pass").value, true);
+  $("in-code").value = "";
+  showGps("");
+  toast("You left the room", "check");
+}
+async function shareInvite(){
+  const link = $("invite-link").textContent;
+  const text = state.pass ? `Me encontre! Sala ${state.room} · senha: ${state.pass}` : `Me encontre! Sala ${state.room}`;
+  if (navigator.share){ try { await navigator.share({ title:"People Locator", text, url:link }); return; } catch{} }
+  try { await navigator.clipboard.writeText(text + " · " + link); toast("Convite copiado", "link"); }
+  catch { prompt("Copy this invite:", text + " · " + link); }
+}
+async function copyInvite(){
+  try { await navigator.clipboard.writeText($("invite-link").textContent); toast("Link copiado", "link"); }
+  catch { prompt("Copie o link:", $("invite-link").textContent); }
+}
+async function copyPass(){
+  try { await navigator.clipboard.writeText(state.pass); toast("Password copied", "lock"); }
+  catch { prompt("Copy this password:", state.pass); }
+}
+
+/* ---------- eventos ---------- */
+$("btn-create").onclick = () => enterRoom(roomCode(), $("in-pass").value, true);
+$("btn-join").onclick = () => {
+  const c = $("in-code").value.trim().toUpperCase();
+  if (c.length >= 4) enterRoom(c, $("in-pass").value, false); else toast("Enter the room code", "link");
+};
+$("in-code").addEventListener("keydown", e => e.key==="Enter" && $("btn-join").click());
+$("in-name").addEventListener("input", e => { state.me.name = e.target.value.trim(); });
+$("in-name-2").addEventListener("input", e => { state.me.name = e.target.value.trim(); LS.set("name", state.me.name); });
+$("btn-invite").onclick = () => openSheet("sheet-invite");
+$("btn-settings").onclick = () => openSheet("sheet-settings");
+$("btn-mode").onclick = () => {
+  const order = ["balanced","precision","eco"];
+  setMode(order[(order.indexOf(state.mode)+1) % 3]);
+  toast(MODES[state.mode].label);
+};
+$("btn-share").onclick = shareInvite;
+$("btn-copy").onclick = copyInvite;
+$("btn-copy-pass").onclick = copyPass;
+$("btn-leave").onclick = leaveRoom;
+$("tab-compass").onclick = () => setView("compass");
+$("tab-map").onclick = () => setView("map");
+$("sw-demo").onchange = e => toggleDemo(e.target.checked);
+$("fab-chat").onclick = () => openSheet("sheet-chat");
+$("fab-call").onclick = () => { if (!state.call) startCall(); };
+$("btn-chat-send").onclick = sendChat;
+$("in-chat").addEventListener("keydown", e => e.key==="Enter" && sendChat());
+$("btn-center-me").onclick = () => {
+  if (!state.map || state.me.lat == null) return;
+  state.map.flyTo([state.me.lat, state.me.lng], 16, { duration: REDUCED ? 0 : .8 });
+};
+$("btn-center-peer").onclick = () => {
+  const p = state.peers.get(state.nearestId);
+  if (!state.map || !p) return;
+  state.map.flyTo([p.lat, p.lng], 16, { duration: REDUCED ? 0 : .8 });
+};
+document.querySelectorAll("#mode-group [data-mode]").forEach(b => { b.onclick = () => { setMode(b.dataset.mode); closeSheets(); }; });
+document.querySelectorAll("#route-group [data-route]").forEach(b => {
+  b.onclick = () => { state.routeMode = b.dataset.route; LS.set("route-mode", state.routeMode); state.route = null; if (state.routeLine && state.map){ state.map.removeLayer(state.routeLine); state.routeLine = null; } syncRouteUI(); if (state.map) render(); };
+});
+$("compass").addEventListener("click", () => {
+  if (!state.peers.size){ toast("Nobody in the room yet", "users"); return; }
+  renderTrackList(); openSheet("sheet-track");
+});
+document.querySelectorAll("#theme-group [data-theme]").forEach(b => { b.onclick = () => applyTheme(b.dataset.theme); });
+$("feat-chat").onclick = () => { state.feat.chat = !state.feat.chat; $("feat-chat").classList.toggle("on", state.feat.chat); $("feat-chat").setAttribute("aria-pressed", String(state.feat.chat)); };
+$("feat-voice").onclick = () => { state.feat.voice = !state.feat.voice; $("feat-voice").classList.toggle("on", state.feat.voice); $("feat-voice").setAttribute("aria-pressed", String(state.feat.voice)); };
+$("btn-photo").onclick = e => { if (e.target.closest("#btn-photo-clear")) return; $("in-photo").click(); };
+$("btn-photo-clear").onclick = e => { e.stopPropagation(); setMyPhoto(null); };
+$("in-photo").addEventListener("change", e => processFile(e.target.files[0]));
+$("cb-end").onclick = () => endCall(false);
+$("cb-min").onclick = minimizeCall;
+$("cb-cam").onclick = toggleCam;
+$("cb-accept").onclick = acceptCall;
+$("cb-decline").onclick = declineCall;
+$("call-pip").onclick = () => $("call-pip").classList.toggle("show-x");
+$("pip-x").onclick = e => { e.stopPropagation(); const c = state.call; if (c){ c._pipHidden = true; renderCall(); } };
+$("call-return").onclick = restoreCall;
+$("call-local").onclick = swapCall;
+$("v-remote").onclick = swapCall;
+// botão de microfone é criado dinamicamente para manter a ordem dos controles
+(function(){
+  const mic = document.createElement("button");
+  mic.className = "call-btn"; mic.id = "cb-mic"; mic.setAttribute("aria-label","Microphone");
+  mic.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg>';
+  mic.onclick = toggleMic;
+  $("call-controls").insertBefore(mic, $("cb-end"));
+})();
+
+/* estado inicial */
+window.__dbg = () => ({ room: state.room, encrypted: !!state.key, feat: state.feat, host: state.isHost, tracked: state.trackedId, routeMode: state.routeMode, routeDist: state.routeDist, msgs: state.messages.length, call: state.call ? state.call.status : null, meLat: state.me.lat != null, tiles: document.querySelectorAll('#map .leaflet-tile').length, peers: [...state.peers.entries()].map(([id,p]) => ({ id: id.slice(0,4), name: p.name, pos: p.lat != null, photo: !!p.photo })) });
+state.mode = LS.get("mode","balanced"); if (!MODES[state.mode]) state.mode = "balanced";
+state.routeMode = LS.get("route-mode","line"); if (state.routeMode === "gps") state.routeMode = "foot"; if (!["line","foot","car"].includes(state.routeMode)) state.routeMode = "line"; syncRouteUI();
+$("in-name").value = state.me.name;
+applyTheme(LS.get("theme","noite"));
+syncModeUI();
+syncFeatUI();
+updateMyAvatar();
+
+const urlRoom = new URLSearchParams(location.search).get("room");
+if (urlRoom){
+  $("in-code").value = urlRoom.toUpperCase();
+  $("btn-create").textContent = "Join room " + urlRoom.toUpperCase();
+  $("btn-create").onclick = () => enterRoom(urlRoom.toUpperCase(), $("in-pass").value, false);
+}
+</script>
+</body>
+</html>
