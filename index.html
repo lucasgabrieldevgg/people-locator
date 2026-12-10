@@ -267,6 +267,9 @@ video{background:#111}
 .call-local{position:absolute; right:14px; bottom:calc(env(safe-area-inset-bottom) + 116px); width:104px; height:138px; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.25); background:#111; box-shadow:0 6px 20px rgba(0,0,0,.5); z-index:5}
 .call-local video, .call-pip video, .pipvideo{width:100%; height:100%; object-fit:cover; transform:scaleX(-1)}
 .call-remote{transform:none}
+.call-screen.swap .call-remote{ top:auto; left:auto; right:14px; bottom:calc(env(safe-area-inset-bottom) + 116px); width:104px; height:138px; border-radius:14px; border:1px solid rgba(255,255,255,.25); box-shadow:0 6px 20px rgba(0,0,0,.5); z-index:6; transform:scaleX(-1) }
+.call-screen.swap .call-local{ inset:0; right:auto; bottom:auto; width:100%; height:100%; border-radius:0; border:none; box-shadow:none; z-index:1 }
+.call-screen.swap .call-local video{ transform:none }
 .call-head{position:relative; z-index:5; padding:calc(env(safe-area-inset-top) + 18px) 20px 0; text-align:center; color:#fff; background:linear-gradient(180deg, rgba(0,0,0,.55), transparent); padding-bottom:24px}
 .call-head .name{font-size:22px; font-weight:700; letter-spacing:-.02em}
 .call-head .status{color:rgba(255,255,255,.7); font-size:14px; margin-top:3px; font-variant-numeric:tabular-nums}
@@ -288,12 +291,13 @@ video{background:#111}
 .call-incoming .acts .lbl{color:rgba(255,255,255,.7); font-size:13px; text-align:center; margin-top:8px}
 
 /* PiP da chamada minimizada */
-.call-pip{position:absolute; top:8px; right:10px; width:92px; height:122px; border-radius:12px; overflow:hidden; z-index:85; display:none;
-  border:1.5px solid rgba(255,255,255,.3); box-shadow:0 8px 26px rgba(0,0,0,.55); background:#111}
+.call-pip{position:absolute; top:calc(env(safe-area-inset-top) + 68px); right:10px; width:92px; height:122px; border-radius:12px; overflow:hidden; z-index:85; display:none;
+  border:1.5px solid rgba(255,255,255,.3); box-shadow:0 8px 26px rgba(0,0,0,.55); background:#111; touch-action:none; cursor:grab}
+.call-pip:active{cursor:grabbing}
 .call-pip.active{display:block}
 .call-pip .pip-x{position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.45); color:#fff; font-size:26px; font-weight:700}
 .call-pip.show-x .pip-x{display:flex}
-.call-return{position:absolute; top:8px; right:10px; z-index:84; display:none; align-items:center; gap:8px;
+.call-return{position:absolute; top:calc(env(safe-area-inset-top) + 68px); right:10px; z-index:84; display:none; align-items:center; gap:8px;
   background:var(--mat); border:.5px solid var(--hairline); border-radius:999px; padding:8px 14px; color:var(--label); font-size:13px; font-weight:600;
   backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .call-return.active{display:flex}
@@ -632,7 +636,7 @@ video{background:#111}
   </div>
 
   <div class="call-pip" id="call-pip"><video id="v-pip" autoplay playsinline muted></video><div class="pip-x" id="pip-x">✕</div></div>
-  <button class="call-return" id="call-return"><span class="live"></span><span id="call-return-label">Chamada</span></button>
+  <button class="call-return" id="call-return"><span class="live"></span><span id="call-return-label">Call</span></button>
 
   <div id="toast"></div>
 </div>
@@ -1293,6 +1297,8 @@ async function acceptFlow(){
   await c.pc.setLocalDescription(ans);
   publish({ t:"call-answer", to: c.peerId, from: state.me.id, sdp: c.pc.localDescription });
   c.status = "active";
+  c.startedAt = Date.now();              // quem ATENDE também inicia o cronômetro (bug do 00:00)
+  c._timer = setInterval(renderCallStatus, 1000);
   renderCall();
 }
 function declineCall(){
@@ -1309,10 +1315,11 @@ function endCall(silent){
   if (c.local) c.local.getTracks().forEach(t => t.stop());
   if (c._camStream) c._camStream.getTracks().forEach(t => t.stop());
   if (state.call === c) state.call = null;
-  $("call-screen").classList.remove("active");
+  $("call-screen").classList.remove("active", "swap");
   const ccb = document.querySelector(".call-center .big-avatar"); if (ccb) ccb.style.display = "";
   $("call-incoming").classList.remove("active");
-  $("call-pip").classList.remove("active", "show-x");
+  const pipEl = $("call-pip");
+  pipEl.classList.remove("active", "show-x"); pipEl.style.left = pipEl.style.top = ""; pipEl.style.right = "";
   $("call-return").classList.remove("active");
   toast("Call ended", "phone");
 }
@@ -1362,7 +1369,7 @@ function renderCallStatus(){
   const lbl = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
   if (c.status === "active"){
     $("call-status").textContent = lbl;
-    $("call-return-label").textContent = `Chamada ${lbl}`;
+    $("call-return-label").textContent = `Call ${lbl}`;
   }
 }
 function renderCall(){
@@ -1376,13 +1383,14 @@ function renderCall(){
   ba.innerHTML = avHtml; ba.style.background = c.peerPhoto ? "" : c.peerColor;
   inc.innerHTML = avHtml; inc.style.background = c.peerPhoto ? "" : c.peerColor;
   $("v-remote").srcObject = c.remote || null;
-  $("v-local").srcObject = c.local || null;
+  $("v-local").srcObject = c._camStream || c.local || null;
+  if (c.big === "local" && !c.camOn) c.big = "remote";   // sem câmera própria: volta pro remoto
+  $("call-screen").classList.toggle("swap", c.big === "local" && !c.minimized);
   // avatar central some enquanto o vídeo remoto toca (e volta se cair)
   const rv = $("v-remote"), ccEl = document.querySelector(".call-center .big-avatar");
   const syncCenter = () => { ccEl.style.display = (c.remote && rv.readyState >= 3 && !rv.paused) ? "none" : ""; };
   rv.onplaying = syncCenter; rv.onwaiting = () => { ccEl.style.display = ""; };
   syncCenter();
-  if (c._camStream) $("v-local").srcObject = c._camStream;
   $("call-local").style.display = c.camOn && !c.minimized ? "" : "none";
   $("call-incoming").classList.toggle("active", c.status === "incoming");
   $("call-controls").style.visibility = c.status === "incoming" ? "hidden" : "visible";
@@ -1447,19 +1455,8 @@ function toggleMic(){
 function swapCall(){
   const c = state.call;
   if (!c || c.status !== "active") return;
-  c.big = c.big === "remote" ? "local" : "remote";
-  const rem = $("v-remote"), loc = $("v-local");
-  if (c.big === "local"){
-    rem.srcObject = c.local || null;           // grande: a minha câmera (espelhada)
-    rem.style.transform = "scaleX(-1)";
-    loc.srcObject = c.remote || null;          // pequena: a câmera do outro
-    loc.style.transform = "none";
-  } else {
-    rem.srcObject = c.remote || null;          // grande: a câmera do outro
-    rem.style.transform = "none";
-    loc.srcObject = c.local || null;           // pequena: a minha (espelhada)
-    loc.style.transform = "scaleX(-1)";
-  }
+  c.big = c.big === "remote" ? "local" : "remote";   // só troca qual elemento é grande (CSS);
+  $("call-screen").classList.toggle("swap", c.big === "local"); // os streams nunca mudam de <video> — fim dos vídeos pretos
 }
 
 /* ---------- sheets / toast ---------- */
@@ -1718,7 +1715,33 @@ $("cb-min").onclick = minimizeCall;
 $("cb-cam").onclick = toggleCam;
 $("cb-accept").onclick = acceptCall;
 $("cb-decline").onclick = declineCall;
-$("call-pip").onclick = () => $("call-pip").classList.toggle("show-x");
+/* PiP arrastável: arrastar move, toque curto mostra o ✕ */
+(function(){
+  const pip = $("call-pip");
+  let drag = null;
+  pip.addEventListener("pointerdown", e => {
+    if (e.target.id === "pip-x") return;
+    const c = state.call;
+    if (!c || !c.minimized) return;
+    const r = pip.getBoundingClientRect();
+    drag = { sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, moved: false, w: r.width, h: r.height };
+    pip.setPointerCapture(e.pointerId);
+  });
+  pip.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved && Math.hypot(dx, dy) < 7) return;   // abaixo disso é toque
+    drag.moved = true;
+    const nl = Math.max(4, Math.min(innerWidth - drag.w - 4, drag.ox + dx));
+    const nt = Math.max(4, Math.min(innerHeight - drag.h - 4, drag.oy + dy));
+    pip.style.left = nl + "px"; pip.style.top = nt + "px"; pip.style.right = "auto";
+  });
+  pip.addEventListener("pointerup", () => {
+    if (drag && !drag.moved) pip.classList.toggle("show-x");
+    drag = null;
+  });
+  pip.addEventListener("pointercancel", () => { drag = null; });
+})();
 $("pip-x").onclick = e => { e.stopPropagation(); const c = state.call; if (c){ c._pipHidden = true; renderCall(); } };
 $("call-return").onclick = restoreCall;
 $("call-local").onclick = swapCall;
