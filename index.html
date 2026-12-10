@@ -106,8 +106,8 @@ input:focus-visible{outline:none}
   background:var(--nav); backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
   border-bottom:.5px solid var(--hairline);
 }
-.navbar .title{font-size:17px; font-weight:600; letter-spacing:-.02em; flex:1; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.nav-slot{flex:1; min-width:0; display:flex; gap:14px; align-items:center; justify-content:flex-end}
+.navbar .title{font-size:17px; font-weight:600; letter-spacing:-.02em; flex:1 1 0; min-width:0; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nav-slot{flex:0 1 auto; min-width:0; display:flex; gap:14px; align-items:center; justify-content:flex-end}
 .nav-pill{max-width:100%; overflow:hidden; white-space:nowrap}
 .nav-slot.lead{justify-content:flex-start}
 .icon-btn{color:var(--blue); display:flex; padding:4px}
@@ -325,6 +325,15 @@ video{background:#111}
 @media (max-width:899px){
   .navbar{ backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg) }
 }
+/* telas estreitas: tudo cabe — só o código na pílula, título e espaçamentos compactos */
+@media (max-width:520px){
+  .navbar{ gap:8px; padding-left:12px; padding-right:12px }
+  .navbar .title{ font-size:15px }
+  .room-word{ display:none }
+  .nav-pill{ font-size:13px; gap:5px }
+  .nav-pill b{ font-size:13px; letter-spacing:.06em }
+  .nav-slot{ gap:8px }
+}
 #toast svg{width:18px; height:18px; color:var(--green)}
 
 @media (prefers-reduced-motion:reduce){
@@ -408,7 +417,7 @@ video{background:#111}
     <div class="navbar">
       <div class="nav-slot lead">
         <span class="status-dot" id="conn" title="Connecting…"></span>
-        <span class="nav-pill">Room <b id="room-code"></b></span>
+        <span class="nav-pill"><span class="room-word">Room</span> <b id="room-code"></b></span>
       </div>
       <span class="title">People Locator</span>
       <div class="nav-slot">
@@ -769,6 +778,7 @@ function handleMsg(msg){
     const p = state.peers.get(msg.id) || {};
     state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", lat: msg.lat, lng: msg.lng, acc: msg.acc, ts: now });
     if (isNew && msg.id !== "demo-peer"){
+      if (state.demo) toggleDemo(false);   // pessoa de verdade chegou: modo demo se desliga sozinho
       sendNow(); sendPic(true);
       if (state.room) toast(`${String(msg.name||"Someone").slice(0,20)} joined the room`, "users");
     }
@@ -778,8 +788,11 @@ function handleMsg(msg){
     const p = state.peers.get(msg.id) || {};
     state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", photo: typeof msg.photo === "string" && msg.photo.length < 40000 ? msg.photo : (p.photo||null), feat: msg.feat || p.feat, ts: now });
     if (msg.feat){ state.feat = msg.feat; syncFeatUI(); }
-    if (isNew && msg.id !== "demo-peer" && state.room) toast(`${String(msg.name||"Someone").slice(0,20)} joined the room`, "users");
-    if (isNew){ sendNow(); sendPic(true); }
+    if (isNew && msg.id !== "demo-peer"){
+      if (state.demo) toggleDemo(false);
+      if (state.room) toast(`${String(msg.name||"Someone").slice(0,20)} joined the room`, "users");
+      sendNow(); sendPic(true);
+    }
   } else if (msg.t === "msg"){
     addChat(msg, false);
   } else if (msg.t === "kick" && msg.to === state.me.id){
@@ -1276,7 +1289,7 @@ async function startCall(){
   if (p.id === "demo-peer"){ toast("The demo peer doesn't answer calls", "phone"); return; }
   let stream;
   try { stream = await getMedia(false); }
-  catch { toast("No microphone access — grant the permission", "phone"); return; }
+  catch (e) { toast(e && e.name === "NotAllowedError" ? "Microphone blocked — allow it in the browser settings for this site" : "No microphone access: " + (e && e.name || "unavailable"), "phone"); return; }
   const call = state.call = { peerId: p.id, peerName: p.name, peerPhoto: p.photo, peerColor: p.color, local: stream, remote: null, micOn: true, camOn: false, status: "outgoing", big: "remote", minimized: false, startedAt: null };
   call.pc = newPC(call, true);
   addTracks(call);
@@ -1297,8 +1310,15 @@ async function acceptFlow(){
   const c = state.call;
   clearTimeout(c._ringT);
   let stream;
-  try { stream = await getMedia(false); }
-  catch { declineCall(); toast("No microphone access", "phone"); return; }
+  try { stream = c._prewarm || await getMedia(false); }
+  catch (e) {
+    declineCall();
+    toast(e && e.name === "NotAllowedError"
+      ? "Microphone blocked — allow it in the browser settings for this site"
+      : "No microphone access: " + (e && e.name || "unavailable"), "phone");
+    return;
+  }
+  c._prewarm = null;
   c.local = stream;
   c.pc = newPC(c, false);
   addTracks(c);
@@ -1313,6 +1333,7 @@ async function acceptFlow(){
 }
 function declineCall(){
   const c = state.call;
+  if (c && c._prewarm){ c._prewarm.getTracks().forEach(t => t.stop()); c._prewarm = null; }
   if (c) publish({ t:"call-bye", to: c.peerId, from: state.me.id, declined: true });
   endCall(true);
 }
@@ -1324,6 +1345,7 @@ function endCall(silent){
   if (c.pc) c.pc.close();
   if (c.local) c.local.getTracks().forEach(t => t.stop());
   if (c._camStream) c._camStream.getTracks().forEach(t => t.stop());
+  if (c._prewarm) c._prewarm.getTracks().forEach(t => t.stop());
   if (state.call === c) state.call = null;
   $("call-screen").classList.remove("active", "swap");
   const ccb = document.querySelector(".call-center .big-avatar"); if (ccb) ccb.style.display = "";
@@ -1350,6 +1372,10 @@ function handleCallMsg(m){
         if (c) endCall(true); // re-chamada do mesmo peer: substitui a chamada velha
         const call = state.call = { peerId: m.from, peerName: m.name || "?", peerPhoto: m.photo || null, peerColor: m.color || "#30d158", local: null, remote: null, micOn: true, camOn: false, status: "incoming", big: "remote", minimized: false, startedAt: null, _offer: m.sdp };
         try { navigator.vibrate && navigator.vibrate([220,140,220,140,300]); } catch {}
+        // pede o microfone JÁ no toque do telefone, não só ao apertar responder
+        getMedia(false).then(s => { if (state.call === call && call.status === "incoming") call._prewarm = s; else s.getTracks().forEach(t => t.stop()); }).catch(e => {
+          if (e && e.name === "NotAllowedError") toast("Microphone blocked — allow it in the site settings to answer", "phone");
+        });
         renderCall();
       }
       break;
