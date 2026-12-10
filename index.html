@@ -388,13 +388,17 @@ video{background:#111}
           <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
           Voice
         </button>
+        <button class="feat-chip pressable" id="feat-pass" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Password
+        </button>
       </div>
-      <p class="feat-note" id="feat-note">Applies to whoever joins with your invite.</p>
+      <input id="in-pass" placeholder="Type the room password" maxlength="32" autocomplete="off" aria-label="Room password" style="display:none">
+      <p class="feat-note" id="feat-note">Chat and voice apply to whoever joins with your invite. Password: whoever joins must type it too.</p>
       <div class="join-row">
         <input id="in-code" placeholder="Code" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="Room code">
         <button class="btn-secondary pressable" id="btn-join">Join</button>
       </div>
-      <input id="in-pass" placeholder="Room password (optional)" maxlength="32" autocomplete="off" aria-label="Senha da sala">
     </div>
     <p class="legal home-anim d3">Messages and calls travel through the room's own encryption and nothing gets stored.</p>
   </div>
@@ -1002,6 +1006,10 @@ function ensureMap(){
   state.map = L.map("map", { zoomControl:true });
   state.tileLayer = L.tileLayer(tileUrl(), { maxZoom: 19, attribution: "© Esri · © OpenStreetMap contributors" }).addTo(state.map);
   state.lines = new Map(); state._linesKey = null; state.routeLine = null; state.route = null;
+  // o usuário assumiu a câmera: para de recentralizar sozinho até apertar um botão de centralizar
+  state._follow = true;
+  state.map.on("dragstart", () => { if (!state._autoFitting) state._follow = false; });
+  state.map.on("zoomstart", () => { if (!state._autoFitting) state._follow = false; });
 }
 /* agrupa alvos muito próximos para os pausinhos não se cruzarem */
 function clusterTargets(peers){
@@ -1100,13 +1108,15 @@ function renderMap(peers, target){
     clearRoute();
     setLines(me.lat != null ? clusterTargets(peers) : []);
   }
-  // enquadra todo mundo
+  // enquadra todo mundo — só se o usuário não estiver navegando por conta própria
   const pts = [];
   if (me.lat != null) pts.push([me.lat, me.lng]);
   for (const p of peers) pts.push([p.lat, p.lng]);
-  if (pts.length && (state._mapDirty || !m.getBounds().pad(-.2).contains(pts[0]))){
+  if (pts.length && state._follow !== false && (state._mapDirty || !m.getBounds().pad(-.2).contains(pts[0]))){
     state._mapDirty = false;
+    state._autoFitting = true;
     m.fitBounds(L.latLngBounds(pts).pad(0.35), { animate: !REDUCED });
+    setTimeout(() => { state._autoFitting = false; }, 450);
   }
 }
 function renderMapInfo(target, dist){
@@ -1689,12 +1699,16 @@ $("btn-chat-send").onclick = sendChat;
 $("in-chat").addEventListener("keydown", e => e.key==="Enter" && sendChat());
 $("btn-center-me").onclick = () => {
   if (!state.map || state.me.lat == null) return;
+  state._follow = true; state._autoFitting = true;   // flyTo também dispara zoomstart: protege
   state.map.flyTo([state.me.lat, state.me.lng], 16, { duration: REDUCED ? 0 : .8 });
+  setTimeout(() => { state._autoFitting = false; }, 900);
 };
 $("btn-center-peer").onclick = () => {
   const p = state.peers.get(state.nearestId);
   if (!state.map || !p) return;
+  state._follow = true; state._autoFitting = true;
   state.map.flyTo([p.lat, p.lng], 16, { duration: REDUCED ? 0 : .8 });
+  setTimeout(() => { state._autoFitting = false; }, 900);
 };
 document.querySelectorAll("#mode-group [data-mode]").forEach(b => { b.onclick = () => { setMode(b.dataset.mode); closeSheets(); }; });
 document.querySelectorAll("#route-group [data-route]").forEach(b => {
@@ -1707,6 +1721,13 @@ $("compass").addEventListener("click", () => {
 document.querySelectorAll("#theme-group [data-theme]").forEach(b => { b.onclick = () => applyTheme(b.dataset.theme); });
 $("feat-chat").onclick = () => { state.feat.chat = !state.feat.chat; $("feat-chat").classList.toggle("on", state.feat.chat); $("feat-chat").setAttribute("aria-pressed", String(state.feat.chat)); };
 $("feat-voice").onclick = () => { state.feat.voice = !state.feat.voice; $("feat-voice").classList.toggle("on", state.feat.voice); $("feat-voice").setAttribute("aria-pressed", String(state.feat.voice)); };
+$("feat-pass").onclick = () => {
+  const on = !$("feat-pass").classList.contains("on");
+  $("feat-pass").classList.toggle("on", on);
+  $("feat-pass").setAttribute("aria-pressed", String(on));
+  $("in-pass").style.display = on ? "" : "none";   // sem o botão ativo, a sala não tem senha
+  if (!on) $("in-pass").value = "";
+};
 $("btn-photo").onclick = e => { if (e.target.closest("#btn-photo-clear")) return; $("in-photo").click(); };
 $("btn-photo-clear").onclick = e => { e.stopPropagation(); setMyPhoto(null); };
 $("in-photo").addEventListener("change", e => processFile(e.target.files[0]));
