@@ -297,6 +297,18 @@ video{background:#111}
 .call-incoming .sub{color:rgba(255,255,255,.65); font-size:14px}
 .call-incoming .acts{display:flex; gap:60px; margin-top:26px}
 .call-incoming .acts .lbl{color:rgba(255,255,255,.7); font-size:13px; text-align:center; margin-top:8px}
+/* popup de chamada recebida: foto grande na voz; vídeo do chamador quando a chamada é de vídeo */
+.inc-media{position:relative; width:150px; height:150px; display:flex; align-items:center; justify-content:center}
+.inc-media .big-avatar{width:110px; height:110px}
+.inc-media img{position:absolute; inset:0; width:150px; height:150px; border-radius:50%; object-fit:cover; display:none; box-shadow:0 0 0 3px rgba(255,255,255,.25), 0 0 0 12px rgba(255,255,255,.05)}
+.call-incoming .inc-media img.on{display:block!important}
+.call-incoming .inc-media img.on{background:var(--fill-2)}
+.call-incoming .sub{min-height:17px}
+.call-incoming .inc-media .big-avatar.with-video{width:74px; height:74px; font-size:26px; transform:translateY(96px); color:#fff; -webkit-text-fill-color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.call-incoming .inc-media .big-avatar.with-video img{display:none}   /* vídeo = foto de quem liga (overlay só com as iniciais) */
+.call-incoming .inc-media .big-avatar.with-video{background-color:transparent}
+.call-screen.voice .call-remote{opacity:0}
+#cb-cam.on{background:var(--blue); color:#fff}
 
 /* PiP da chamada minimizada */
 .call-pip{position:absolute; top:calc(env(safe-area-inset-top) + 68px); right:10px; width:92px; height:122px; border-radius:12px; overflow:hidden; z-index:85; display:none;
@@ -653,7 +665,7 @@ video{background:#111}
     <div class="group">
       <button class="row-btn row pressable destructive" id="btn-leave"><span class="rlabel">Leave room</span></button>
     </div>
-    <p class="group-note" style="text-align:center">People Locator · v1.1.1 — AES-GCM encrypted, nothing stored.</p>
+    <p class="group-note" style="text-align:center">People Locator · v1.1.2 — AES-GCM encrypted, nothing stored.</p>
   </div>
 
   <!-- ============ CHAMADA ============ -->
@@ -678,9 +690,12 @@ video{background:#111}
     </div>
     <div class="call-incoming" id="call-incoming">
       <div id="mic-banner" style="display:none; max-width:88%; background:rgba(255,159,10,.16); border:1px solid rgba(255,159,10,.5); color:#ffd60a; border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.45; text-align:center"><span id="mic-banner-text"></span></div>
-      <div class="big-avatar" id="inc-avatar"></div>
+      <div class="inc-media">
+        <img id="inc-video" alt="">
+        <div class="big-avatar" id="inc-avatar"></div>
+      </div>
       <div class="name" id="inc-name"></div>
-      <div class="sub">Voice call…</div>
+      <div class="sub" id="inc-sub">Incoming call…</div>
       <div class="acts">
         <div><button class="call-btn end" id="cb-decline" aria-label="Decline"><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><div class="lbl">Decline</div></div>
         <div><button class="call-btn accept" id="cb-accept" aria-label="Accept"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><div class="lbl">Accept</div></div>
@@ -695,7 +710,7 @@ video{background:#111}
 </div>
 
 <script src="https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script>
 "use strict";
 /* ============================================================
@@ -823,6 +838,7 @@ async function connectMQTT(){
     setConn(true);
     c.subscribe(topic, { qos:0 });
     sendNow(); sendPic(true);
+    flushSignals();   // resposta/oferta que ficou presa quando a rede caiu
   });
   c.on("close", () => setConn(false));
   c.on("error", () => setConn(false));
@@ -874,6 +890,31 @@ function setConn(on){
 function publish(obj){ 
   if (!state.client || !state.connected || !state.topic) return;
   seal(obj).then(p => state.client && state.client.publish(state.topic, p, {qos:0}));
+}
+/* Sinalização da chamada NÃO pode cair quando o socket do broker pisca:
+   erro comum em celular que troca de rede — o toque chega, a resposta se perde e a chamada "dá falha".
+   Fica numa fila curta e vai de novo quando o broker voltar. */
+const SIG_QUEUE = [];
+function pushSignal(call, obj){
+  const now = Date.now();
+  let sent = false;
+  if (state.client && state.connected && state.topic){
+    publish(obj);
+    sent = true;
+  }
+  while (SIG_QUEUE.length && now - SIG_QUEUE[0].at > 30000) SIG_QUEUE.shift();
+  if (!sent && obj.t !== "call-ice"){ SIG_QUEUE.push({ at: now, obj }); if (SIG_QUEUE.length > 60) SIG_QUEUE.shift(); }
+  if (call && obj.t !== "call-ice"){   // ICE é descartável: vale o do re-offer
+    call._sigQ = (call._sigQ || []).filter(s => now - s.at < 30000);
+    call._sigQ.push({ at: now, obj });
+    if (call._sigQ.length > 20) call._sigQ.shift();
+  }
+}
+/* envio do que ficou na fila — chamado assim que o broker reconecta */
+function flushSignals(){
+  const now = Date.now();
+  const pending = SIG_QUEUE.splice(0, SIG_QUEUE.length).filter(s => now - s.at < 30000);
+  for (const s of pending) publish(s.obj);
 }
 function sendNow(){
   const m = state.me;
@@ -1088,6 +1129,10 @@ function tileUrl(){
 const accent = () => (getComputedStyle(document.documentElement).getPropertyValue("--blue") || "").trim() || "#0a84ff";
 function ensureMap(){
   if (state.map) return;
+  if (typeof L === "undefined"){        // Leaflet com defer: só falha se a CDN falhar (aí o app segue sem mapa)
+    toast("Map couldn't load — check the internet connection", "link");
+    return;
+  }
   state.map = L.map("map", { zoomControl:true });
   state.tileLayer = L.tileLayer(tileUrl(), { maxZoom: 19, attribution: "© Esri · © OpenStreetMap contributors" }).addTo(state.map);
   state.lines = new Map(); state._linesKey = null; state.routeLine = null; state.route = null;
@@ -1343,20 +1388,32 @@ function callTargetPeer(){
   return best;
 }
 const ICE_SERVERS = { iceServers: [
-  { urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }
+  { urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] },
+  { urls: ["stun:stun1.l.google.com:19302"] },
+  { urls: ["turns:openrelay.metered.ca:443?transport=tcp"], username: "openrelayproject", credential: "openrelayproject" }
 ] };
+/* "device busy"/"not readable" costuma passar no segundo pedido: o sistema não soltou a câmera ainda */
+async function gum(constraints){
+  try { return await navigator.mediaDevices.getUserMedia(constraints); }
+  catch (e){
+    if (!e || !/NotReadableError|AbortError|TrackStartError/.test(e.name)) throw e;
+    await new Promise(r => setTimeout(r, 450));
+    return navigator.mediaDevices.getUserMedia(constraints);
+  }
+}
 async function getMedia(video){
-  return navigator.mediaDevices.getUserMedia({ audio:true, video: video ? { facingMode:"user", width:{ideal:1280}, height:{ideal:720} } : false });
+  return gum({ audio:true, video: video ? { facingMode:"user", width:{ideal:1280}, height:{ideal:720} } : false });
 }
 /* câmera sem pedir o microfone de novo (evita captura dupla de áudio) */
 async function getCamera(){
-  return navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:"user", width:{ideal:1280}, height:{ideal:720} } });
+  return gum({ audio:false, video:{ facingMode:"user", width:{ideal:1280}, height:{ideal:720} } });
 }
 /* só troca o srcObject quando muda de verdade — reatribuir o mesmo stream reinicia o <video> e pisca/preteia */
 function bindStream(el, stream){
   if (!el) return;
   stream = stream || null;
   if (el.srcObject === stream) return;
+  el._boundStream = stream;
   el.srcObject = stream;
   if (stream){ const p = el.play(); if (p && p.catch) p.catch(()=>{}); }
 }
@@ -1375,18 +1432,26 @@ function videoTransceiver(pc){
 function broadcastMedia(call){
   if (!call || call.status !== "active") return;
   call._mediaAt = Date.now();
-  publish({ t:"call-media", to: call.peerId, from: state.me.id, cam: !!call.camOn });
+  // mudo também vai para o outro lado: "Ligado" com som mudo é a queixa nº1
+  publish({ t:"call-media", to: call.peerId, from: state.me.id, cam: !!call.camOn, mic: !!call.micOn });
 }
 function newPC(call, isCaller){
   const pc = new RTCPeerConnection(ICE_SERVERS);
   call._ice = call._ice || [];
-  pc.onicecandidate = e => { if (e.candidate) publish({ t:"call-ice", to: call.peerId, from: state.me.id, c: e.candidate.toJSON() }); };
+  pc.onicecandidate = e => { if (e.candidate) pushSignal(call, { t:"call-ice", to: call.peerId, from: state.me.id, c: e.candidate.toJSON() }); };
   pc.ontrack = e => {
     if (!call.remote) call.remote = (e.streams && e.streams[0]) || new MediaStream();
     if (!call.remote.getTracks().includes(e.track)) call.remote.addTrack(e.track);
     call._remoteVideo = e.track.kind === "video" ? e.track : call._remoteVideo;
     bindStream($("v-remote"), call.remote);
-    const sync = () => { if (e.track.kind === "video") renderCall(); };
+    const cc = document.querySelector(".call-center .big-avatar");
+    const sync = () => {
+      if (cc){
+        const rv = $("v-remote");
+        cc.style.display = (call.remoteCam && rv.readyState >= 2 && !rv.paused) ? "none" : "";
+      }
+      if (e.track.kind === "video") renderCall();
+    };
     e.track.onmute = sync; e.track.onunmute = sync;
     renderCall();
   };
@@ -1396,8 +1461,12 @@ function newPC(call, isCaller){
     else if (pc.connectionState === "failed") recoverCall(call);
     else renderCall();
   };
+  // o "failed" mais confiável para LIGAÇÃO é o do ICE (o do pc demora e às vezes nem vem)
   pc.oniceconnectionstatechange = () => {
-    if (state.call === call && (pc.iceConnectionState === "disconnected" || pc.iceConnectionState === "failed")) renderCall();
+    if (state.call !== call) return;
+    if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed"){ call._failTries = 0; renderCall(); }
+    else if (pc.iceConnectionState === "failed") recoverCall(call);
+    else renderCall();
   };
   pc.onnegotiationneeded = async () => {
     if (call.status !== "active" || call._neg) return;
@@ -1405,7 +1474,7 @@ function newPC(call, isCaller){
     try {
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
-      publish({ t:"call-offer", to: call.peerId, from: state.me.id, sdp: pc.localDescription.toJSON ? pc.localDescription.toJSON() : pc.localDescription, re: true });
+      pushSignal(call, { t:"call-offer", to: call.peerId, from: state.me.id, sdp: pc.localDescription.toJSON ? pc.localDescription.toJSON() : pc.localDescription, re: true });
     } catch {} finally { call._neg = false; }
   };
   return pc;
@@ -1413,20 +1482,33 @@ function newPC(call, isCaller){
 async function recoverCall(call){
   if (state.call !== call) return;
   if (!call._failTries) call._failTries = 0;
-  if (call._failTries >= 2){ endCall(true); toast("Call failed — check both connections", "phone"); return; }
+  const link = () => { const p = call.pc; return p ? p.iceConnectionState : "none"; };
+  if (call._failTries >= 2){
+    endCall(true);
+    toast("Call failed — both devices need internet. On mobile data, some operators block direct calls.", "phone");
+    return;
+  }
   call._failTries++;
   renderCall();
   if (!call.isCaller){
     // quem atende espera o re-offer de quem chamou; só encerra se ele não vier
-    setTimeout(() => { if (state.call === call && call.pc && call.pc.connectionState === "failed"){ endCall(true); toast("Call failed — check both connections", "phone"); } }, 7000);
+    setTimeout(() => {
+      if (state.call === call && link() === "failed"){
+        endCall(true);
+        toast("Call failed — both devices need internet. On mobile data, some operators block direct calls.", "phone");
+      }
+    }, 12000);
     return;
   }
   try {
     const offer = await call.pc.createOffer({ iceRestart:true });
     await call.pc.setLocalDescription(offer);
-    publish({ t:"call-offer", to: call.peerId, from: state.me.id, sdp: call.pc.localDescription, re:true });
+    pushSignal(call, { t:"call-offer", to: call.peerId, from: state.me.id, sdp: call.pc.localDescription, re:true });
     toast("Connection lost — reconnecting…", "phone");
-  } catch { endCall(true); toast("Call failed — check both connections", "phone"); }
+  } catch {
+    endCall(true);
+    toast("Call failed — both devices need internet. On mobile data, some operators block direct calls.", "phone");
+  }
 }
 function addTracks(call){
   if (call.local) call.local.getTracks().forEach(t => call.pc.addTrack(t, call.local));
@@ -1440,19 +1522,34 @@ async function startCall(){
   try { stream = await getMedia(false); }
   catch (e) { toast(e && e.name === "NotAllowedError" ? "Microphone blocked — allow it in the browser settings for this site" : "No microphone access: " + (e && e.name || "unavailable"), "phone"); return; }
   if (state.call){ stream.getTracks().forEach(t => t.stop()); return; }   // alguém ligou enquanto o microfone abria
-  const call = state.call = { peerId: p.id, peerName: p.name, peerPhoto: p.photo, peerColor: p.color, local: stream, remote: null, remoteCam: false, micOn: true, camOn: false, status: "outgoing", big: "remote", minimized: false, startedAt: null, isCaller: true, _ice: [], _failTries: 0 };
+  const call = state.call = { peerId: p.id, peerName: p.name, peerPhoto: p.photo, peerColor: p.color, local: stream, remote: null, remoteCam: false, micOn: true, camOn: false, status: "outgoing", big: "remote", minimized: false, startedAt: null, isCaller: true, micPref: state.micPref || "voice", remoteMic: true, _ice: [], _failTries: 0 };
   call.pc = newPC(call, true);
   addTracks(call);
   // a linha de vídeo existe desde o começo: ligar/desligar a câmera depois NÃO precisa renegociar
   call._videoTx = call.pc.addTransceiver("video", { direction: "sendrecv" });
+  if (call.micPref === "video" && !call.camOn){
+    try {
+      const cam = await getCamera();
+      const vt = cam.getVideoTracks()[0];
+      if (vt && call._videoTx && call._videoTx.sender){ await call._videoTx.sender.replaceTrack(vt); call._camStream = cam; call.camOn = true; }
+      else cam.getTracks().forEach(t => t.stop());
+    } catch (e) {
+      const why = { NotAllowedError: "Camera blocked — calling by voice", NotFoundError: "No camera found — calling by voice", NotReadableError: "Camera is busy — calling by voice" };
+      toast(why[e.name] || "Camera unavailable — calling by voice", "video");
+      call.micPref = "voice";
+    }
+    if (state.call !== call){ if (call._camStream) call._camStream.getTracks().forEach(t => t.stop()); return; }
+  } else if (call.camOn){
+    call.micPref = "voice"; call.camOn = false;   // toque longo mudou o modo enquanto o microfone abria
+  }
   try {
     const offer = await call.pc.createOffer();
     await call.pc.setLocalDescription(offer);
-    publish({ t:"call-offer", to: p.id, from: state.me.id, name: state.me.name, photo: state.me.photo, color: state.me.color, sdp: call.pc.localDescription });
+    pushSignal(call, { t:"call-offer", to: p.id, from: state.me.id, name: state.me.name, photo: state.me.photo, color: state.me.color, sdp: call.pc.localDescription, video: call.micPref === "video" });
   } catch (e) { endCall(true); toast("Couldn't start the call", "phone"); return; }
   call._ringT = setTimeout(() => {
     if (state.call === call && call.status === "outgoing"){
-      publish({ t:"call-bye", to: call.peerId, from: state.me.id });
+      pushSignal(call, { t:"call-bye", to: call.peerId, from: state.me.id });
       endCall(true);
       toast("No answer", "phone");
     }
@@ -1489,18 +1586,19 @@ async function acceptFlow(){
   let ans;
   try { ans = await c.pc.createAnswer(); await c.pc.setLocalDescription(ans); }
   catch (e) { endCall(true); toast("Couldn't answer the call", "phone"); return; }
-  publish({ t:"call-answer", to: c.peerId, from: state.me.id, sdp: c.pc.localDescription });
+  pushSignal(c, { t:"call-answer", to: c.peerId, from: state.me.id, sdp: c.pc.localDescription });
   c.status = "active";
   c.startedAt = Date.now();              // quem ATENDE também inicia o cronômetro (bug do 00:00)
   c._timer = setInterval(renderCallStatus, 1000);
   hideMicBanner();
   broadcastMedia(c);
   renderCall();
+  applyCallMode();
 }
 function declineCall(){
   const c = state.call;
   if (c && c._prewarm){ c._prewarm.getTracks().forEach(t => t.stop()); c._prewarm = null; }
-  if (c) publish({ t:"call-bye", to: c.peerId, from: state.me.id, declined: true });
+  if (c) pushSignal(c, { t:"call-bye", to: c.peerId, from: state.me.id, declined: true });
   endCall(true);
 }
 
@@ -1510,6 +1608,27 @@ async function micStatus(){
     const st = await navigator.permissions.query({ name: "microphone" });
     return st.state;   // "granted" | "prompt" | "denied"
   } catch { return "unknown"; }
+}
+/* O microfone abre em segundo plano no toque: tocar NÃO fica esperando o prompt da permissão,
+   e se ela ainda não estava liberada o aviso aparece na tela de chamada recebida (por cima). */
+function warmMic(call){
+  Promise.resolve()
+    .then(() => getMedia(false))
+    .then(s => {
+      if (state.call === call && call.status === "incoming"){ call._prewarm = s; hideMicBanner(); }
+      else s.getTracks().forEach(t => t.stop());
+    })
+    .catch(e => {
+      if (state.call !== call) return;
+      if (e && e.name === "NotAllowedError"){
+        const blocked = e.message && /dismiss|block/i.test(e.message);
+        showMicBanner(blocked
+          ? "Microphone is BLOCKED for this site — tap the ⓘ / 🔒 icon in the address bar, set Microphone to Allow, then call again."
+          : "The browser is asking for microphone access — tap Allow to be heard. The 60-second ring starts once you answer.");
+      } else if (e && e.name !== "NotFoundError"){
+        showMicBanner("No microphone found on this device — the other person won't hear you unless you connect a headset.");
+      }
+    });
 }
 function showMicBanner(msg){
   const b = $("mic-banner");
@@ -1522,7 +1641,7 @@ function endCall(silent){
   const c = state.call;
   if (!c) return;
   clearTimeout(c._ringT); clearInterval(c._timer);
-  if (!silent) publish({ t:"call-bye", to: c.peerId, from: state.me.id });
+  if (!silent) pushSignal(c, { t:"call-bye", to: c.peerId, from: state.me.id });
   if (c.pc) c.pc.close();
   if (c.local) c.local.getTracks().forEach(t => t.stop());
   if (c._camStream) c._camStream.getTracks().forEach(t => t.stop());
@@ -1552,31 +1671,25 @@ function handleCallMsg(m){
         c._negOffer = true;
         setRemoteDesc(c, m.sdp).then(() => c.pc.createAnswer())
           .then(ans => c.pc.setLocalDescription(ans))
-          .then(() => publish({ t:"call-answer", to: m.from, from: state.me.id, sdp: c.pc.localDescription }))
+          .then(() => pushSignal(c, { t:"call-answer", to: m.from, from: state.me.id, sdp: c.pc.localDescription }))
           .catch(()=>{})
           .finally(() => { c._negOffer = false; });
       } else {
         if (c && c.peerId !== m.from){ publish({ t:"call-bye", to: m.from, from: state.me.id, busy: true }); return; }
         if (c) endCall(true); // re-chamada do mesmo peer: substitui a chamada velha
-        const call = state.call = { peerId: m.from, peerName: m.name || "?", peerPhoto: m.photo || null, peerColor: m.color || "#30d158", local: null, remote: null, remoteCam: false, micOn: true, camOn: false, status: "incoming", big: "remote", minimized: false, startedAt: null, _offer: m.sdp, _ice: [], _failTries: 0 };
+        const call = state.call = { peerId: m.from, peerName: m.name || "?", peerPhoto: m.photo || null, peerColor: m.color || "#30d158", local: null, remote: null, remoteCam: false, micOn: true, camOn: false, status: "incoming", big: "remote", minimized: false, startedAt: null, _offer: m.sdp, video: !!m.video, micPref: m.video ? "video" : "voice", remoteMic: true, _ice: [], _failTries: 0 };
         try { navigator.vibrate && navigator.vibrate([220,140,220,140,300]); } catch {}
         // toque não pode ficar preso para sempre segurando o microfone
         call._ringT = setTimeout(() => {
           if (state.call === call && call.status === "incoming"){
-            publish({ t:"call-bye", to: m.from, from: state.me.id, missed: true });
+            pushSignal(call, { t:"call-bye", to: m.from, from: state.me.id, missed: true });
             endCall(true);
             toast("Missed call from " + call.peerName, "phone");
           }
         }, 45000);
-        // pede o microfone JÁ no toque do telefone, não só ao apertar responder
-        micStatus().then(st => {
-          if (st === "denied") showMicBanner();
-          else if (st === "prompt") showMicBanner("The browser will ask for microphone access — tap Allow to answer.");
-        }).catch(() => {});
-        getMedia(false).then(s => { if (state.call === call && call.status === "incoming") call._prewarm = s; else s.getTracks().forEach(t => t.stop()); }).catch(() => {
-          showMicBanner();   // falhou sem nem abrir o prompt: permissão gravada como bloqueada
-        });
+        // toca com nome, foto e "Voice calling\u2026"; o microfone abre em segundo plano
         renderCall();
+        warmMic(call);
       }
       break;
     case "call-answer":
@@ -1600,7 +1713,7 @@ function handleCallMsg(m){
       }
       break;
     case "call-media":
-      if (c && c.peerId === m.from){ c.remoteCam = !!m.cam; renderCall(); }
+      if (c && c.peerId === m.from){ c.remoteCam = !!m.cam; if (m.mic != null) c.remoteMic = !!m.mic; renderCall(); }
       break;
     case "call-bye":
       if (c && c.peerId === m.from){
@@ -1623,9 +1736,27 @@ function renderCallStatus(){
     if (!c.pc || conn === "new" || conn === "connecting") text = "Connecting…";
     else if (conn === "disconnected") text = "Reconnecting…";
     else if (conn === "failed") text = "Connection trouble…";
+    if (c.remoteMic === false) text += " · their mic is off";
     $("call-status").textContent = text;
     $("call-return-label").textContent = `Call ${lbl}`;
   }
+}
+/* ---------- botão de câmera: toque = voz, toque longo = vídeo ---------- */
+function callModeOf(){ return state.call ? (state.call.micPref || "voice") : (state.micPref || "voice"); }
+state.micPref = LS.get("mic-pref", "voice") === "video" ? "video" : "voice";
+function applyCallMode(){
+  const c = state.call;
+  if (!c) return;
+  setCamWant(c.micPref === "video");   // vídeo = câmera ligada, voz = desligada
+  const b = $("cb-cam");
+  if (b){
+    b.classList.toggle("on", c.micPref === "video");
+    b.setAttribute("aria-label", c.micPref === "video"
+      ? "Video call with camera on — tap to switch to voice only"
+      : "Calling by voice — tap to call back with video, long-press to keep it on");
+    b.title = c.micPref === "video" ? "Camera on in video calls" : "Video calls start with the camera on";
+  }
+  renderCall();
 }
 function renderCall(){
   const c = state.call;
@@ -1637,23 +1768,41 @@ function renderCall(){
   const cp = safePhoto(c.peerPhoto);
   const avHtml = cp ? `<img src="${cp}" alt="">` : initials(c.peerName);
   ba.innerHTML = avHtml; ba.style.background = cp ? "" : c.peerColor;
-  inc.innerHTML = avHtml; inc.style.background = cp ? "" : c.peerColor;
+  // avatar do popup: em chamada de vídeo fica menor e por cima da prévia da câmera
+  $("inc-name").style.display = c.video ? "" : "none";
+  inc.innerHTML = c.video ? initials(c.peerName) : avHtml;
+  inc.style.background = "";   // o fundo do popup é o blur escuro; tirar uma faixa colorida aqui estragava a tela
   bindStream($("v-remote"), c.remote);
-  bindStream($("v-local"), c.camOn ? c._camStream : null);
   if (c.big === "local" && !c.camOn) c.big = "remote";   // sem câmera própria: volta pro remoto
   $("call-screen").classList.toggle("swap", c.big === "local" && !c.minimized);
   // avatar central some enquanto o vídeo remoto toca (e volta se a outra câmera desligar)
-  const rv = $("v-remote"), ccEl = document.querySelector(".call-center .big-avatar");
+  const rv = $("v-remote"), ccElv = document.querySelector(".call-center .big-avatar");
   rv.style.opacity = c.remoteCam ? "1" : "0";            // sem câmera do outro lado: mostra o avatar, não um quadro preto
-  const syncCenter = () => { ccEl.style.display = (c.remoteCam && rv.readyState >= 2 && !rv.paused) ? "none" : ""; };
-  rv.onplaying = syncCenter; rv.onwaiting = () => { ccEl.style.display = ""; };
-  syncCenter();
+  // avatar de quem fala fica em cima do VÍDEO GRANDE: sem câmera local, o grande é o remoto
+  const bigAvatar = (c.big === "local" && c.camOn) ? null : ccElv;
+  if (ccElv) ccElv.style.display = (!c.remoteCam || (!bigAvatar && rv.readyState >= 2 && !rv.paused)) ? "none" : "";
+  bindStream($("v-local"), c.camOn ? c._camStream : null);
   $("call-local").style.display = c.camOn && !c.minimized ? "" : "none";
   $("call-incoming").classList.toggle("active", c.status === "incoming");
+  if (c.status === "incoming"){
+    const el = $("inc-video"), avi = $("inc-avatar");
+    // chamada de vídeo: mostra o vídeo (quando a câmera dele ligar) e o avatar pequeno por cima
+    el.classList.toggle("on", !!c.video && !!(c.remoteCam || c.remote));
+    avi.classList.toggle("with-video", !!c.video);
+    const sub = $("inc-sub");
+    if (sub) sub.textContent = c.video ? "Incoming video call" : "Incoming voice call";
+    if (c.video){
+      const cp = safePhoto(c.peerPhoto);
+      el.src = cp || "";
+      el.style.background = cp ? "" : c.peerColor;
+    }
+  }
+  $("call-screen").classList.toggle("voice", !c.camOn && !c.remoteCam);
   $("call-controls").style.visibility = c.status === "incoming" ? "hidden" : "visible";
-  $("cb-cam").classList.toggle("off", !c.camOn);
+  $("cb-cam").classList.toggle("off", c.micPref !== "video");
+  $("cb-cam").classList.toggle("on", c.micPref === "video");
   $("cb-cam").disabled = !!c._camBusy;
-  $("cb-cam").setAttribute("aria-label", c.camOn ? "Turn camera off" : "Turn camera on");
+  $("cb-cam").setAttribute("aria-label", c.micPref === "video" ? "Video call — tap for voice only" : "Voice call — tap for video");
   $("cb-min").style.display = c.status === "active" ? "" : "none";
   if (c.status === "outgoing") $("call-status").textContent = "Calling…";
   if (c.status === "active" && !c._timer){ c._timer = setInterval(renderCallStatus, 1000); }
@@ -1675,6 +1824,14 @@ function renderCall(){
     ret.classList.toggle("active", !!c && c.minimized && !!c._pipHidden);
   }
 }
+/* canônico: "quero enviar vídeo ou não". O resto do app só liga/desliga POR AQUI. */
+function setCamWant(on){
+  const c = state.call;
+  if (!c) return;
+  c._camOn = !!on;
+  if (c.status === "active" && !c._camBusy) toggleCam();
+  renderCall();
+}
 async function toggleCam(){
   const c = state.call;
   if (!c || c.status !== "active" || c._camBusy) return;
@@ -1685,9 +1842,16 @@ async function toggleCam(){
       let vs;
       try { vs = await getCamera(); }
       catch (e){
-        const why = { NotAllowedError:"Camera blocked — allow it in the browser settings", NotFoundError:"No camera found on this device", NotReadableError:"Camera is busy in another app", OverconstrainedError:"Camera not compatible" };
-        toast(why[e.name] || ("Camera unavailable: " + (e.name || "error")), "video");
-        return;
+        if (e.name === "NotReadableError"){   // tentou 2x no gum(): insiste mais um pouco
+          try { await new Promise(r => setTimeout(r, 900)); vs = await getCamera(); } catch (e2){ e = e2; }
+        }
+        if (!vs){
+          const why = { NotAllowedError:"Camera blocked — allow it in the browser settings", NotFoundError:"No camera found on this device", NotReadableError:"Camera is busy in another app", OverconstrainedError:"Camera not compatible" };
+          toast(why[e.name] || ("Camera unavailable: " + (e.name || "error")), "video");
+          if (e.name === "NotAllowedError"){ c.micPref = "voice"; state.micPref = "voice"; }   // permissão negada: sem câmera
+          c._camOn = false; renderCall();
+          return;
+        }
       }
       if (state.call !== c){ vs.getTracks().forEach(t => t.stop()); return; }
       const vt = vs.getVideoTracks()[0];
@@ -1704,7 +1868,8 @@ async function toggleCam(){
       c._camStream = vs; c.camOn = true;
       vt.onended = () => {   // câmera revogada pelo sistema/outro app
         if (state.call === c && c.camOn){
-          c.camOn = false; c._camStream = null;
+          c.camOn = false; c._camOn = false; c._camStream = null;
+          if (c.micPref === "video") c.micPref = "voice";
           if (c.big === "local") c.big = "remote";
           broadcastMedia(c); renderCall();
         }
@@ -1722,7 +1887,9 @@ async function toggleCam(){
       renderCall();
     }
   } catch (e){ toast("Camera error: " + (e.name || "unavailable"), "video"); }
-  finally { c._camBusy = false; const b = $("cb-cam"); if (b) b.disabled = false; renderCall(); }
+  finally { c._camBusy = false; renderCall(); }
+  // o desejo mudou durante a troca? (ex.: voz→vídeo→voz antes da câmera abrir)
+  if (state.call === c && c.status === "active" && !c._camBusy && !!c._camOn !== !!c.camOn) toggleCam();
 }
 function minimizeCall(){
   const c = state.call;
@@ -1743,6 +1910,7 @@ function toggleMic(){
   c.micOn = !c.micOn;
   if (c.local) c.local.getAudioTracks().forEach(t => t.enabled = c.micOn);
   const mb = $("cb-mic"); if (mb) mb.classList.toggle("off", !c.micOn);
+  broadcastMedia(c);
 }
 function swapCall(){
   const c = state.call;
@@ -2054,7 +2222,35 @@ $("btn-photo-clear").onclick = e => { e.stopPropagation(); setMyPhoto(null); };
 $("in-photo").addEventListener("change", e => processFile(e.target.files[0]));
 $("cb-end").onclick = () => endCall(false);
 $("cb-min").onclick = minimizeCall;
-$("cb-cam").onclick = toggleCam;
+$("cb-cam").onclick = () => {
+  const c = state.call;
+  if (!c || c.status === "incoming") return;
+  if (state._longPress) return;                       // toque longo já trocou o modo
+  c.micPref = c.micPref === "video" ? "voice" : "video";
+  state.micPref = c.micPref; LS.set("mic-pref", c.micPref);
+  applyCallMode();
+  toast(c.micPref === "video" ? "Video call — camera on" : "Voice call only", c.micPref === "video" ? "video" : "phone");
+};
+(function(){
+  const b = $("cb-cam"); let t = null, sx = 0, sy = 0;
+  const clear = () => { clearTimeout(t); t = null; };
+  b.addEventListener("pointerdown", e => {
+    sx = e.clientX; sy = e.clientY;
+    t = setTimeout(() => {                            // toque longo: usa esse modo nas próximas chamadas
+      state._longPress = true; clear();
+      state.micPref = LS.get("mic-pref","voice") === "video" ? "voice" : "video";
+      LS.set("mic-pref", state.micPref);
+      const c = state.call; if (c) c.micPref = state.micPref;
+      applyCallMode();
+      toast(state.micPref === "video" ? "New calls start with video" : "New calls start with voice only", state.micPref === "video" ? "video" : "phone");
+    }, 550);
+  });
+  b.addEventListener("pointerup", clear);
+  b.addEventListener("pointercancel", clear);
+  b.addEventListener("pointerleave", clear);
+  b.addEventListener("pointermove", e => { if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 14) clear(); });
+  b.addEventListener("click", () => setTimeout(() => { state._longPress = false; }, 0));
+})();
 $("cb-accept").onclick = acceptCall;
 $("cb-decline").onclick = declineCall;
 /* PiP arrastável: arrastar move, toque curto mostra o ✕ */

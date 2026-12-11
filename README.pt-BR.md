@@ -57,7 +57,7 @@ Para testar a duas, abra a demo em dois aparelhos (ou duas janelas), crie a sala
 
 ## Instalar no Android
 
-Baixe o APK na [última release](https://github.com/lucasgabrieldevgg/people-locator/releases/latest) ou em [`apk/`](apk/PeopleLocator-v1.1.1.apk) (~113 KB). É uma casca WebView enxuta com o HTML do app embutido — por isso é pequeno, e isso é normal. Com internet a casca carrega o app ao vivo (sempre atualizado); sem internet abre a cópia embutida, mas mapa e tempo real continuam precisando de conexão. A v1.1.1 traz os avisos de localização aproximada, controles de câmera/chamada mais confiáveis e MQTT compatível com WebViews Android antigas.
+Baixe o APK na [última release](https://github.com/lucasgabrieldevgg/people-locator/releases/latest) ou em [`apk/`](apk/PeopleLocator-v1.1.2.apk) (~113 KB). É uma casca WebView enxuta com o HTML do app embutido — por isso é pequeno, e isso é normal. Com internet a casca carrega o app ao vivo (sempre atualizado); sem internet abre a cópia embutida, mas mapa e tempo real continuam precisando de conexão. A v1.1.2 corrige o áudio e a câmera das chamadas: a voz chega nos dois celulares mesmo quando o broker pisca (relay TURN + sinalização em fila), o botão da câmera liga e desliga o vídeo no meio da chamada sem falhar, a tela de chamada recebida mostra a foto e o vídeo de quem liga só nas chamadas de vídeo, e o MQTT continua compatível com WebViews Android antigas.
 
 Se a página de download também oferecer um arquivo `.idsig` pequeno, ele é só a assinatura lateral do Android — o app é o `.apk`.
 
