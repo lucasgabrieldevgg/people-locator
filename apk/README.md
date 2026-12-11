@@ -1,6 +1,6 @@
 # APK
 
-`PeopleLocator-v1.1.0.apk` — signed debug build, minSdk 24 (Android 7.0+), targetSdk 34.
+`PeopleLocator-v1.1.1.apk` — signed debug build, minSdk 24 (Android 7.0+), targetSdk 34.
 
 ## What it is
 
@@ -27,7 +27,7 @@ javac --release 8 -classpath $ANDROID_SDK/platforms/android-34/android.jar \
 d8 --min-api 24 --output dex classes/br/dev/lucasgabriel/peoplelocator/*.class
 zip base.apk classes.dex       # add the dex into the APK
 zipalign -f 4 base.apk aligned.apk
-apksigner sign --ks debug.keystore --out PeopleLocator-v1.1.0.apk aligned.apk
+apksigner sign --ks debug.keystore --out PeopleLocator-v1.1.1.apk aligned.apk
 ```
 
 ## Trust
@@ -35,7 +35,7 @@ apksigner sign --ks debug.keystore --out PeopleLocator-v1.1.0.apk aligned.apk
 The APK is signed with a development key generated for this project. You can verify it:
 
 ```bash
-apksigner verify --print-certs PeopleLocator-v1.1.0.apk
+apksigner verify --print-certs PeopleLocator-v1.1.1.apk
 ```
 
 If you prefer to trust nothing, build it yourself from `index.html` with the recipe above.
