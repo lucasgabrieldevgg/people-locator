@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>People Locator</title>
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Find someone by GPS in real time: compass, map and walking or driving routes. No sign-up, encrypted.">
+<meta name="description" content="Find someone in real time with an approximate GPS position: compass, map and walking or driving routes. No sign-up, encrypted.">
 <meta property="og:title" content="People Locator">
 <meta property="og:description" content="Compass, map and routes to the person you are looking for — share a 5-letter code and go.">
 <meta property="og:image" content="/og.png">
@@ -166,6 +166,11 @@ h1{font-size:30px; font-weight:700; letter-spacing:-.03em; margin:0 0 6px}
 #peer-meta{color:var(--label-2); font-size:12px; font-variant-numeric:tabular-nums}
 #north-hint{color:var(--label-3); font-size:12px; text-align:center; max-width:290px; min-height:16px}
 #gps-status{color:var(--orange); font-size:13px; text-align:center; max-width:300px; min-height:18px}
+.acc-note{display:flex; flex-wrap:wrap; justify-content:center; gap:0 5px; color:var(--label-3); font-size:11.5px; line-height:1.4; text-align:center; max-width:300px; min-height:16px}
+.acc-note b{font-weight:600}
+.acc-note.warn{color:var(--orange)}
+.acc-note.bad{color:var(--red)}
+.acc-note.ok{color:var(--label-2)}
 .searching-ring{position:absolute; inset:-5px; border-radius:50%; border:2px solid var(--blue); opacity:0; pointer-events:none}
 .searching .searching-ring{animation:pulse 2.2s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.8); opacity:.55} 70%{transform:scale(1.35); opacity:0} 100%{opacity:0}}
@@ -188,6 +193,9 @@ h1{font-size:30px; font-weight:700; letter-spacing:-.03em; margin:0 0 6px}
 .map-info .mi-avatar{width:24px; height:24px; font-size:10px}
 .map-info .mi-dist{color:var(--green); font-variant-numeric:tabular-nums}
 .map-info small{color:var(--label-2); font-weight:400; font-size:11px; font-variant-numeric:tabular-nums}
+.map-acc{position:absolute; top:52px; left:50%; transform:translateX(-50%); z-index:29; max-width:92%; background:var(--mat); border:.5px solid var(--hairline); border-radius:999px; padding:5px 12px; color:var(--label-2); font-size:11px; line-height:1.35; text-align:center; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); pointer-events:none}
+.map-acc.warn{color:var(--orange)}
+.map-acc.bad{color:var(--red)}
 
 /* ---------- FABs (chat / voz) ---------- */
 .fabs{position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:10px; z-index:45}
@@ -336,6 +344,12 @@ video{background:#111}
   .navbar{ backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg) }
 }
 /* telas estreitas: tudo cabe — só o código na pílula, título e espaçamentos compactos */
+@media (max-height:720px){
+  #page-compass{ gap:10px; padding:8px 16px }
+  #compass{ width:min(58vh, 250px) }
+  #peer-card{ padding:10px 14px }
+  .acc-note{ font-size:11px }
+}
 @media (max-width:520px){
   .navbar{ gap:8px; padding-left:12px; padding-right:12px }
   .navbar .title{ font-size:15px }
@@ -426,12 +440,13 @@ video{background:#111}
         <p class="perm-hint" id="perm-hint">Needed to share your position and answer calls.</p>
       </div>
       <p class="feat-note" id="feat-note">Chat and voice apply to whoever joins with your invite. Password: whoever joins must type it too.</p>
+      <p class="perm-hint" style="text-align:center; margin-top:-2px">Location is approximate: the ± accuracy is the GPS/Wi-Fi error, not an exact point.</p>
       <div class="join-row">
         <input id="in-code" placeholder="Code" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="Room code">
         <button class="btn-secondary pressable" id="btn-join">Join</button>
       </div>
     </div>
-    <p class="legal home-anim d3">Messages and calls travel through the room's own encryption and nothing gets stored.</p>
+    <p class="legal home-anim d3">Location is approximate: GPS and Wi-Fi fixes are estimates shown with ± accuracy, never an exact point. Messages and calls travel through the room's own encryption and nothing gets stored.</p>
   </div>
 
   <!-- ============ TELA PRINCIPAL ============ -->
@@ -500,20 +515,22 @@ video{background:#111}
           <div id="dist-big">—</div>
         </div>
         <div id="north-hint"></div>
+        <div id="acc-note" class="acc-note"></div>
         <div id="gps-status"></div>
       </div>
 
       <div id="page-map" class="page">
         <div id="map"></div>
+        <div class="map-acc" id="map-acc" style="display:none"></div>
         <div class="map-info" id="map-info" style="display:none">
           <span class="avatar mi-avatar" id="mi-avatar"><span id="mi-avatar-text"></span></span>
           <span id="mi-name"></span> <span class="mi-dist" id="mi-dist"></span> <small id="mi-acc"></small>
         </div>
         <div class="map-ctrl">
-          <button id="btn-center-peer" disabled aria-label="Centralizar na outra pessoa">
+          <button id="btn-center-peer" disabled aria-label="Center on the other person">
             <svg class="icon" style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
           </button>
-          <button id="btn-center-me" aria-label="Centralizar em mim">
+          <button id="btn-center-me" aria-label="Center on me">
             <svg class="icon" style="width:20px;height:20px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
           </button>
         </div>
@@ -636,7 +653,7 @@ video{background:#111}
     <div class="group">
       <button class="row-btn row pressable destructive" id="btn-leave"><span class="rlabel">Leave room</span></button>
     </div>
-    <p class="group-note" style="text-align:center">People Locator · v3.0 — AES-GCM encrypted, nothing stored.</p>
+    <p class="group-note" style="text-align:center">People Locator · v1.1.0 — AES-GCM encrypted, nothing stored.</p>
   </div>
 
   <!-- ============ CHAMADA ============ -->
@@ -645,7 +662,7 @@ video{background:#111}
     <div class="call-local" id="call-local"><video id="v-local" autoplay playsinline muted></video></div>
     <div class="call-head">
       <div class="name" id="call-name"></div>
-      <div class="status" id="call-status">Chamando…</div>
+      <div class="status" id="call-status">Calling…</div>
     </div>
     <div class="call-center"><div class="big-avatar" id="call-big-avatar"></div></div>
     <div class="call-controls" id="call-controls">
@@ -693,10 +710,10 @@ const PEER_TTL = 45000;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const COLORS = ["#0a84ff","#30d158","#ff9f0a","#40c8e0","#bf5af2","#ff375f","#ffd60a"];
 const LS = { get:(k,d)=>{ try{ const v=localStorage.getItem("loc-"+k); return v==null?d:v; }catch{ return d; } }, set:(k,v)=>{ try{ localStorage.setItem("loc-"+k, v); }catch{} }, del:(k)=>{ try{ localStorage.removeItem("loc-"+k); }catch{} } };
-const STUN = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+/* ICE config fica junto do WebRTC, abaixo do estado da sala. */
 
 const state = {
-  me:   { id: uid(), name: LS.get("name",""), color: COLORS[Math.floor(Math.random()*COLORS.length)], lat:null, lng:null, acc:null, ts:0, photo: LS.get("photo","") },
+  me:   { id: uid(), name: LS.get("name",""), color: COLORS[Math.floor(Math.random()*COLORS.length)], lat:null, lng:null, acc:null, ts:0, photo: "" },
   // (campos de mapa/rastreio adicionados abaixo)
   room: null, pass: "", topic: null, key: null,
   client: null, connected: false,
@@ -720,6 +737,8 @@ const NAMES1 = ["Swift","Turbo","Calm","Lucky","Zigzag","Focus","Light","Comet"]
 const NAMES2 = ["Corner","Mall","Runner","Pilot","Arrow","Beacon","Radar","Scout"];
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const initials = n => ((n.replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/).filter(Boolean).map(w=>w[0]).join("")) || "?").slice(0,2).toUpperCase();
+/* foto só pode ser data URL de imagem — evita HTML/CSS injetado por outro participante */
+const safePhoto = p => (typeof p === "string" && p.length < 60000 && /^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(p)) ? p : "";
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const encT = new TextEncoder(), decT = new TextDecoder();
@@ -772,6 +791,27 @@ function fmtDist(m){
   if (m < 1000) return { v: m < 10 ? m.toFixed(1) : Math.round(m), u: "m" };
   return { v: (m/1000).toFixed(m < 10000 ? 2 : 1), u: "km" };
 }
+/* precisão do GPS: é um raio de incerteza, nunca um ponto exato */
+function fmtAcc(a){
+  if (a == null || !isFinite(a)) return "?";
+  if (a >= 1000) return `${(a/1000).toFixed(a >= 10000 ? 0 : 1)} km`;
+  if (a >= 100) return `${Math.round(a/10)*10} m`;
+  return `${Math.max(1, Math.round(a))} m`;
+}
+function accTone(a){ return a == null ? "" : a <= 20 ? "ok" : a <= 100 ? "warn" : "bad"; }
+function accKind(a){ return a == null ? "accuracy unknown" : a > 1000 ? "network/Wi-Fi estimate" : a > 100 ? "low-accuracy fix" : "GPS estimate"; }
+function updateAccNote(target, dist){
+  const el = $("acc-note");
+  if (!el) return;
+  const src = target || (state.me.lat != null ? { acc: state.me.acc } : null);
+  if (!src){ el.hidden = true; el.textContent = ""; return; }
+  el.hidden = false;
+  const a = src.acc;
+  el.className = "acc-note " + accTone(a);
+  if (a == null){ el.textContent = "Approximate location — accuracy unknown, not an exact point."; return; }
+  const within = target && dist != null && dist <= Math.max(15, a);
+  el.innerHTML = `${target ? "Approximate location" : "Your location is approximate"} · <b>±${fmtAcc(a)}</b> · ${accKind(a)}. Not an exact point.` + (within ? " You may already be within GPS error." : "");
+}
 
 /* ---------- conexão MQTT ---------- */
 async function connectMQTT(){
@@ -809,7 +849,7 @@ function handleMsg(msg){
     const known = state.peers.get(msg.id);
     const isNew = !known || now - (known.ts || 0) > 15000; // recém-chegado (ou reconexão): responde na hora
     const p = state.peers.get(msg.id) || {};
-    state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", photo: typeof msg.photo === "string" && msg.photo.length < 40000 ? msg.photo : (p.photo||null), feat: msg.feat || p.feat, ts: now });
+    state.peers.set(msg.id, { ...p, name: String(msg.name||"?").slice(0,20), color: msg.color||"#30d158", photo: safePhoto(msg.photo) || p.photo || null, feat: msg.feat || p.feat, ts: now });
     if (msg.feat){ state.feat = msg.feat; syncFeatUI(); }
     if (isNew && msg.id !== "demo-peer"){
       if (state.demo) toggleDemo(false);
@@ -889,7 +929,7 @@ function onPos(p){
 }
 function onGeoErr(e){
   if (state.demo) return;
-  const msgs = { 1:"Location permission denied — allow it in the browser settings.", 3:"GPS demorou demais; tentando de novo…" };
+  const msgs = { 1:"Location permission denied — allow it in the browser settings.", 3:"GPS is taking too long — retrying…" };
   showGps(msgs[e.code] || "Couldn't get your location.");
 }
 function showGps(t){ $("gps-status").textContent = t; }
@@ -996,8 +1036,9 @@ function render(){
     $("dist-big").textContent = `${d.v} ${d.u}`;
     $("peer-name").textContent = target.name;
     setAvatar($("peer-avatar"), $("peer-avatar-text"), target);
-    const acc = target.acc != null ? ` ±${Math.round(target.acc)} m` : "";
-    $("peer-meta").textContent = `updated ${Math.round((now-target.ts)/1000)}s ago · accuracy${acc}`;
+    const acc = target.acc != null ? ` ±${fmtAcc(target.acc)}` : "";
+    $("peer-meta").textContent = `updated ${Math.round((now-target.ts)/1000)}s ago · approximate${acc}`;
+    updateAccNote(target, best);
     let rot = bearing(me, target);
     if (state.hasCompass) rot = (rot - state.deviceHeading + 360) % 360;
     state.arrowTarget = rot;
@@ -1014,6 +1055,7 @@ function render(){
     $("peer-avatar").classList.add("searching");
     $("arrow").setAttribute("opacity", "0");
     $("north-hint").textContent = "";
+    updateAccNote(null, null);
   }
   if (target || peers.length) $("peer-avatar").classList.remove("searching");
 
@@ -1026,14 +1068,15 @@ function render(){
   state.aimTarget = target;
   updateAim();
 
-  if (state.map) renderMap(peers.map(([id,p])=>p), target);
+  if (state.map) renderMap(peers.map(([id,p])=>({ id, ...p })), target);
   renderMapInfo(target, best);
   if ($("sheet-settings").classList.contains("open")) renderPeople();
   $("btn-center-peer").disabled = !target;
   $("fab-call").disabled = ![...state.peers.keys()].some(id => id !== "demo-peer");
 }
 function setAvatar(el, textEl, p){
-  if (p && p.photo){ el.style.backgroundImage = `url(${p.photo})`; textEl.textContent = ""; }
+  const ph = safePhoto(p && p.photo);
+  if (ph){ el.style.backgroundImage = `url("${ph}")`; textEl.textContent = ""; }
   else { el.style.backgroundImage = ""; textEl.textContent = p ? initials(p.name) : "··"; if (p) el.style.backgroundColor = p.color; else el.style.backgroundColor = "var(--fill-2)"; }
 }
 
@@ -1118,7 +1161,8 @@ async function fetchRoute(from, to){
   return null;
 }
 function markerIcon(p){
-  const inner = p && p.photo ? `<img src="${p.photo}" alt="">` : (p ? initials(p.name) : "");
+  const ph = safePhoto(p && p.photo);
+  const inner = ph ? `<img src="${ph}" alt="">` : (p ? initials(p.name) : "");
   const color = p ? p.color : "var(--blue)";
   return L.divIcon({ className:"", iconSize:[36,36], html:`<div class="peer-marker" style="background-color:${color}">${inner}</div>` });
 }
@@ -1133,15 +1177,15 @@ function renderMap(peers, target){
     }
   }
   for (const p of peers){
-    let mk = state.peerMarkers.get(p.name);
+    let mk = state.peerMarkers.get(p.id);
     const sig = [p.photo, p.color, initials(p.name)].join("|");
-    if (!mk){ mk = L.marker([p.lat, p.lng], { icon: markerIcon(p) }).addTo(m); mk._sig = sig; state.peerMarkers.set(p.name, mk); }
+    if (!mk){ mk = L.marker([p.lat, p.lng], { icon: markerIcon(p) }).addTo(m); mk._sig = sig; state.peerMarkers.set(p.id, mk); }
     else {
       mk.setLatLng([p.lat, p.lng]);
       if (mk._sig !== sig){ mk.setIcon(markerIcon(p)); mk._sig = sig; } // só reconstrói se a cara mudou (evita piscar)
     }
   }
-  for (const [k, mk] of state.peerMarkers) if (!peers.some(p=>p.name===k)) { m.removeLayer(mk); state.peerMarkers.delete(k); }
+  for (const [k, mk] of state.peerMarkers) if (!peers.some(p=>p.id===k)) { m.removeLayer(mk); state.peerMarkers.delete(k); }
   if (state.routeMode === "foot" || state.routeMode === "car"){
     setLines([]);
     if (target && me.lat != null){ updateRoute(me, target); if (!state.routeLine) setLines([target]); } // linha provisória até a rota chegar
@@ -1162,8 +1206,8 @@ function renderMap(peers, target){
   }
 }
 function renderMapInfo(target, dist){
-  const el = $("map-info");
-  if (!target || state.view !== "map"){ el.style.display = "none"; return; }
+  const el = $("map-info"), note = $("map-acc");
+  if (!target || state.view !== "map"){ el.style.display = "none"; if (note) note.style.display = "none"; return; }
   el.style.display = "flex";
   setAvatar($("mi-avatar"), $("mi-avatar-text"), target);
   $("mi-name").textContent = target.name;
@@ -1171,16 +1215,28 @@ function renderMapInfo(target, dist){
   if ((state.routeMode === "foot" || state.routeMode === "car") && state.routeDist != null){
     const rd = fmtDist(state.routeDist);
     $("mi-dist").textContent = `${rd.v} ${rd.u} route`;
-    $("mi-acc").textContent = `~${Math.max(1, Math.round(state.routeDur/60))} min ${state.routeMode === "car" ? "drive" : "walk"}`;
+    $("mi-acc").textContent = `~${Math.max(1, Math.round(state.routeDur/60))} min ${state.routeMode === "car" ? "drive" : "walk"} · approx ±${fmtAcc(target.acc)}`;
   } else {
     $("mi-dist").textContent = `${d.v} ${d.u}`;
-    $("mi-acc").textContent = target.acc != null ? `±${Math.round(target.acc)} m` : "";
+    $("mi-acc").textContent = target.acc != null ? `approx ±${fmtAcc(target.acc)}` : "approx";
+  }
+  if (note){
+    note.style.display = "";
+    note.className = "map-acc " + accTone(target.acc);
+    note.textContent = target.acc != null
+      ? `Approximate location · ±${fmtAcc(target.acc)} · ${accKind(target.acc)} — not an exact point`
+      : "Approximate location — accuracy unknown";
   }
 }
 
 /* ---------- demo ---------- */
 const DEMO_CENTER = { lat: -23.5613, lng: -46.6565 };
 function toggleDemo(on){
+  if (on && [...state.peers.keys()].some(id => id !== "demo-peer")){
+    $("sw-demo").checked = false;
+    toast("Demo is unavailable while someone is in the room", "flask");
+    return;
+  }
   state.demo = on;
   $("sw-demo").checked = on;
   if (on){
@@ -1216,7 +1272,7 @@ function setMyPhoto(dataUrl){
   updateMyAvatar();
   sendPic(true);
   render();
-  toast(dataUrl ? "Foto atualizada" : "Foto removida", "check");
+  toast(dataUrl ? "Photo updated" : "Photo removed", "check");
 }
 function updateMyAvatar(){
   const el = $("my-avatar"), tx = $("my-avatar-text");
@@ -1286,16 +1342,62 @@ function callTargetPeer(){
   }
   return best;
 }
+const ICE_SERVERS = { iceServers: [
+  { urls: ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"] }
+] };
 async function getMedia(video){
-  return navigator.mediaDevices.getUserMedia({ audio: true, video: video ? { facingMode:"user" } : false });
+  return navigator.mediaDevices.getUserMedia({ audio:true, video: video ? { facingMode:"user", width:{ideal:1280}, height:{ideal:720} } : false });
+}
+/* câmera sem pedir o microfone de novo (evita captura dupla de áudio) */
+async function getCamera(){
+  return navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:"user", width:{ideal:1280}, height:{ideal:720} } });
+}
+/* só troca o srcObject quando muda de verdade — reatribuir o mesmo stream reinicia o <video> e pisca/preteia */
+function bindStream(el, stream){
+  if (!el) return;
+  stream = stream || null;
+  if (el.srcObject === stream) return;
+  el.srcObject = stream;
+  if (stream){ const p = el.play(); if (p && p.catch) p.catch(()=>{}); }
+}
+function flushIce(call){
+  if (!call || !call.pc || !call.pc.remoteDescription) return;
+  const q = call._ice || []; call._ice = [];
+  for (const cand of q) call.pc.addIceCandidate(cand).catch(()=>{});
+}
+async function setRemoteDesc(call, sdp){
+  await call.pc.setRemoteDescription(sdp);
+  flushIce(call);
+}
+function videoTransceiver(pc){
+  return pc.getTransceivers().find(t => t.receiver && t.receiver.track && t.receiver.track.kind === "video") || null;
+}
+function broadcastMedia(call){
+  if (!call || call.status !== "active") return;
+  call._mediaAt = Date.now();
+  publish({ t:"call-media", to: call.peerId, from: state.me.id, cam: !!call.camOn });
 }
 function newPC(call, isCaller){
-  const pc = new RTCPeerConnection(STUN);
+  const pc = new RTCPeerConnection(ICE_SERVERS);
+  call._ice = call._ice || [];
   pc.onicecandidate = e => { if (e.candidate) publish({ t:"call-ice", to: call.peerId, from: state.me.id, c: e.candidate.toJSON() }); };
   pc.ontrack = e => {
-    call.remote = e.streams[0];
-    $("v-remote").srcObject = call.remote;
-    if (call.remotePip) $("v-pip").srcObject = call.remote;
+    if (!call.remote) call.remote = (e.streams && e.streams[0]) || new MediaStream();
+    if (!call.remote.getTracks().includes(e.track)) call.remote.addTrack(e.track);
+    call._remoteVideo = e.track.kind === "video" ? e.track : call._remoteVideo;
+    bindStream($("v-remote"), call.remote);
+    const sync = () => { if (e.track.kind === "video") renderCall(); };
+    e.track.onmute = sync; e.track.onunmute = sync;
+    renderCall();
+  };
+  pc.onconnectionstatechange = () => {
+    if (state.call !== call) return;
+    if (pc.connectionState === "connected"){ call._failTries = 0; renderCall(); }
+    else if (pc.connectionState === "failed") recoverCall(call);
+    else renderCall();
+  };
+  pc.oniceconnectionstatechange = () => {
+    if (state.call === call && (pc.iceConnectionState === "disconnected" || pc.iceConnectionState === "failed")) renderCall();
   };
   pc.onnegotiationneeded = async () => {
     if (call.status !== "active" || call._neg) return;
@@ -1304,9 +1406,27 @@ function newPC(call, isCaller){
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
       publish({ t:"call-offer", to: call.peerId, from: state.me.id, sdp: pc.localDescription.toJSON ? pc.localDescription.toJSON() : pc.localDescription, re: true });
-    } finally { call._neg = false; }
+    } catch {} finally { call._neg = false; }
   };
   return pc;
+}
+async function recoverCall(call){
+  if (state.call !== call) return;
+  if (!call._failTries) call._failTries = 0;
+  if (call._failTries >= 2){ endCall(true); toast("Call failed — check both connections", "phone"); return; }
+  call._failTries++;
+  renderCall();
+  if (!call.isCaller){
+    // quem atende espera o re-offer de quem chamou; só encerra se ele não vier
+    setTimeout(() => { if (state.call === call && call.pc && call.pc.connectionState === "failed"){ endCall(true); toast("Call failed — check both connections", "phone"); } }, 7000);
+    return;
+  }
+  try {
+    const offer = await call.pc.createOffer({ iceRestart:true });
+    await call.pc.setLocalDescription(offer);
+    publish({ t:"call-offer", to: call.peerId, from: state.me.id, sdp: call.pc.localDescription, re:true });
+    toast("Connection lost — reconnecting…", "phone");
+  } catch { endCall(true); toast("Call failed — check both connections", "phone"); }
 }
 function addTracks(call){
   if (call.local) call.local.getTracks().forEach(t => call.pc.addTrack(t, call.local));
@@ -1319,15 +1439,24 @@ async function startCall(){
   let stream;
   try { stream = await getMedia(false); }
   catch (e) { toast(e && e.name === "NotAllowedError" ? "Microphone blocked — allow it in the browser settings for this site" : "No microphone access: " + (e && e.name || "unavailable"), "phone"); return; }
-  const call = state.call = { peerId: p.id, peerName: p.name, peerPhoto: p.photo, peerColor: p.color, local: stream, remote: null, micOn: true, camOn: false, status: "outgoing", big: "remote", minimized: false, startedAt: null };
+  if (state.call){ stream.getTracks().forEach(t => t.stop()); return; }   // alguém ligou enquanto o microfone abria
+  const call = state.call = { peerId: p.id, peerName: p.name, peerPhoto: p.photo, peerColor: p.color, local: stream, remote: null, remoteCam: false, micOn: true, camOn: false, status: "outgoing", big: "remote", minimized: false, startedAt: null, isCaller: true, _ice: [], _failTries: 0 };
   call.pc = newPC(call, true);
   addTracks(call);
+  // a linha de vídeo existe desde o começo: ligar/desligar a câmera depois NÃO precisa renegociar
+  call._videoTx = call.pc.addTransceiver("video", { direction: "sendrecv" });
   try {
     const offer = await call.pc.createOffer();
     await call.pc.setLocalDescription(offer);
     publish({ t:"call-offer", to: p.id, from: state.me.id, name: state.me.name, photo: state.me.photo, color: state.me.color, sdp: call.pc.localDescription });
   } catch (e) { endCall(true); toast("Couldn't start the call", "phone"); return; }
-  call._ringT = setTimeout(() => { if (state.call === call && call.status === "outgoing"){ endCall(true); toast("No answer", "phone"); } }, 30000);
+  call._ringT = setTimeout(() => {
+    if (state.call === call && call.status === "outgoing"){
+      publish({ t:"call-bye", to: call.peerId, from: state.me.id });
+      endCall(true);
+      toast("No answer", "phone");
+    }
+  }, 30000);
   renderCall();
 }
 function acceptCall(){
@@ -1337,6 +1466,7 @@ function acceptCall(){
 }
 async function acceptFlow(){
   const c = state.call;
+  if (!c || c.status !== "incoming") return;
   clearTimeout(c._ringT);
   let stream;
   try { stream = c._prewarm || await getMedia(false); }
@@ -1347,17 +1477,24 @@ async function acceptFlow(){
       : "No microphone access: " + (e && e.name || "unavailable"), "phone");
     return;
   }
+  if (state.call !== c){ stream.getTracks().forEach(t => t.stop()); return; }   // desligaram enquanto o microfone abria
   c._prewarm = null;
   c.local = stream;
   c.pc = newPC(c, false);
+  c.isCaller = false;
   addTracks(c);
-  try { await c.pc.setRemoteDescription(c._offer); } catch { endCall(true); return; }
-  const ans = await c.pc.createAnswer();
-  await c.pc.setLocalDescription(ans);
+  try { await setRemoteDesc(c, c._offer); } catch (e) { endCall(true); toast("Couldn't answer the call", "phone"); return; }
+  const tx = videoTransceiver(c.pc);
+  if (tx){ tx.direction = "sendrecv"; c._videoTx = tx; }   // aceita enviar vídeo quando a câmera ligar
+  let ans;
+  try { ans = await c.pc.createAnswer(); await c.pc.setLocalDescription(ans); }
+  catch (e) { endCall(true); toast("Couldn't answer the call", "phone"); return; }
   publish({ t:"call-answer", to: c.peerId, from: state.me.id, sdp: c.pc.localDescription });
   c.status = "active";
   c.startedAt = Date.now();              // quem ATENDE também inicia o cronômetro (bug do 00:00)
   c._timer = setInterval(renderCallStatus, 1000);
+  hideMicBanner();
+  broadcastMedia(c);
   renderCall();
 }
 function declineCall(){
@@ -1390,32 +1527,47 @@ function endCall(silent){
   if (c.local) c.local.getTracks().forEach(t => t.stop());
   if (c._camStream) c._camStream.getTracks().forEach(t => t.stop());
   if (c._prewarm) c._prewarm.getTracks().forEach(t => t.stop());
+  c._camBusy = false;
   if (state.call === c) state.call = null;
+  hideMicBanner();
+  bindStream($("v-remote"), null);
+  bindStream($("v-local"), null);
+  bindStream($("v-pip"), null);
+  $("v-remote").style.opacity = "";
   $("call-screen").classList.remove("active", "swap");
   const ccb = document.querySelector(".call-center .big-avatar"); if (ccb) ccb.style.display = "";
   $("call-incoming").classList.remove("active");
   const pipEl = $("call-pip");
   pipEl.classList.remove("active", "show-x"); pipEl.style.left = pipEl.style.top = ""; pipEl.style.right = "";
   $("call-return").classList.remove("active");
-  toast("Call ended", "phone");
+  if (!silent) toast("Call ended", "phone");
 }
 function handleCallMsg(m){
-  if (state.call && m.to !== state.me.id) return;
   if (m.to !== state.me.id) return;
   const c = state.call;
   switch (m.t){
     case "call-offer":
       if (c && c.peerId === m.from && c.status === "active" && m.re){
-        c.pc.setRemoteDescription(m.sdp).then(async () => {
-          const ans = await c.pc.createAnswer();
-          await c.pc.setLocalDescription(ans);
-          publish({ t:"call-answer", to: m.from, from: state.me.id, sdp: c.pc.localDescription });
-        }).catch(()=>{});
+        if (c._negOffer) return;
+        c._negOffer = true;
+        setRemoteDesc(c, m.sdp).then(() => c.pc.createAnswer())
+          .then(ans => c.pc.setLocalDescription(ans))
+          .then(() => publish({ t:"call-answer", to: m.from, from: state.me.id, sdp: c.pc.localDescription }))
+          .catch(()=>{})
+          .finally(() => { c._negOffer = false; });
       } else {
         if (c && c.peerId !== m.from){ publish({ t:"call-bye", to: m.from, from: state.me.id, busy: true }); return; }
         if (c) endCall(true); // re-chamada do mesmo peer: substitui a chamada velha
-        const call = state.call = { peerId: m.from, peerName: m.name || "?", peerPhoto: m.photo || null, peerColor: m.color || "#30d158", local: null, remote: null, micOn: true, camOn: false, status: "incoming", big: "remote", minimized: false, startedAt: null, _offer: m.sdp };
+        const call = state.call = { peerId: m.from, peerName: m.name || "?", peerPhoto: m.photo || null, peerColor: m.color || "#30d158", local: null, remote: null, remoteCam: false, micOn: true, camOn: false, status: "incoming", big: "remote", minimized: false, startedAt: null, _offer: m.sdp, _ice: [], _failTries: 0 };
         try { navigator.vibrate && navigator.vibrate([220,140,220,140,300]); } catch {}
+        // toque não pode ficar preso para sempre segurando o microfone
+        call._ringT = setTimeout(() => {
+          if (state.call === call && call.status === "incoming"){
+            publish({ t:"call-bye", to: m.from, from: state.me.id, missed: true });
+            endCall(true);
+            toast("Missed call from " + call.peerName, "phone");
+          }
+        }, 45000);
         // pede o microfone JÁ no toque do telefone, não só ao apertar responder
         micStatus().then(st => {
           if (st === "denied") showMicBanner();
@@ -1428,21 +1580,35 @@ function handleCallMsg(m){
       }
       break;
     case "call-answer":
-      if (c && c.peerId === m.from && c.status === "outgoing"){
+      if (c && c.peerId === m.from && (c.status === "outgoing" || c.status === "active")){
         clearTimeout(c._ringT);
-        c.pc.setRemoteDescription(m.sdp).then(() => {
-          c.status = "active";
-          c.startedAt = Date.now();
-          c._timer = setInterval(renderCallStatus, 1000);
+        setRemoteDesc(c, m.sdp).then(() => {
+          if (c.status !== "active"){
+            c.status = "active";
+            c.startedAt = Date.now();
+            c._timer = setInterval(renderCallStatus, 1000);
+          }
+          broadcastMedia(c);
           renderCall();
         }).catch(() => { endCall(true); toast("Failed to connect the call", "phone"); });
       }
       break;
     case "call-ice":
-      if (c && c.peerId === m.from && c.pc) c.pc.addIceCandidate(m.c).catch(()=>{});
+      if (c && c.peerId === m.from){
+        if (c.pc && c.pc.remoteDescription) c.pc.addIceCandidate(m.c).catch(()=>{});
+        else { c._ice = c._ice || []; c._ice.push(m.c); }   // chega antes do SDP: guarda para depois
+      }
+      break;
+    case "call-media":
+      if (c && c.peerId === m.from){ c.remoteCam = !!m.cam; renderCall(); }
       break;
     case "call-bye":
-      if (c && c.peerId === m.from){ endCall(true); if (m.busy) toast("Busy — the person is already on a call", "phone"); else if (m.declined) toast("Call declined", "phone"); }
+      if (c && c.peerId === m.from){
+        endCall(true);
+        if (m.busy) toast("Busy — the person is already on a call", "phone");
+        else if (m.declined) toast("Call declined", "phone");
+        else if (m.missed) toast("Missed call", "phone");
+      }
       break;
   }
 }
@@ -1452,70 +1618,111 @@ function renderCallStatus(){
   const s = c.startedAt ? Math.floor((Date.now()-c.startedAt)/1000) : 0;
   const lbl = `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
   if (c.status === "active"){
-    $("call-status").textContent = lbl;
+    const conn = c.pc && c.pc.connectionState;
+    let text = lbl;
+    if (!c.pc || conn === "new" || conn === "connecting") text = "Connecting…";
+    else if (conn === "disconnected") text = "Reconnecting…";
+    else if (conn === "failed") text = "Connection trouble…";
+    $("call-status").textContent = text;
     $("call-return-label").textContent = `Call ${lbl}`;
   }
 }
 function renderCall(){
   const c = state.call;
   if (!c) return;
-  hideMicBanner();
   $("call-screen").classList.toggle("active", !c.minimized);
   $("call-name").textContent = c.peerName;
   $("inc-name").textContent = c.peerName;
   const ba = $("call-big-avatar"), inc = $("inc-avatar");
-  const avHtml = c.peerPhoto ? `<img src="${c.peerPhoto}" alt="">` : initials(c.peerName);
-  ba.innerHTML = avHtml; ba.style.background = c.peerPhoto ? "" : c.peerColor;
-  inc.innerHTML = avHtml; inc.style.background = c.peerPhoto ? "" : c.peerColor;
-  $("v-remote").srcObject = c.remote || null;
-  $("v-local").srcObject = c._camStream || c.local || null;
+  const cp = safePhoto(c.peerPhoto);
+  const avHtml = cp ? `<img src="${cp}" alt="">` : initials(c.peerName);
+  ba.innerHTML = avHtml; ba.style.background = cp ? "" : c.peerColor;
+  inc.innerHTML = avHtml; inc.style.background = cp ? "" : c.peerColor;
+  bindStream($("v-remote"), c.remote);
+  bindStream($("v-local"), c.camOn ? c._camStream : null);
   if (c.big === "local" && !c.camOn) c.big = "remote";   // sem câmera própria: volta pro remoto
   $("call-screen").classList.toggle("swap", c.big === "local" && !c.minimized);
-  // avatar central some enquanto o vídeo remoto toca (e volta se cair)
+  // avatar central some enquanto o vídeo remoto toca (e volta se a outra câmera desligar)
   const rv = $("v-remote"), ccEl = document.querySelector(".call-center .big-avatar");
-  const syncCenter = () => { ccEl.style.display = (c.remote && rv.readyState >= 3 && !rv.paused) ? "none" : ""; };
+  rv.style.opacity = c.remoteCam ? "1" : "0";            // sem câmera do outro lado: mostra o avatar, não um quadro preto
+  const syncCenter = () => { ccEl.style.display = (c.remoteCam && rv.readyState >= 2 && !rv.paused) ? "none" : ""; };
   rv.onplaying = syncCenter; rv.onwaiting = () => { ccEl.style.display = ""; };
   syncCenter();
   $("call-local").style.display = c.camOn && !c.minimized ? "" : "none";
   $("call-incoming").classList.toggle("active", c.status === "incoming");
   $("call-controls").style.visibility = c.status === "incoming" ? "hidden" : "visible";
   $("cb-cam").classList.toggle("off", !c.camOn);
+  $("cb-cam").disabled = !!c._camBusy;
+  $("cb-cam").setAttribute("aria-label", c.camOn ? "Turn camera off" : "Turn camera on");
   $("cb-min").style.display = c.status === "active" ? "" : "none";
   if (c.status === "outgoing") $("call-status").textContent = "Calling…";
   if (c.status === "active" && !c._timer){ c._timer = setInterval(renderCallStatus, 1000); }
+  // se uma mensagem de câmera se perder, reenvia o estado de vez em quando (QoS 0)
+  if (c.status === "active" && Date.now() - (c._mediaAt || 0) > 4000) broadcastMedia(c);
   renderCallStatus();
   // PiP
   const pip = $("call-pip"), ret = $("call-return");
   if (c.minimized && !c._pipHidden){
     pip.classList.add("active");
-    const pipSrc = c.camOn ? (c.big === "remote" ? c.remote : c.local) : null;
-    $("v-pip").srcObject = pipSrc || null;
+    let pipSrc = null;
+    if (c.remoteCam && c.remote) pipSrc = c.remote;
+    else if (c.camOn && c._camStream) pipSrc = c._camStream;
+    bindStream($("v-pip"), pipSrc);
+    $("v-pip").style.transform = pipSrc === c._camStream ? "scaleX(-1)" : "none";
     ret.classList.toggle("active", !pipSrc);
   } else {
     pip.classList.remove("active", "show-x");
     ret.classList.toggle("active", !!c && c.minimized && !!c._pipHidden);
   }
 }
-function toggleCam(){
+async function toggleCam(){
   const c = state.call;
-  if (!c || c.status !== "active") return;
-  if (!c.camOn){
-    getMedia(true).then(async vs => {
-      try {
-        const vt = vs.getVideoTracks()[0];
-        const sender = c.pc.getSenders().find(s => s.track && s.track.kind === "video");
-        if (sender) await sender.replaceTrack(vt); else c.pc.addTrack(vt, vs);
-        c.camOn = true; c._camStream = vs;
-        renderCall();
-        toast("Camera on", "video");
-      } catch (e) { toast("Camera unavailable: " + e.name, "video"); }
-    }).catch(() => toast("Camera unavailable", "video"));
-  } else {
-    const vt = c._camStream && c._camStream.getVideoTracks()[0];
-    if (vt){ const s = c.pc.getSenders().find(s => s.track === vt); if (s) c.pc.removeTrack(s); vt.stop(); }
-    c.camOn = false; c._camStream = null;
-    renderCall();
-  }
+  if (!c || c.status !== "active" || c._camBusy) return;
+  c._camBusy = true;
+  renderCall();
+  try {
+    if (!c.camOn){
+      let vs;
+      try { vs = await getCamera(); }
+      catch (e){
+        const why = { NotAllowedError:"Camera blocked — allow it in the browser settings", NotFoundError:"No camera found on this device", NotReadableError:"Camera is busy in another app", OverconstrainedError:"Camera not compatible" };
+        toast(why[e.name] || ("Camera unavailable: " + (e.name || "error")), "video");
+        return;
+      }
+      if (state.call !== c){ vs.getTracks().forEach(t => t.stop()); return; }
+      const vt = vs.getVideoTracks()[0];
+      if (!vt){ vs.getTracks().forEach(t => t.stop()); toast("Camera unavailable", "video"); return; }
+      let tx = c._videoTx;
+      if (!tx || !tx.sender) tx = videoTransceiver(c.pc);
+      if (tx && tx.sender){
+        await tx.sender.replaceTrack(vt);
+        tx.direction = "sendrecv";
+        c._videoTx = tx;
+      } else {
+        c.pc.addTrack(vt, vs);   // navegador antigo sem transceiver de vídeo: deixa renegociar
+      }
+      c._camStream = vs; c.camOn = true;
+      vt.onended = () => {   // câmera revogada pelo sistema/outro app
+        if (state.call === c && c.camOn){
+          c.camOn = false; c._camStream = null;
+          if (c.big === "local") c.big = "remote";
+          broadcastMedia(c); renderCall();
+        }
+      };
+      broadcastMedia(c);
+      renderCall();
+      toast("Camera on", "video");
+    } else {
+      if (c._videoTx && c._videoTx.sender) await c._videoTx.sender.replaceTrack(null);
+      else { const s = c.pc.getSenders().find(s => s.track && s.track.kind === "video"); if (s) await s.replaceTrack(null); }
+      if (c._camStream) c._camStream.getTracks().forEach(t => t.stop());
+      c._camStream = null; c.camOn = false;
+      if (c.big === "local") c.big = "remote";
+      broadcastMedia(c);
+      renderCall();
+    }
+  } catch (e){ toast("Camera error: " + (e.name || "unavailable"), "video"); }
+  finally { c._camBusy = false; const b = $("cb-cam"); if (b) b.disabled = false; renderCall(); }
 }
 function minimizeCall(){
   const c = state.call;
@@ -1540,8 +1747,9 @@ function toggleMic(){
 function swapCall(){
   const c = state.call;
   if (!c || c.status !== "active") return;
-  c.big = c.big === "remote" ? "local" : "remote";   // só troca qual elemento é grande (CSS);
-  $("call-screen").classList.toggle("swap", c.big === "local"); // os streams nunca mudam de <video> — fim dos vídeos pretos
+  if (!c.camOn && c.big === "remote"){ toast("Turn your camera on to show yourself", "video"); return; }
+  c.big = c.big === "remote" ? "local" : "remote";   // só troca qual elemento é grande (CSS)
+  renderCall();                                      // os streams nunca mudam de <video> — sem quadros pretos
 }
 
 /* ---------- sheets / toast ---------- */
@@ -1621,7 +1829,8 @@ function renderTrackList(){
   const g = $("track-group"); g.innerHTML = "";
   const mkRow = (name, color, photo, id, extra) => {
     const b = document.createElement("button"); b.className = "row-btn row pressable";
-    const av = photo ? `<span class="avatar sm" style="background-image:url(${photo});position:static"></span>` : `<span class="avatar sm" style="background:${color};position:static"><span>${initials(name)}</span></span>`;
+    const ph = safePhoto(photo);
+    const av = ph ? `<span class="avatar sm" style="background-image:url("${ph}");position:static"></span>` : `<span class="avatar sm" style="background:${color};position:static"><span>${initials(name)}</span></span>`;
     b.innerHTML = `${av}<span class="rlabel">${name}${extra||""}</span><span class="check"></span>`;
     b.onclick = () => { state.trackedId = id; render(); closeSheets(); toast("Tracking " + name, "check"); };
     if (state.trackedId === id || (!state.trackedId && !id)) b.querySelector(".check").innerHTML = '<svg class="icon" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>';
@@ -1731,13 +1940,13 @@ function leaveRoom(){
 }
 async function shareInvite(){
   const link = $("invite-link").textContent;
-  const text = state.pass ? `Me encontre! Sala ${state.room} · senha: ${state.pass}` : `Me encontre! Sala ${state.room}`;
+  const text = state.pass ? `Find me! Room ${state.room} · password: ${state.pass}` : `Find me! Room ${state.room}`;
   if (navigator.share){ try { await navigator.share({ title:"People Locator", text, url:link }); return; } catch{} }
-  try { await navigator.clipboard.writeText(text + " · " + link); toast("Convite copiado", "link"); }
+  try { await navigator.clipboard.writeText(text + " · " + link); toast("Invite copied", "link"); }
   catch { prompt("Copy this invite:", text + " · " + link); }
 }
 async function copyInvite(){
-  try { await navigator.clipboard.writeText($("invite-link").textContent); toast("Link copiado", "link"); }
+  try { await navigator.clipboard.writeText($("invite-link").textContent); toast("Link copied", "link"); }
   catch { prompt("Copie o link:", $("invite-link").textContent); }
 }
 async function copyPass(){
@@ -1890,6 +2099,7 @@ $("v-remote").onclick = swapCall;
 
 /* estado inicial */
 window.__dbg = () => ({ room: state.room, encrypted: !!state.key, feat: state.feat, host: state.isHost, tracked: state.trackedId, routeMode: state.routeMode, routeDist: state.routeDist, msgs: state.messages.length, call: state.call ? state.call.status : null, meLat: state.me.lat != null, tiles: document.querySelectorAll('#map .leaflet-tile').length, peers: [...state.peers.entries()].map(([id,p]) => ({ id: id.slice(0,4), name: p.name, pos: p.lat != null, photo: !!p.photo })) });
+state.me.photo = safePhoto(LS.get("photo",""));
 state.mode = LS.get("mode","balanced"); if (!MODES[state.mode]) state.mode = "balanced";
 state.routeMode = LS.get("route-mode","line"); if (state.routeMode === "gps") state.routeMode = "foot"; if (!["line","foot","car"].includes(state.routeMode)) state.routeMode = "line"; syncRouteUI();
 $("in-name").value = state.me.name;

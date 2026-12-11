@@ -57,7 +57,9 @@ To try it with two people, open the demo on two phones (or two windows), create 
 
 ## Install on Android
 
-Grab the APK from the [latest release](https://github.com/lucasgabrieldevgg/people-locator/releases/latest) or from [`apk/`](apk/PeopleLocator-v1.0.2.apk). It is a lean WebView shell (~105 KB) with the whole app bundled (web tech compresses well; the size is normal). v1.0.1 adds a branded splash screen and an offline fallback: with internet it loads the live demo (always up to date), without internet it runs the bundled copy.
+Grab the APK from the [latest release](https://github.com/lucasgabrieldevgg/people-locator/releases/latest) or from [`apk/`](apk/PeopleLocator-v1.1.0.apk) (~113 KB). It is a lean WebView shell with the app's HTML bundled inside — that is why it is small, and it is normal. With internet the shell loads the live app (always up to date); without internet it opens the bundled copy, though map tiles and real-time features still need a connection. v1.1.0 adds the approximate-location labels and the more reliable camera/call controls.
+
+If the download page also offers a small `.idsig` file, that is only the Android signature sidecar — the app itself is the `.apk`.
 
 The APK is signed with a development key. To rebuild or inspect it, see [`apk/README.md`](apk/README.md).
 
