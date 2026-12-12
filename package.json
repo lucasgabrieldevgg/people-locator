@@ -1,0 +1,10 @@
+{
+  "name": "people-locator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "People Locator — sala de 5 letras, GPS + bússola + mapa + chat/chamada WebRTC, criptografado com AES-GCM, num único index.html",
+  "scripts": {
+    "test": "node tests/core.test.cjs"
+  },
+  "license": "MIT"
+}

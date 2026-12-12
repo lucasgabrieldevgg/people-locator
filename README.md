@@ -12,7 +12,7 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-An app for two or more people to find each other. One person creates a 5-letter room, everyone shares their GPS position, and each device shows an arrow on a compass pointing at the person you track, a map with everyone on it, a chat, and voice/video calls — all in a single HTML file.
+An app for two or more people to find each other. One person creates an 8-character room (older 5-character codes still join), everyone shares their GPS position, and each device shows an arrow on a compass pointing at the person you track, a map with everyone on it, a chat, and voice/video calls — all in a single HTML file.
 
 No accounts, no backend of our own, no database. Positions travel over a public MQTT broker, encrypted with AES-GCM. With a room password, only people who know it can read the room; without one, the key comes from the room code alone, so anyone who guesses the code could read it — set a password.
 
@@ -103,6 +103,11 @@ room as readable by anyone who guesses the code.
 - [Leaflet](https://leafletjs.com/) — map
 - [MQTT.js](https://github.com/mqttjs/MQTT.js) — real-time channel
 - [broker.emqx.io](https://www.emqx.com/en/mqtt-public-mqtt-broker) — public demo broker
+
+## Development
+```bash
+npm test   # core suite (room code, AES-GCM crypto, geometry) — Node only, no deps, no network
+```
 
 ## License
 

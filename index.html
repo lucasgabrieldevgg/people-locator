@@ -551,7 +551,7 @@ video{background:#111}
       <p class="feat-note" id="feat-note">Chat and voice apply to whoever joins with your invite. Password: whoever joins must type it too.</p>
       <p class="perm-hint" style="text-align:center; margin-top:-2px">Location is approximate: the ± accuracy is the GPS/Wi-Fi error, not an exact point.</p>
       <div class="join-row">
-        <input id="in-code" placeholder="Code" maxlength="6" autocapitalize="characters" autocomplete="off" aria-label="Room code">
+        <input id="in-code" placeholder="Code" maxlength="8" autocapitalize="characters" autocomplete="off" aria-label="Room code">
         <button class="btn-secondary pressable" id="btn-join">Join</button>
       </div>
     </div>
@@ -844,7 +844,7 @@ const state = {
 };
 
 function uid(){ return Math.random().toString(36).slice(2, 10); }
-function roomCode(){ return Array.from({length:5}, () => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join(""); }
+function roomCode(){ const ALF="ABCDEFGHJKMNPQRSTUVWXYZ23456789", lim=256-(256%ALF.length); let s=""; while(s.length<8){ const b=new Uint8Array(16); crypto.getRandomValues(b); for(const x of b){ if(x<lim&&s.length<8) s+=ALF[x%ALF.length]; } } return s; }
 const NAMES1 = ["Swift","Turbo","Calm","Lucky","Zigzag","Focus","Light","Comet"];
 const NAMES2 = ["Corner","Mall","Runner","Pilot","Arrow","Beacon","Radar","Scout"];
 const pick = a => a[Math.floor(Math.random()*a.length)];

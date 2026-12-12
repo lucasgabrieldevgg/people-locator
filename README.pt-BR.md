@@ -12,7 +12,7 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-App para duas ou mais pessoas se encontrarem. Uma pessoa cria uma sala de 5 letras, todo mundo compartilha o GPS, e cada aparelho mostra uma seta na bússola apontando para a pessoa rastreada, um mapa com todos, um chat e chamadas de voz e vídeo — tudo num único arquivo HTML.
+App para duas ou mais pessoas se encontrarem. Uma pessoa cria uma sala de 8 caracteres (códigos antigos de 5 continuam entrando), todo mundo compartilha o GPS, e cada aparelho mostra uma seta na bússola apontando para a pessoa rastreada, um mapa com todos, um chat e chamadas de voz e vídeo — tudo num único arquivo HTML.
 
 Sem cadastro, sem servidor próprio, sem banco de dados. As posições viajam por um broker MQTT público, criptografadas com AES-GCM. Com senha na sala, só quem sabe a senha lê a sala; sem senha, a chave vem só do código da sala, então quem adivinhar o código pode ler — defina uma senha.
 
@@ -104,6 +104,11 @@ trate uma sala sem senha como legível por quem adivinhar o código.
 - [Leaflet](https://leafletjs.com/) — mapa
 - [MQTT.js](https://github.com/mqttjs/MQTT.js) — canal em tempo real
 - [broker.emqx.io](https://www.emqx.com/en/mqtt-public-mqtt-broker) — broker público de demonstração
+
+## Desenvolvimento
+```bash
+npm test   # suíte do núcleo (código de sala, cripto AES-GCM, geometria) — só Node, sem deps, sem rede
+```
 
 ## Licença
 

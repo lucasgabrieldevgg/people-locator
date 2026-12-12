@@ -1,6 +1,6 @@
 # People Locator — contexto
 
-App para duas ou mais pessoas se encontrarem: sala de 5 letras, posição GPS
+App para duas ou mais pessoas se encontrarem: sala de 8 caracteres (antigas de 5 ainda entram), posição GPS
 compartilhada, bússola apontando para a pessoa rastreada, mapa, chat e
 chamadas de voz/vídeo — tudo num único `index.html`, sem contas e sem backend
 próprio. As posições viajam por um broker MQTT público e são criptografadas
