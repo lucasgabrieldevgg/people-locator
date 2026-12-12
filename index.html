@@ -483,6 +483,25 @@ video{background:#111}
 @keyframes m-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .app-icon::before,.app-icon::after{border-width:2px}
 .feat-chip svg,.mode-chip svg,.perm-row svg{flex:none;aspect-ratio:1}
+
+/* vida-visivel: real radar sweep. A conic beam rotates around the app
+   icon (3.6s/rev) over stronger expanding rings, readable at 390px. */
+.pl-sweep{position:absolute;inset:-62px;border-radius:50%;z-index:-1;pointer-events:none;
+ background:conic-gradient(from 0deg,transparent 0deg,transparent 265deg,color-mix(in srgb,var(--blue) 10%,transparent) 325deg,color-mix(in srgb,var(--blue) 42%,transparent) 360deg);
+ -webkit-mask-image:radial-gradient(circle,transparent 48px,#000 52px,#000 100px,transparent 104px);
+ mask-image:radial-gradient(circle,transparent 48px,#000 52px,#000 100px,transparent 104px);
+ animation:pl-sweep 3.6s linear infinite}
+@keyframes pl-sweep{to{transform:rotate(360deg)}}
+.app-icon::before,.app-icon::after{border-width:3px;border-color:color-mix(in srgb,var(--blue) 80%,transparent);animation-duration:2.8s}
+.app-icon::after{animation-delay:1.4s}
+@keyframes pl-ring{0%{transform:scale(.78);opacity:.95}100%{transform:scale(2.15);opacity:0}}
+.app-icon{animation:m-bob 3.6s ease-in-out infinite}
+@keyframes m-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion: reduce){
+  .pl-sweep,.app-icon,.app-icon::before,.app-icon::after{animation:none!important}
+  .pl-sweep{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -491,6 +510,7 @@ video{background:#111}
   <!-- ============ TELA INICIAL ============ -->
   <div id="screen-home">
     <div class="app-icon home-anim" aria-hidden="true">
+      <span class="pl-sweep" aria-hidden="true"></span>
       <svg viewBox="0 0 100 100">
         <rect x="0" y="0" width="100" height="100" rx="24" fill="var(--icon-bg)"/>
         <circle cx="50" cy="40.5" r="20.5" fill="#fff"/>
