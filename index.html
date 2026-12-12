@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* mobile motion: hold entrance animations until first paint so they
-   are not spent while the phone is still loading fonts/layout */
-document.documentElement.classList.add('m-anim');
-setTimeout(function(){document.documentElement.classList.add('m-go')},1600);
-if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){
-  document.documentElement.classList.add('m-go')})});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>People Locator</title>
@@ -449,11 +443,15 @@ video{background:#111}
  .btn-primary::after{display:none}
 }
 
-/* ===== mobile motion fix + relaxing sounds (universal layer) =====
-   Entrance animations used to start during load and finish before the
-   phone showed the page, so everything looked static. They now wait for
-   the first paint (.m-go, added by the head script; no-JS = normal). */
-.m-anim:not(.m-go) *, .m-anim:not(.m-go) *::before, .m-anim:not(.m-go) *::after{animation-play-state:paused!important}
+/* ===== mobile motion + relaxing sounds (universal layer) =====
+   No JS gate: the old universal animation-play-state:paused rule froze
+   every loop on phones whenever the release class never arrived
+   (throttled timers/rAF in webviews, any early JS error). Entrance
+   timing now relies on animation-delay alone, and the signature loops
+   below always run unless the user prefers reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+  .app-icon,.app-icon::before,.app-icon::after,.pl-sweep,#screen-home::before{animation-play-state:running}
+}
 :where(svg,img){flex-shrink:0}
 @keyframes m-fade{from{opacity:0}to{opacity:1}}
 /* reduced-motion middle ground: short opacity fades only — no travel,
