@@ -16,3 +16,6 @@ com AES-GCM usando a senha da sala como chave (ver `README.md`).
 - Nada de hero centralizado com título genérico; layout assimétrico, texto à esquerda.
 - Nada de emoji como ícone; use formas, linhas ou SVG simples.
 - Nada de cards todos iguais em fileira; varie tamanhos e espaçamentos.
+
+## Identidade e privacidade
+- Marca: pin branco com seta de bússola sobre cor sólida do tema (`docs/logo.svg`, sem gradiente/glass); UI em inglês. Textos de localização sempre com consentimento e sem prometer criptografia no modo sem senha (chave derivada do código) — ver seção Privacy and consent dos READMEs. Ícones raster/hero ainda têm o render com gradiente; regenerar do `docs/logo.svg` numa passada com binário.

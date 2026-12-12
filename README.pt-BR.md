@@ -14,7 +14,7 @@
 
 App para duas ou mais pessoas se encontrarem. Uma pessoa cria uma sala de 5 letras, todo mundo compartilha o GPS, e cada aparelho mostra uma seta na bússola apontando para a pessoa rastreada, um mapa com todos, um chat e chamadas de voz e vídeo — tudo num único arquivo HTML.
 
-Sem cadastro, sem servidor próprio, sem banco de dados. As posições viajam por um broker MQTT público e são criptografadas com AES-GCM usando a senha da sala como chave — quem não tem a senha não lê nada.
+Sem cadastro, sem servidor próprio, sem banco de dados. As posições viajam por um broker MQTT público, criptografadas com AES-GCM. Com senha na sala, só quem sabe a senha lê a sala; sem senha, a chave vem só do código da sala, então quem adivinhar o código pode ler — defina uma senha.
 
 ## Tela por tela
 
@@ -71,7 +71,24 @@ docs/             logo, hero e screenshots
 apk/              APK assinado + notas de build
 ```
 
-A única dependência em runtime é a Leaflet (mapa), carregada por CDN; os tiles vêm da Esri e os dados do OpenStreetMap.
+As dependências em runtime são a Leaflet (mapa) e o MQTT.js (canal em tempo real), carregados por CDN; os tiles vêm da Esri e os dados do OpenStreetMap.
+
+## Privacidade e consentimento
+
+É uma ferramenta para encontrar pessoas que querem ser encontradas — não
+para vigiar ninguém. Só entre numa sala para a qual você foi convidado e só
+compartilhe sua localização enquanto quiser. Todo mundo na sala vê sua
+posição aproximada (com ± de precisão, nunca um ponto exato) enquanto você
+estiver nela; sair da sala para o compartilhamento, e o app não guarda nada
+num servidor próprio.
+
+O que terceiros podem ver: o broker MQTT público vê metadados de conexão
+(seu IP, horários e um nome de canal anônimo derivado da sala — não suas
+coordenadas de forma legível quando há senha); os servidores de tiles do
+mapa veem seu IP e a área que você visualiza; o serviço de rotas (OSRM)
+recebe as coordenadas de início/fim de uma rota que você pedir. Sem senha
+na sala, a chave de criptografia é derivada só do código da sala, então
+trate uma sala sem senha como legível por quem adivinhar o código.
 
 ## Limitações, com franqueza
 

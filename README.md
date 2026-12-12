@@ -14,7 +14,7 @@
 
 An app for two or more people to find each other. One person creates a 5-letter room, everyone shares their GPS position, and each device shows an arrow on a compass pointing at the person you track, a map with everyone on it, a chat, and voice/video calls — all in a single HTML file.
 
-No accounts, no backend of our own, no database. Positions travel over a public MQTT broker and are encrypted with AES-GCM using the room password as the key — anyone without the password can't read anything.
+No accounts, no backend of our own, no database. Positions travel over a public MQTT broker, encrypted with AES-GCM. With a room password, only people who know it can read the room; without one, the key comes from the room code alone, so anyone who guesses the code could read it — set a password.
 
 ## Screen by screen
 
@@ -71,7 +71,23 @@ docs/             logo, hero image and screenshots
 apk/              signed APK + build notes
 ```
 
-The only runtime dependency is Leaflet (the map), loaded from a CDN; tiles come from Esri and the map data from OpenStreetMap.
+Runtime dependencies are Leaflet (the map) and MQTT.js (the real-time channel), loaded from a CDN; tiles come from Esri and the map data from OpenStreetMap.
+
+## Privacy and consent
+
+This is a tool to meet people who want to be found — not to monitor anyone.
+Only join a room you were invited to, and only share your location while you
+mean to. Everyone in the room sees your approximate position (with ±
+accuracy, never an exact point) for as long as you stay in it; leaving the
+room stops the sharing, and the app stores nothing on a server of its own.
+
+What third parties can see: the public MQTT broker sees connection metadata
+(your IP, timing, and an anonymous channel name derived from the room — not
+your coordinates in readable form when a password is set); map tile servers
+see your IP and the area you view; the routing service (OSRM) receives the
+start/end coordinates of a route you ask for. Without a room password the
+encryption key is derived from the room code alone, so treat a passwordless
+room as readable by anyone who guesses the code.
 
 ## Honest limitations
 
